@@ -1,0 +1,70 @@
+{
+  "_id": "1XCWSB4TCgbvQu3R",
+  "_key": "!journal!1XCWSB4TCgbvQu3R",
+  "name": "Codex of the Coterminous Gate",
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "pages": [
+    {
+      "_id": "MwGGLnbp8PUOFtPN",
+      "_key": "!journal.pages!1XCWSB4TCgbvQu3R.MwGGLnbp8PUOFtPN",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "name": "The Codex",
+      "type": "text",
+      "text": {
+        "format": 1,
+        "content": "<p>A heavy grimoire bound in grey hide, cracked and faintly scaled like the skin of something very old. Tarnished iron guards cap its corners. On the front cover, five spheres of dull stone sit in a web of silver rings: violet, gold, blue-grey, green and bone-white, set around a keyhole cut through the hide. A thin violet light seeps from the keyhole and from every seam of the binding. Whoever touches the book feels the room tilt and their thoughts slide out of order. For a heartbeat they glimpse a reality outside our own: vast spheres turning through a sky without stars, and a door standing open on nothing. Something on the far side of the cover has reached in and stirred them.</p><p>Two tentacles hold the book shut. They grow through torn hide at the back of the binding, wrap around the fore-edge and knot across the cover. They are warm to the touch and flex slowly while the book is carried, and they loosen only for a reader who means to study.</p><p>Foras's cramped hand fills every page. Drawings of ossuaries and stacked bones face charts of orbits, constellations and spheres that overlap in ways that hurt to follow. The notes describe a door half-finished for Yog-Sothoth, the Lurker at the Threshold. While the book lies open, smaller tentacles stir beneath its covers, and one sometimes turns a page before the reader reaches for it.</p><p>Foras kept the Codex on the worktable of the Ritual Chamber (B14), beside a small orrery of brass rings and stone spheres.</p><p>@UUID[Compendium.kingmaker-cyclops-thresholders.items.Item.BZb2xDI3sp59Vi6w]{Codex of the Coterminous Gate}</p>"
+      }
+    },
+    {
+      "_id": "DwpSCa4KOOnbWmLC",
+      "_key": "!journal.pages!1XCWSB4TCgbvQu3R.DwpSCa4KOOnbWmLC",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "name": "Bound Shut",
+      "type": "image",
+      "src": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+      "image": {
+        "caption": "The Codex of the Coterminous Gate"
+      }
+    },
+    {
+      "_id": "oGDD0IfI7VQpMkAD",
+      "_key": "!journal.pages!1XCWSB4TCgbvQu3R.oGDD0IfI7VQpMkAD",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "name": "On Foras's Worktable",
+      "type": "image",
+      "src": "modules/kingmaker-cyclops-thresholders/assets/images/codex-of-the-coterminous-gate.webp",
+      "image": {
+        "caption": "The Codex open in the Ritual Chamber"
+      }
+    }
+  ]
+}
