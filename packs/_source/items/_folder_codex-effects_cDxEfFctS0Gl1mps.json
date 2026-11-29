@@ -1,0 +1,23 @@
+{
+  "_id": "cDxEfFctS0Gl1mps",
+  "_key": "!folders!cDxEfFctS0Gl1mps",
+  "name": "Codex Effects",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

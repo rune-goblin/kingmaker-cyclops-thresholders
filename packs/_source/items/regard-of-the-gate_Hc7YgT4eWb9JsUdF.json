@@ -1,9 +1,9 @@
 {
   "_id": "Hc7YgT4eWb9JsUdF",
   "_key": "!items!Hc7YgT4eWb9JsUdF",
-  "name": "Regard",
+  "name": "Effect: Regard",
   "type": "effect",
-  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "img": "icons/magic/perception/orb-eye-scrying.webp",
   "_stats": {
     "coreVersion": "14.361",
     "systemId": "pf2e",
@@ -16,7 +16,7 @@
     "exportSource": null
   },
   "effects": [],
-  "folder": null,
+  "folder": "cDxEfFctS0Gl1mps",
   "sort": 300000,
   "ownership": {
     "default": 0

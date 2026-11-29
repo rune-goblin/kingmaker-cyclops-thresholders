@@ -1,0 +1,73 @@
+{
+  "_id": "gWthrMmnt0Glmps1",
+  "_key": "!items!gWthrMmnt0Glmps1",
+  "name": "Glimpse: Withering Moment",
+  "type": "effect",
+  "img": "icons/magic/time/hourglass-tilted-gray.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>For a heartbeat you lived through years; your skin greys and your breath comes short. You are drained 2 for 24 hours.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": "turn-start",
+      "sustained": false,
+      "unit": "hours",
+      "value": 24
+    },
+    "level": {
+      "value": 16
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR",
+        "inMemoryOnly": true,
+        "alterations": [
+          {
+            "mode": "override",
+            "property": "badge-value",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "slug": "effect-glimpse-withering-moment",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

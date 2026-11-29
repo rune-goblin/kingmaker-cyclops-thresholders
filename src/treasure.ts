@@ -38,3 +38,46 @@ export async function addTreasure(): Promise<number> {
   }
   return added;
 }
+
+const CODEX_UUID = `Compendium.${ITEM_PACK}.Item.${CODEX_ID}`;
+// Fields the module owns. Everything else, such as quantity or who carries it, belongs to the world.
+const CODEX_FIELDS = ['img', 'system.description', 'system.level', 'system.price'] as const;
+
+interface ItemLike {
+  id: string | null;
+  sourceId?: string | null;
+  slug?: string | null;
+}
+
+/**
+ * Bring every world copy of the Codex up to the module's current text, art, level and price. A copy
+ * keeps the data it was created with, so rules changes would otherwise never reach a looted Codex.
+ */
+export async function refreshCodex(): Promise<number> {
+  const pack = game.packs.get(ITEM_PACK);
+  const source = (await pack?.getDocument(CODEX_ID)) as { toObject(): Record<string, unknown>; slug?: string } | undefined;
+  if (!source) throw new Error(`${ITEM_PACK}.${CODEX_ID} missing`);
+  const data = source.toObject();
+  const wanted = Object.fromEntries(CODEX_FIELDS.map((f) => [f, foundry.utils.getProperty(data, f)]));
+  const isCodex = (i: ItemLike) => i.sourceId === CODEX_UUID || (!!source.slug && i.slug === source.slug);
+  const stale = (doc: object) =>
+    CODEX_FIELDS.some((f) => !foundry.utils.objectsEqual({ v: foundry.utils.getProperty(doc, f) }, { v: wanted[f] }));
+
+  let refreshed = 0;
+  for (const actor of game.actors) {
+    const updates = [...actor.items]
+      .map((i) => i as unknown as ItemLike & { toObject(): object })
+      .filter((i) => isCodex(i) && stale(i.toObject()))
+      .map((i) => ({ _id: i.id, ...wanted }));
+    if (!updates.length) continue;
+    await actor.updateEmbeddedDocuments('Item', updates as never);
+    refreshed += updates.length;
+  }
+  for (const item of game.items) {
+    const i = item as unknown as ItemLike & { toObject(): object; update(data: object): Promise<unknown> };
+    if (!isCodex(i) || !stale(i.toObject())) continue;
+    await i.update(wanted);
+    refreshed++;
+  }
+  return refreshed;
+}

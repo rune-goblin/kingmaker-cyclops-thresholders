@@ -1,0 +1,73 @@
+{
+  "_id": "gCrwdSphrs0Glmp2",
+  "_key": "!items!gCrwdSphrs0Glmp2",
+  "name": "Glimpse: Crowding Spheres",
+  "type": "effect",
+  "img": "icons/magic/perception/orb-eye-scrying.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>Spheres crowd your thoughts. You are stupefied 2 for 24 hours.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": "turn-start",
+      "sustained": false,
+      "unit": "hours",
+      "value": 24
+    },
+    "level": {
+      "value": 16
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg",
+        "inMemoryOnly": true,
+        "alterations": [
+          {
+            "mode": "override",
+            "property": "badge-value",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "slug": "effect-glimpse-crowding-spheres",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

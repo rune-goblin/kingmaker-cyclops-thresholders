@@ -1,0 +1,73 @@
+{
+  "_id": "gStrngrsNm0Glmp5",
+  "_key": "!items!gStrngrsNm0Glmp5",
+  "name": "Glimpse: Stranger's Name",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-slit-pink.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>You spoke a stranger's name. You are frightened 1 for 24 hours, and the frightened value doesn't fall until then.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": "turn-start",
+      "sustained": false,
+      "unit": "hours",
+      "value": 24
+    },
+    "level": {
+      "value": 16
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL",
+        "inMemoryOnly": true,
+        "alterations": [
+          {
+            "mode": "override",
+            "property": "badge-value",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "slug": "effect-glimpse-strangers-name",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

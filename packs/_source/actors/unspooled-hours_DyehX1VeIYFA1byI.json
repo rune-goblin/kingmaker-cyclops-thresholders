@@ -468,6 +468,480 @@
       },
       "effects": [],
       "_key": "!actors.items!DyehX1VeIYFA1byI.0Q5ysK4zj4nprFgI"
+    },
+    {
+      "_id": "HE0mVICYRV7g0Xdz",
+      "img": "systems/pf2e/icons/default-icons/spellcastingEntry.svg",
+      "name": "Occult Innate Spells",
+      "sort": 2000000,
+      "system": {
+        "autoHeightenLevel": {
+          "value": null
+        },
+        "description": {
+          "value": ""
+        },
+        "prepared": {
+          "flexible": false,
+          "value": "innate"
+        },
+        "proficiency": {
+          "value": 0
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": ""
+        },
+        "rules": [],
+        "showSlotlessLevels": {
+          "value": false
+        },
+        "slots": {},
+        "slug": null,
+        "spelldc": {
+          "dc": 36,
+          "mod": 0,
+          "value": 28
+        },
+        "tradition": {
+          "value": "occult"
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spellcastingEntry",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.HE0mVICYRV7g0Xdz"
+    },
+    {
+      "_id": "QZafTMcFTn4wokZ8",
+      "img": "icons/magic/time/hourglass-brown-orange.webp",
+      "name": "Cast into Time",
+      "sort": 2010000,
+      "system": {
+        "location": {
+          "value": "HE0mVICYRV7g0Xdz",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "area": {
+          "type": "cone",
+          "value": 15
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "5d8",
+            "kinds": [
+              "damage"
+            ],
+            "type": "mental"
+          },
+          "1": {
+            "applyMod": false,
+            "category": null,
+            "formula": "5d6",
+            "kinds": [
+              "damage"
+            ],
+            "type": "bludgeoning"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You release a wave of temporal energy that sends creatures violently tumbling through time, scarring their thoughts with the information flowing around them. Although the journey can feel like it lasts for minutes or even days, the targets reappear instantly. Witnessing this chaotic flow of time and being bashed against objects from the past and future deals 5d8 mental damage and 5d6 bludgeoning damage to creatures in the area, with a Fortitude save. A creature that falls into time disappears until the end of your turn. It then reappears in the same space it left; if that space is occupied, it appears in the nearest empty space, chosen by the GM. Creatures that are immune to mental effects can still be affected by this spell but take no mental damage.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature falls into time. When it returns, it takes half damage.</p>\n<p><strong>Failure</strong> The creature falls into time. When it returns, it takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}.</p>\n<p><strong>Critical Failure</strong> The creature falls into time. When it returns, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2}.</p><hr /><p><strong>Heightened (+1)</strong> The bludgeoning damage increases by 2d6.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "area": 0,
+          "damage": {
+            "0": "0",
+            "1": "2d6"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 6
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "cast-into-time",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.OdqM06M0wDUqZWiR"
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.QZafTMcFTn4wokZ8"
+    },
+    {
+      "_id": "BWep9ckwAq5HuSGf",
+      "img": "systems/pf2e/icons/spells/stagnate-time.webp",
+      "name": "Stagnate Time",
+      "sort": 2020000,
+      "system": {
+        "location": {
+          "value": "HE0mVICYRV7g0Xdz",
+          "uses": {
+            "max": 2,
+            "value": 2
+          }
+        },
+        "area": {
+          "type": "burst",
+          "value": 20
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You examine the time stream in a particular area, then proceed to stick a few metaphorical pins into it, thickening and slowing down the flow of time until it rumbles along like a river of molasses. Any creature that begins its turn in the area must attempt a Will save.</p><hr /><p><strong>Success</strong> The creature is unaffected.</p>\n<p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} this turn.</p>\n<p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} this turn.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 5
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Dark Archive (Remastered)"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "stagnate-time",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.3E1p58MNQMO4GAxt"
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.BWep9ckwAq5HuSGf"
+    },
+    {
+      "_id": "rEoGAdSgjNww6rrO",
+      "img": "icons/magic/time/hourglass-tilted-gray.webp",
+      "name": "Slow",
+      "sort": 2030000,
+      "system": {
+        "location": {
+          "value": "HE0mVICYRV7g0Xdz",
+          "heightenedLevel": 6,
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You dilate the flow of time around the target, slowing its actions.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p>\n<p><strong>Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 minute.</p>\n<p><strong>Critical Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} for 1 minute.</p>\n<hr />\n<p><strong>Heightened (6th)</strong> You can target up to 10 creatures.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "heightening": {
+          "levels": {
+            "6": {
+              "target": {
+                "value": "10 creatures"
+              }
+            }
+          },
+          "type": "fixed"
+        },
+        "level": {
+          "value": 3
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "slow",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.WsUwpfmhKrKwoIe3"
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.rEoGAdSgjNww6rrO"
+    },
+    {
+      "_id": "2hcxlHw7AkvWbg7W",
+      "img": "systems/pf2e/icons/spells/time-jump.webp",
+      "name": "Time Jump",
+      "sort": 2040000,
+      "system": {
+        "location": {
+          "value": "HE0mVICYRV7g0Xdz",
+          "uses": {
+            "max": 3,
+            "value": 3
+          }
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You leap through time, appearing across the battlefield in the blink of an eye. You gain 2 actions, each of which must be used to Leap, Stand, Step, or Stride. If you have an appropriate Speed, you can add @UUID[Compendium.pf2e.actionspf2e.Item.H6v1VgowHaKHnVlG]{Burrow}, @UUID[Compendium.pf2e.actionspf2e.Item.pprgrYQ1QnIDGZiy]{Climb}, @UUID[Compendium.pf2e.actionspf2e.Item.cS9nfDRGD83bNU1p]{Fly}, or @UUID[Compendium.pf2e.actionspf2e.Item.c8TGiZ48ygoSPofx]{Swim} to this list.</p>\n<p>While you take these actions, time pauses. All other creatures are completely unaware of your actions, can't speak, and can't use any actions that would be triggered by your movement. While you're taking these actions, you can't take any other actions, including any that would be triggered by the move actions. Once the actions are complete, time starts again, and to onlookers, you seem to have suddenly teleported across the distance you traveled. Leaping forward through time is disorienting, so if you use <em>time jump</em> again within 1 minute of using the spell, you become @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 4} for 1 minute.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 3
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "1"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate"
+          ]
+        },
+        "slug": "time-jump",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.qJGW6BbIcU6sfA1d"
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.2hcxlHw7AkvWbg7W"
+    },
+    {
+      "_id": "ApVZnR6DqfETVd5j",
+      "img": "systems/pf2e/icons/spells/time-sense.webp",
+      "name": "Time Sense",
+      "sort": 2050000,
+      "system": {
+        "location": {
+          "value": "HE0mVICYRV7g0Xdz"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>When you Cast the Spell, you gain a perfect sense of time. You can learn exactly what time it is, down to the second. You can instead choose to gain a perfect sense of the calendar if you have knowledge in that area—if you're trained in Nature, you can learn exactly how long it is until sunrise and how many days until the next solstice. If you're trained in Astronomy Lore, you can learn precisely when any known predictable astronomical conjunction will begin and end, and so on.</p>\n<p>You can gain a +1 status bonus to one attack roll, Perception check, saving throw, or skill check you take on the same turn you cast time sense that requires extremely precise timing. If you choose to gain this bonus, you can't gain it again for 1 hour.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 1
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Dark Archive (Remastered)"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "1"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "cantrip",
+            "concentrate"
+          ]
+        },
+        "slug": "time-sense",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.BvNbDwFYaidKJG9j"
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.ApVZnR6DqfETVd5j"
     }
   ],
   "effects": [],

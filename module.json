@@ -28,26 +28,30 @@
       "label": "Cyclops Thresholders",
       "path": "packs/actors",
       "type": "Actor",
-      "system": "pf2e"
+      "system": "pf2e",
+      "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
     },
     {
       "name": "items",
       "label": "Cyclops Thresholders Items",
       "path": "packs/items",
       "type": "Item",
-      "system": "pf2e"
+      "system": "pf2e",
+      "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
     },
     {
       "name": "macros",
       "label": "Cyclops Thresholders Macros",
       "path": "packs/macros",
-      "type": "Macro"
+      "type": "Macro",
+      "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
     },
     {
       "name": "journal",
       "label": "Cyclops Thresholders Art",
       "path": "packs/journal",
-      "type": "JournalEntry"
+      "type": "JournalEntry",
+      "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
     }
   ],
   "relationships": {

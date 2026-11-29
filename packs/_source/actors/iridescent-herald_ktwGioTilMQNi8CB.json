@@ -725,7 +725,11 @@
       "sort": 1200000,
       "system": {
         "location": {
-          "value": "BggE6k0uZUojzKz8"
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
         },
         "area": null,
         "cost": {
@@ -803,7 +807,11 @@
       "sort": 1300000,
       "system": {
         "location": {
-          "value": "BggE6k0uZUojzKz8"
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
         },
         "area": null,
         "cost": {
@@ -955,7 +963,11 @@
       "sort": 1500000,
       "system": {
         "location": {
-          "value": "BggE6k0uZUojzKz8"
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
         },
         "area": null,
         "cost": {
@@ -1181,6 +1193,293 @@
       },
       "effects": [],
       "_key": "!actors.items!ktwGioTilMQNi8CB.SzS1WeoxYZjkTeBR"
+    },
+    {
+      "_id": "1N7eWPFlRX0c0KAd",
+      "img": "systems/pf2e/icons/spells/weird.webp",
+      "name": "Weird",
+      "sort": 5000000,
+      "system": {
+        "location": {
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "16d6",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "mental"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You fill the targets' minds with terrifying images of fearsome creatures, each drawn from the targets' worst fears. Only the targets can see their assailants. Each target takes 16d6 mental damage and must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}.</p>\n<p><strong>Critical Failure</strong> The target is so afraid, it might instantly die. It must attempt a Fortitude saving throw. If the target succeeds, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}, and it's also @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} until the end of its next turn unless it critically succeeded. If it fails, it is reduced to 0 Hit Points and dies.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 9
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "any number of creatures"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "death",
+            "emotion",
+            "fear",
+            "illusion",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "weird",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+      },
+      "effects": [],
+      "_key": "!actors.items!ktwGioTilMQNi8CB.1N7eWPFlRX0c0KAd"
+    },
+    {
+      "_id": "J1L46zh3P9Zb9C2I",
+      "img": "icons/magic/light/explosion-star-glow-blue-purple.webp",
+      "name": "Stars of Another Sky",
+      "sort": 5010000,
+      "system": {
+        "location": {
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "area": {
+          "type": "cylinder",
+          "value": 30
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You replace the sky with a mesmerizing vision of the Astral Plane's River of Souls, pulling creatures toward their final destiny. You can Cast this Spell only if you're outside. All creatures in the area must attempt a Will save, and they repeat the save each time you Sustain the spell.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and temporarily immune to stars of another sky for 1 day.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{Fascinated} by the beauty of the sky and rises 20 feet into the air. Creatures without a fly Speed remain in the air for the spell's duration but fall when they recover from their fascinated condition. A creature that reaches the top of the cylinder doesn't rise farther but takes @Damage[5d10[mental]] damage each time it starts its turn there due to a desire to become more immersed in the sky. Creatures without souls take double damage. If this damage drops the creature to 0 Hit Points, it dies instantly.</p>\n<p><strong>Failure</strong> As success, but the creature rises 50 feet into the air. Additionally, hostile actions don't affect its fascinated condition for 1 round.</p>\n<p><strong>Critical Failure</strong> As failure, but the creature rises 100 feet into the air.</p>"
+        },
+        "duration": {
+          "sustained": true,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 8
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": "100"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "death",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "stars-of-another-sky",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.o4ew3prcQTQ8suoa"
+      },
+      "effects": [],
+      "_key": "!actors.items!ktwGioTilMQNi8CB.J1L46zh3P9Zb9C2I"
+    },
+    {
+      "_id": "TvrhqLksAv4FUzWc",
+      "img": "icons/magic/time/hourglass-brown-orange.webp",
+      "name": "Cast into Time",
+      "sort": 5020000,
+      "system": {
+        "location": {
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 2,
+            "value": 2
+          }
+        },
+        "area": {
+          "type": "cone",
+          "value": 15
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "5d8",
+            "kinds": [
+              "damage"
+            ],
+            "type": "mental"
+          },
+          "1": {
+            "applyMod": false,
+            "category": null,
+            "formula": "5d6",
+            "kinds": [
+              "damage"
+            ],
+            "type": "bludgeoning"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You release a wave of temporal energy that sends creatures violently tumbling through time, scarring their thoughts with the information flowing around them. Although the journey can feel like it lasts for minutes or even days, the targets reappear instantly. Witnessing this chaotic flow of time and being bashed against objects from the past and future deals 5d8 mental damage and 5d6 bludgeoning damage to creatures in the area, with a Fortitude save. A creature that falls into time disappears until the end of your turn. It then reappears in the same space it left; if that space is occupied, it appears in the nearest empty space, chosen by the GM. Creatures that are immune to mental effects can still be affected by this spell but take no mental damage.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature falls into time. When it returns, it takes half damage.</p>\n<p><strong>Failure</strong> The creature falls into time. When it returns, it takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}.</p>\n<p><strong>Critical Failure</strong> The creature falls into time. When it returns, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2}.</p><hr /><p><strong>Heightened (+1)</strong> The bludgeoning damage increases by 2d6.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "area": 0,
+          "damage": {
+            "0": "0",
+            "1": "2d6"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 6
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "cast-into-time",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.OdqM06M0wDUqZWiR"
+      },
+      "effects": [],
+      "_key": "!actors.items!ktwGioTilMQNi8CB.TvrhqLksAv4FUzWc"
     }
   ],
   "effects": [],

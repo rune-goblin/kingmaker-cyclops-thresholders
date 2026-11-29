@@ -6,6 +6,8 @@ import { setUpCandlemere } from './art';
 import { addSealControl, openAllGates, placeHelixTiles, setAllHidden } from './helix';
 import { SPIRAL } from './swaps';
 import { addRegard, getRegard, registerRegard, setRegard } from './regard';
+import { registerLearn } from './learn';
+import { refreshCodex } from './treasure';
 
 interface ModuleApi {
   version: string;
@@ -120,6 +122,7 @@ async function promptReplace(): Promise<void> {
 
 Hooks.on('renderTileHUD', addSealControl);
 registerRegard();
+registerLearn();
 
 Hooks.once('ready', () => {
   const module = game.modules.get(MODULE_ID);
@@ -136,4 +139,13 @@ Hooks.once('ready', () => {
   };
   // `api` is the Foundry convention for a public API, but isn't a typed field on Module.
   if (module) (module as { api?: ModuleApi }).api = api;
+});
+
+Hooks.once('ready', () => {
+  if (!game.users.activeGM?.isSelf) return;
+  refreshCodex()
+    .then((count) => {
+      if (count) console.info(`${MODULE_ID} | Refreshed ${count} Codex of the Coterminous Gate cop(ies)`);
+    })
+    .catch((error: unknown) => console.error(`${MODULE_ID} | Codex refresh failed`, error));
 });

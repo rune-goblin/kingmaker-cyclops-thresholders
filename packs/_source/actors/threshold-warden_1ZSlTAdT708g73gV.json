@@ -506,6 +506,339 @@
       },
       "effects": [],
       "_key": "!actors.items!1ZSlTAdT708g73gV.pN8A2d7Vz5yuoJRr"
+    },
+    {
+      "_id": "DeVsS53fP2k77R9R",
+      "img": "systems/pf2e/icons/default-icons/spellcastingEntry.svg",
+      "name": "Occult Innate Spells",
+      "sort": 2000000,
+      "system": {
+        "autoHeightenLevel": {
+          "value": null
+        },
+        "description": {
+          "value": ""
+        },
+        "prepared": {
+          "flexible": false,
+          "value": "innate"
+        },
+        "proficiency": {
+          "value": 0
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": ""
+        },
+        "rules": [],
+        "showSlotlessLevels": {
+          "value": false
+        },
+        "slots": {},
+        "slug": null,
+        "spelldc": {
+          "dc": 34,
+          "mod": 0,
+          "value": 26
+        },
+        "tradition": {
+          "value": "occult"
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spellcastingEntry",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!1ZSlTAdT708g73gV.DeVsS53fP2k77R9R"
+    },
+    {
+      "_id": "FAP6VGYqLZdwMg4i",
+      "img": "systems/pf2e/icons/spells/collective-transposition.webp",
+      "name": "Collective Transposition",
+      "sort": 2010000,
+      "system": {
+        "location": {
+          "value": "DeVsS53fP2k77R9R",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "area": {
+          "type": "emanation",
+          "value": 30
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You teleport the targets to new positions within the area. The creatures must each be able to fit in their new space, and their positions must be unoccupied, entirely within the area, and in your line of sight. Unwilling creatures can attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target can teleport if it wants, but it chooses the destination within range.</p>\n<p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> You teleport the target and choose its destination.</p><hr /><p><strong>Heightened (+1)</strong> The number of targets increases by 1.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "levels": {
+            "7": {
+              "target": {
+                "value": "up to 3 creatures"
+              }
+            },
+            "8": {
+              "target": {
+                "value": "up to 4 creatures"
+              }
+            },
+            "9": {
+              "target": {
+                "value": "up to 5 creatures"
+              }
+            },
+            "10": {
+              "target": {
+                "value": "up to 6 creatures"
+              }
+            }
+          },
+          "type": "fixed"
+        },
+        "level": {
+          "value": 6
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core 2"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "up to 2 creatures"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "teleportation"
+          ]
+        },
+        "slug": "collective-transposition",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.c3XygMbzrZMgV1y3"
+      },
+      "effects": [],
+      "_key": "!actors.items!1ZSlTAdT708g73gV.FAP6VGYqLZdwMg4i"
+    },
+    {
+      "_id": "xYF0oXMCr5AFhMUg",
+      "img": "systems/pf2e/icons/spells/black-tentacles.webp",
+      "name": "Black Tentacles",
+      "sort": 2020000,
+      "system": {
+        "location": {
+          "value": "DeVsS53fP2k77R9R",
+          "uses": {
+            "max": 2,
+            "value": 2
+          }
+        },
+        "area": {
+          "details": "20-foot burst adjacent to a flat surface",
+          "type": "burst",
+          "value": 20
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "3d6",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "bludgeoning"
+          }
+        },
+        "defense": {
+          "passive": {
+            "statistic": "fortitude-dc"
+          },
+          "save": null
+        },
+        "description": {
+          "value": "<p><strong>Area</strong> 20-foot burst adjacent to a flat surface</p><hr /><p>Oily black tentacles rise up and attempt to capture creatures in the area. Make spell attack rolls against the Fortitude DC of each creature in the area. Any creature you succeed against is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{Grabbed} and takes 3d6 bludgeoning damage. Whenever a creature ends its turn in the area, the tentacles attempt to grab that creature if they haven't already, and they deal @Damage[1d6[bludgeoning]] damage to any creature already Grabbed.</p>\n<p>The tentacles' Escape DC is equal to your spell DC. A creature can attack a tentacle in an attempt to release its grip. Its AC is equal to your spell DC, and it is destroyed if it takes 12 or more damage. Even if destroyed, additional tentacles continue to grow in the area until the duration ends. You can Dismiss the spell.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 5
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "attack",
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "black-tentacles",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.2w4OpAGihn1JSHFD"
+      },
+      "effects": [],
+      "_key": "!actors.items!1ZSlTAdT708g73gV.xYF0oXMCr5AFhMUg"
+    },
+    {
+      "_id": "QSqbtIzA9XrTPtx9",
+      "img": "icons/equipment/shield/heater-steel-segmented-purple.webp",
+      "name": "Planar Tether",
+      "sort": 2030000,
+      "system": {
+        "location": {
+          "value": "DeVsS53fP2k77R9R",
+          "uses": {
+            "max": 3,
+            "value": 3
+          }
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You stitch the target to its current plane. While the target is affected by <em>planar tether</em>, the spell attempts to counteract any teleportation effect that would move the target, or any effect that would transport it to a different plane. <em>Planar tether</em>'s duration is determined by the target's Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The effect's duration is 1 minute.</p>\n<p><strong>Failure</strong> The effect's duration is 10 minutes.</p>\n<p><strong>Critical Failure</strong> The effect's duration is 1 hour.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "varies"
+        },
+        "level": {
+          "value": 4
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "planar-tether",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.ksLCg62cLOojw3gN"
+      },
+      "effects": [],
+      "_key": "!actors.items!1ZSlTAdT708g73gV.QSqbtIzA9XrTPtx9"
     }
   ],
   "effects": [],

@@ -47,11 +47,54 @@
         },
         "thinning": {
           "name": "The Thinning",
-          "text": "<p>The world feels thin, like a page held up to a lamp. Any mortal creature, you included, that teleports into, out of or within 1 mile of the Codex attempts a DC 11 flat check. On a failure, the teleportation fails and its action and spell are spent.</p>"
+          "text": "<p>The world feels thin, like a page held up to a lamp. Any mortal creature, you included, that teleports into, out of or within 1 mile of the Codex attempts a DC 11 flat check. On a failure, the teleportation fails and its action and spell are spent. Each failure draws the spheres' notice.</p>"
         },
         "arrival": {
           "name": "The Arrival",
           "text": "<p>The spheres are here.</p>"
+        }
+      }
+    },
+    "learn": {
+      "result": "{actor} attempted to learn {spell} ({rank}th rank): {outcome}. Regard +{cost}, now {regard}.",
+      "reroll": "{actor} rerolled; the earlier result's Regard and Glimpse are undone.",
+      "outcomes": {
+        "criticalSuccess": "critical success, learned",
+        "success": "success, learned",
+        "failure": "failure",
+        "criticalFailure": "critical failure and a Glimpse"
+      },
+      "glimpse": {
+        "title": "Glimpse: {name}",
+        "withering": {
+          "name": "Withering Moment",
+          "text": "For a heartbeat {actor} lives through years; their skin greys and their breath comes short.",
+          "cost": "Drained 2 for 24 hours."
+        },
+        "crowding": {
+          "name": "Crowding Spheres",
+          "text": "Spheres crowd {actor}'s thoughts.",
+          "cost": "Stupefied 2 for 24 hours."
+        },
+        "lagging": {
+          "name": "Lagging Shadow",
+          "text": "{actor}'s shadow trails a heartbeat behind and points towards the Codex.",
+          "cost": "Clumsy 2 for 24 hours."
+        },
+        "lostTime": {
+          "name": "Lost Time",
+          "text": "Part of {actor}'s morning study slips from memory.",
+          "cost": "One random unexpended prepared spell from their three highest ranks vanishes."
+        },
+        "strangersName": {
+          "name": "Stranger's Name",
+          "text": "{actor} speaks a stranger's name.",
+          "cost": "Frightened 1 for 24 hours. Something will answer to the name."
+        },
+        "returnedGaze": {
+          "name": "Returned Gaze",
+          "text": "Something looks back.",
+          "cost": "The gaze grows heavier."
         }
       }
     }

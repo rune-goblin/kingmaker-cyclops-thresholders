@@ -1,3 +1,54 @@
 .kingmaker-cyclops-thresholders {
   --kingmaker-cyclops-thresholders-accent: #6b21a8;
 }
+
+/* Codex rules tables. Foundry's sheet editor sets word-break: break-word, which lets a column shrink
+   to a single character, so auto layout crushes the short label columns ("Re/ga/rd"). These rules are
+   unlayered, so they beat Foundry's layered ones; pf2e's unlayered inline-link rules lose on specificity. */
+table.kct-table {
+  width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+table.kct-table th,
+table.kct-table td {
+  padding: 0.35rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.4;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
+table.kct-table a.inline-check,
+table.kct-table a.content-link {
+  word-break: normal;
+  white-space: nowrap;
+}
+
+table.kct-table .kct-key {
+  width: 1%;
+  white-space: nowrap;
+}
+
+table.kct-table td.kct-key {
+  font-weight: 600;
+}
+
+table.kct-table .kct-num {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+table.kct-table .kct-degree {
+  display: block;
+}
+
+table.kct-table .kct-degree + .kct-degree {
+  margin-top: 0.2rem;
+}

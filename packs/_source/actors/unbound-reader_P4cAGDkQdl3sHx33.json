@@ -75,7 +75,7 @@
         "value": 17
       },
       "privateNotes": "",
-      "publicNotes": "<p>An earlier reader of the Codex of the Coterminous Gate, who read to the last page and answered when the spheres called a name. Its robes still hang on a human shape, but from the wrists up its body has come apart into marble-sized iridescent globes that orbit where its head should be. It carries a copy of the Codex made of the same light, and it reads from it constantly.</p><p>It leads the Heralds, who arrive when the party's Regard reaches 10.</p>",
+      "publicNotes": "<p>A wizard who studied the Codex of the Coterminous Gate long before Foras, read to the last page and answered when the spheres called a name. It still prepares the spells it learned in life, the Codex's 9th-rank spells among them, though it never mastered the 10th. Its robes still hang on a human shape, but from the wrists up its body has come apart into marble-sized iridescent globes that orbit where its head should be. It carries a copy of the Codex made of the same light, and it reads from it constantly.</p><p>It leads the Heralds, who arrive when the party's Regard reaches 10.</p>",
       "publication": {
         "license": "ORC",
         "remaster": true,
@@ -436,10 +436,220 @@
       "_key": "!actors.items!P4cAGDkQdl3sHx33.UHO7FdsxAl0LkT8J"
     },
     {
-      "_id": "sn715j2UJFaNDxzw",
+      "_id": "kjKWREhbiGjlvhkT",
+      "img": "systems/pf2e/icons/default-icons/spellcastingEntry.svg",
+      "name": "Arcane Prepared Spells",
+      "sort": 2010000,
+      "system": {
+        "autoHeightenLevel": {
+          "value": null
+        },
+        "description": {
+          "value": ""
+        },
+        "prepared": {
+          "flexible": false,
+          "value": "prepared"
+        },
+        "proficiency": {
+          "value": 0
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": ""
+        },
+        "rules": [],
+        "showSlotlessLevels": {
+          "value": false
+        },
+        "slots": {
+          "slot0": {
+            "prepared": [
+              {
+                "id": "p3SKQOo6Cd6rvau5"
+              },
+              {
+                "id": "kHvRwMzzuVtYkwMJ"
+              },
+              {
+                "id": "FrCfZ4U2EqkNk6sE"
+              },
+              {
+                "id": "r6f4gUy0BQ8DEoFo"
+              },
+              {
+                "id": "gNCAI3Ao3pxTnHyf"
+              }
+            ],
+            "value": 5,
+            "max": 5
+          },
+          "slot1": {
+            "prepared": [
+              {
+                "id": "6t5YdIngBaVbVJBM"
+              },
+              {
+                "id": "QKnY8qS0BFn7Bwpk"
+              },
+              {
+                "id": "Z01BZGaG7yOh3FZ9"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot2": {
+            "prepared": [
+              {
+                "id": "NoDxQshIISj3bb56"
+              },
+              {
+                "id": "42ldGDinouxZjugn"
+              },
+              {
+                "id": "DD57Nb5srpS9wg1Q"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot3": {
+            "prepared": [
+              {
+                "id": "lRRLiiRejeKx0gbV"
+              },
+              {
+                "id": "C3lrAmSJ2km14IKC"
+              },
+              {
+                "id": "zi2Eg3h0p54qGzTY"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot4": {
+            "prepared": [
+              {
+                "id": "dXt5yN84Bl3WWWqW"
+              },
+              {
+                "id": "ibY6PFcv7DJzk3i8"
+              },
+              {
+                "id": "ju6BRoQowFgsH9R1"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot5": {
+            "prepared": [
+              {
+                "id": "YpX4nVrRtdVlC1fD"
+              },
+              {
+                "id": "BUiTue7fiPgpoiN4"
+              },
+              {
+                "id": "au9KWLFbAzjQ05OI"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot6": {
+            "prepared": [
+              {
+                "id": "43qHdKCRGD4fc2jD"
+              },
+              {
+                "id": "mt9qrnRBBtGaprBP"
+              },
+              {
+                "id": "hLERW0CbvaQqrpxC"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot7": {
+            "prepared": [
+              {
+                "id": "CduFxFv3il5Qf5OR"
+              },
+              {
+                "id": "rK0tCb27brLe0Vyh"
+              },
+              {
+                "id": "CduFxFv3il5Qf5OR"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot8": {
+            "prepared": [
+              {
+                "id": "lr7HiKRkf3hlrHsO"
+              },
+              {
+                "id": "aS0fH5EEg14TIcpo"
+              },
+              {
+                "id": "Do3JD61rztPeHmI1"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          },
+          "slot9": {
+            "prepared": [
+              {
+                "id": "g6pD96mjTwnxv9aL"
+              },
+              {
+                "id": "qmlCEVlv5L2ug3oI"
+              },
+              {
+                "id": "aCfCh95aMwBwJ5Zb"
+              }
+            ],
+            "value": 3,
+            "max": 3
+          }
+        },
+        "slug": null,
+        "spelldc": {
+          "dc": 40,
+          "mod": 0,
+          "value": 32
+        },
+        "tradition": {
+          "value": "arcane"
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spellcastingEntry",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.kjKWREhbiGjlvhkT"
+    },
+    {
+      "_id": "38AibNyyurlGFb0E",
       "img": "systems/pf2e/icons/default-icons/spellcastingEntry.svg",
       "name": "Occult Innate Spells",
-      "sort": 500000,
+      "sort": 2000000,
       "system": {
         "autoHeightenLevel": {
           "value": null
@@ -460,12 +670,15 @@
           "title": ""
         },
         "rules": [],
+        "showSlotlessLevels": {
+          "value": false
+        },
         "slots": {},
         "slug": null,
         "spelldc": {
-          "dc": 39,
+          "dc": 40,
           "mod": 0,
-          "value": 31
+          "value": 32
         },
         "tradition": {
           "value": "occult"
@@ -483,21 +696,18 @@
         "compendiumSource": null
       },
       "effects": [],
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.sn715j2UJFaNDxzw"
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.38AibNyyurlGFb0E"
     },
     {
-      "_id": "1QhqBTge1EU6rKbO",
-      "img": "systems/pf2e/icons/spells/visions-of-danger.webp",
-      "name": "Visions of Danger",
-      "sort": 600000,
+      "_id": "p3SKQOo6Cd6rvau5",
+      "img": "systems/pf2e/icons/spells/daze.webp",
+      "name": "Daze",
+      "sort": 2020000,
       "system": {
         "location": {
-          "value": "sn715j2UJFaNDxzw"
+          "value": "kjKWREhbiGjlvhkT"
         },
-        "area": {
-          "type": "burst",
-          "value": 30
-        },
+        "area": null,
         "cost": {
           "value": ""
         },
@@ -506,7 +716,7 @@
           "0": {
             "applyMod": false,
             "category": null,
-            "formula": "8d8",
+            "formula": "1d6",
             "kinds": [
               "damage"
             ],
@@ -521,53 +731,54 @@
           }
         },
         "description": {
-          "value": "<p>An illusion of horrific creatures fills the spell's area. The creatures look like Tiny swarming monsters with a specific appearance of your choice, such as fiendish flies or animated saw blades. The burst deals 8d8 mental damage with a basic Will save to each creature that's inside the burst when it's created, enters the burst, or starts its turn inside the burst. A creature that critically succeeds at its Will save can immediately attempt to disbelieve the illusion. A creature that tries to Interact with the monsters or observes one with a @UUID[Compendium.pf2e.actionspf2e.Item.BlAOM2X92SI6HMtJ]{Seek} action can attempt to disbelieve the illusion. Creatures that disbelieve the illusion take no damage from the illusion thereafter.</p><hr /><p><strong>Heightened (+1)</strong> The mental damage increases by 1d8</p>"
+          "value": "<p>You push into the target's mind and daze it with a mental jolt. The jolt deals 1d6 mental damage, with a basic Will save. If the target critically fails the save, it is also @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The damage increases by 1d6.</p>"
         },
         "duration": {
           "sustained": false,
-          "value": "1 minute"
+          "value": ""
         },
         "heightening": {
-          "area": 0,
           "damage": {
-            "0": "1d8"
+            "0": "1d6"
           },
-          "interval": 1,
+          "interval": 2,
           "type": "interval"
         },
         "level": {
-          "value": 7
+          "value": 1
         },
         "publication": {
           "license": "ORC",
           "remaster": true,
-          "title": "Pathfinder Player Core 2"
+          "title": "Pathfinder Player Core"
         },
         "range": {
-          "value": "500 feet"
+          "value": "60 feet"
         },
         "requirements": "",
         "rules": [],
         "target": {
-          "value": ""
+          "value": "1 creature"
         },
         "time": {
-          "value": "3"
+          "value": "2"
         },
         "traits": {
           "rarity": "common",
           "traditions": [
+            "arcane",
+            "divine",
             "occult"
           ],
           "value": [
-            "auditory",
+            "cantrip",
             "concentrate",
-            "illusion",
             "manipulate",
-            "visual"
+            "mental",
+            "nonlethal"
           ]
         },
-        "slug": "visions-of-danger",
+        "slug": "daze",
         "_migration": {
           "version": 0.959,
           "previous": null
@@ -578,28 +789,266 @@
         "coreVersion": "14.361",
         "systemId": "pf2e",
         "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.pf2e.spells-srd.Item.jBGAYmR0BkkbpJvG"
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.4gBIw4IDrSfFHik4"
       },
       "effects": [],
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.1QhqBTge1EU6rKbO"
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.p3SKQOo6Cd6rvau5"
     },
     {
-      "_id": "rsVclNOErom8ftEs",
-      "img": "icons/magic/earth/explosion-lava-stone-red.webp",
-      "name": "Phantasmal Calamity",
-      "sort": 700000,
+      "_id": "kHvRwMzzuVtYkwMJ",
+      "img": "systems/pf2e/icons/spells/detect-magic.webp",
+      "name": "Detect Magic",
+      "sort": 2030000,
       "system": {
         "location": {
-          "value": "sn715j2UJFaNDxzw",
-          "uses": {
-            "max": 2,
-            "value": 2
-          }
+          "value": "kjKWREhbiGjlvhkT"
         },
         "area": {
-          "type": "burst",
+          "type": "emanation",
           "value": 30
         },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You send out a pulse that registers the presence of magic. You receive no information beyond the presence or absence of magic. You can choose to ignore magic you're fully aware of, such as the magic items and ongoing spells of you and your allies. You detect illusion magic only if that magic's effect has a lower rank than the rank of your <em>detect magic</em> spell. However, items that have an illusion aura but aren't deceptive in appearance (such as an <em>invisibility potion</em>) typically are detected normally.</p><hr /><p><strong>Heightened (3rd)</strong> You learn the rank or level of the most powerful magical effect the spell detects, as determined by the GM.</p>\n<p><strong>Heightened (4th)</strong> As 3rd rank, but you also pinpoint the source of the highest-rank magic. Like for an imprecise sense, you don't learn the exact location, but can narrow down the source to within a 5-foot cube (or the nearest if larger than that).</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 1
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "cantrip",
+            "concentrate",
+            "detection",
+            "manipulate"
+          ]
+        },
+        "slug": "detect-magic",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.gpzpAAAJ1Lza2JVl"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.kHvRwMzzuVtYkwMJ"
+    },
+    {
+      "_id": "FrCfZ4U2EqkNk6sE",
+      "img": "systems/pf2e/icons/spells/phase-bolt.webp",
+      "name": "Phase Bolt",
+      "sort": 2040000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "nqp6byhfcwbvtstj": {
+            "applyMod": false,
+            "category": null,
+            "formula": "3d4",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "piercing"
+          }
+        },
+        "defense": null,
+        "description": {
+          "value": "<p>You point your finger and project a bolt of magical energy that stutters in and out of phase until it reaches the target. Make a ranged spell attack roll against your target's AC; if the target has any circumstance bonuses to AC (such as from a shield or cover), reduce that bonus by 2 for this attack. On a success, you deal 3d4 piercing damage.</p><hr /><p><strong>Critical Success</strong> The target takes double damage.</p>\n<p><strong>Success</strong> The target takes full damage.</p><hr /><p><strong>Heightened (+1)</strong> The bolt's damage increases by 1d4.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "damage": {
+            "nqp6byhfcwbvtstj": "1d4"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 1
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Dark Archive (Remastered)"
+        },
+        "range": {
+          "value": "60 feet"
+        },
+        "requirements": "",
+        "rules": [
+          {
+            "key": "EphemeralEffect",
+            "predicate": [
+              "item:slug:phase-bolt"
+            ],
+            "selectors": [
+              "spell-attack-roll"
+            ],
+            "uuid": "Compendium.pf2e.spell-effects.Item.ZVPlFsk5Zimd8Mc9"
+          }
+        ],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "attack",
+            "cantrip",
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "phase-bolt",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.5gophZ4AOKW4VW27"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.FrCfZ4U2EqkNk6sE"
+    },
+    {
+      "_id": "r6f4gUy0BQ8DEoFo",
+      "img": "systems/pf2e/icons/spells/time-sense.webp",
+      "name": "Time Sense",
+      "sort": 2050000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>When you Cast the Spell, you gain a perfect sense of time. You can learn exactly what time it is, down to the second. You can instead choose to gain a perfect sense of the calendar if you have knowledge in that area—if you're trained in Nature, you can learn exactly how long it is until sunrise and how many days until the next solstice. If you're trained in Astronomy Lore, you can learn precisely when any known predictable astronomical conjunction will begin and end, and so on.</p>\n<p>You can gain a +1 status bonus to one attack roll, Perception check, saving throw, or skill check you take on the same turn you cast time sense that requires extremely precise timing. If you choose to gain this bonus, you can't gain it again for 1 hour.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 1
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Dark Archive (Remastered)"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "1"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "cantrip",
+            "concentrate"
+          ]
+        },
+        "slug": "time-sense",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.BvNbDwFYaidKJG9j"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.r6f4gUy0BQ8DEoFo"
+    },
+    {
+      "_id": "gNCAI3Ao3pxTnHyf",
+      "img": "systems/pf2e/icons/spells/chill-touch.webp",
+      "name": "Void Warp",
+      "sort": 2060000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
         "cost": {
           "value": ""
         },
@@ -608,37 +1057,36 @@
           "0": {
             "applyMod": false,
             "category": null,
-            "formula": "11d6",
+            "formula": "2d4",
             "kinds": [
               "damage"
             ],
             "materials": [],
-            "type": "mental"
+            "type": "void"
           }
         },
         "defense": {
           "save": {
             "basic": true,
-            "statistic": "will"
+            "statistic": "fortitude"
           }
         },
         "description": {
-          "value": "<p>A vision of apocalyptic destruction fills the mind of each creature in the area. The vision deals 11d6 mental damage (basic Will save). On a critical failure, the creature must also succeed at a @Check[reflex] save or believe it's trapped (stuck in a fissure, adrift at sea, or some other fate in keeping with its vision). If it fails the second save, it's also @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned} for 1 minute. It can attempt a new Will save at the end of each of its turns, and on a success, it disbelieves the illusion and recovers from the stunned condition.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>"
+          "value": "<p>You call upon the Void to harm life force. The target takes 2d4 void damage with a basic Fortitude save. On a critical failure, the target is also @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled 1} until the start of your next turn.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d4.</p>"
         },
         "duration": {
           "sustained": false,
           "value": ""
         },
         "heightening": {
-          "area": 0,
           "damage": {
-            "0": "2d6"
+            "0": "1d4"
           },
           "interval": 1,
           "type": "interval"
         },
         "level": {
-          "value": 6
+          "value": 1
         },
         "publication": {
           "license": "ORC",
@@ -646,7 +1094,857 @@
           "title": "Pathfinder Player Core"
         },
         "range": {
-          "value": "500 feet"
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 living creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "cantrip",
+            "concentrate",
+            "manipulate",
+            "void"
+          ]
+        },
+        "slug": "void-warp",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.mAMEt4FFbdqoRnkN"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.gNCAI3Ao3pxTnHyf"
+    },
+    {
+      "_id": "6t5YdIngBaVbVJBM",
+      "img": "systems/pf2e/icons/spells/deja-vu.webp",
+      "name": "Déjà Vu",
+      "sort": 2070000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You loop a thought process in the target's mind, forcing it to repeat a moment's worth of actions. The target must attempt a Will save. If the target fails, whatever actions the target uses on its next turn, it must repeat on its following turn. The actions must be repeated in the same order and as close to the same specifics as possible. For example, if the target makes an attack, it must repeat the attack against the same creature, if possible, and if the target moves, it must move the same distance and direction, if possible, on its next turn.</p>\n<p>If the target can't repeat an action, such as Casting a Spell that has been exhausted or needing to target a creature that has died, it can act as it chooses for that action but becomes @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} until the end of its turn.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "2 rounds"
+        },
+        "level": {
+          "value": 1
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core 2"
+        },
+        "range": {
+          "value": "100 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "incapacitation",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "déjà-vu",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.rerNA6YZsdxuJYt3"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.6t5YdIngBaVbVJBM"
+    },
+    {
+      "_id": "QKnY8qS0BFn7Bwpk",
+      "img": "systems/pf2e/icons/spells/magic-missile.webp",
+      "name": "Force Barrage",
+      "sort": 2080000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "1d4+1",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "force"
+          }
+        },
+        "defense": null,
+        "description": {
+          "value": "<p>You fire a shard of solidified magic toward a creature that you can see. It automatically hits and deals 1d4+1 force damage. For each additional action you use when Casting the Spell, increase the number of shards you shoot by one, to a maximum of three shards for 3 actions. You choose the target for each shard individually. If you shoot more than one shard at the same target, combine the damage before applying bonuses or penalties to damage, resistances, weaknesses, and so forth.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> You fire one additional shard with each action you spend.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 1
+        },
+        "overlays": {},
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "1 to 3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "force",
+            "manipulate"
+          ]
+        },
+        "slug": "force-barrage",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.gKKqvLohtrSJj3BM"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.QKnY8qS0BFn7Bwpk"
+    },
+    {
+      "_id": "Z01BZGaG7yOh3FZ9",
+      "img": "icons/creatures/eyes/human-single-brown.webp",
+      "name": "Anticipate Peril",
+      "sort": 2090000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You grant the target brief foresight. The target gains a +1 status bonus to its next initiative roll, after which the spell ends.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The status bonus increases by 1, to a maximum of +4 at 7th rank.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.4ag0OHKfjROmR4Pm]{Spell Effect: Anticipate Peril}</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "10 minutes"
+        },
+        "level": {
+          "value": 1
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Lost Omens Divine Mysteries"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "anticipate-peril",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.EUMjrJJwSgsqNidi"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.Z01BZGaG7yOh3FZ9"
+    },
+    {
+      "_id": "NoDxQshIISj3bb56",
+      "img": "systems/pf2e/icons/spells/dispel-magic.webp",
+      "name": "Dispel Magic",
+      "sort": 2100000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": true,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You unravel the magic behind a spell or effect. Attempt a counteract check against the target. If you successfully counteract a magic item, the item becomes a mundane item of its type for 10 minutes. This doesn't change the item's non-magical properties. If the target is an artifact or similar item, you automatically fail.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 2
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 spell effect or unattended magic item"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "dispel-magic",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.9HpwDN4MYQJnW0LG"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.NoDxQshIISj3bb56"
+    },
+    {
+      "_id": "42ldGDinouxZjugn",
+      "img": "systems/pf2e/icons/spells/see-invisibility.webp",
+      "name": "See the Unseen",
+      "sort": 2110000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>Your gaze pierces through illusions and finds @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{Invisible} creatures and spirits. You can see invisible creatures as though they weren't invisible, although their features are blurred, making them @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} and difficult to identify. You can also see incorporeal creatures, like ghosts, phased through an object from within 10 feet of an object's surface as blurry shapes seen through those objects. Subtler clues also grant you a +2 status bonus to checks you make to disbelieve illusions.</p>\n<hr />\n<p><strong>Heightened (5th)</strong> This spell has a duration of 8 hours.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.T5bk6UH7yuYog1Fp]{Spell Effect: See the Unseen}</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "10 minutes"
+        },
+        "level": {
+          "value": 2
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "revelation"
+          ]
+        },
+        "slug": "see-the-unseen",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.jwK43yKsHTkJQvQ9"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.42ldGDinouxZjugn"
+    },
+    {
+      "_id": "DD57Nb5srpS9wg1Q",
+      "img": "systems/pf2e/icons/spells/loose-times-arrow.webp",
+      "name": "Loose Time's Arrow",
+      "sort": 2120000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You pluck the time stream like a bow—pull one string back, release, and watch a creature fly. All affected targets are @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{Quickened}. They can use the extra action only to Step or Stride.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "until the end of your next turn"
+        },
+        "level": {
+          "value": 2
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Dark Archive (Remastered)"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "up to 6 creatures"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "loose-times-arrow",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.DD57Nb5srpS9wg1Q"
+    },
+    {
+      "_id": "lRRLiiRejeKx0gbV",
+      "img": "icons/magic/time/hourglass-tilted-gray.webp",
+      "name": "Slow",
+      "sort": 2130000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You dilate the flow of time around the target, slowing its actions.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p>\n<p><strong>Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 minute.</p>\n<p><strong>Critical Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} for 1 minute.</p>\n<hr />\n<p><strong>Heightened (6th)</strong> You can target up to 10 creatures.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "heightening": {
+          "levels": {
+            "6": {
+              "target": {
+                "value": "10 creatures"
+              }
+            }
+          },
+          "type": "fixed"
+        },
+        "level": {
+          "value": 3
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "slow",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.WsUwpfmhKrKwoIe3"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.lRRLiiRejeKx0gbV"
+    },
+    {
+      "_id": "C3lrAmSJ2km14IKC",
+      "img": "systems/pf2e/icons/spells/haste.webp",
+      "name": "Haste",
+      "sort": 2140000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>Magic empowers the target to act faster. It gains the @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{Quickened} condition and can use the extra action each round only for Strike and Stride actions.</p>\n<hr />\n<p><strong>Heightened (7th)</strong> You can target up to 6 creatures.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.ElkXovNrHB0Doi6O]{Spell Effect: Haste}</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "heightening": {
+          "levels": {
+            "7": {
+              "target": {
+                "value": "6 creatures"
+              }
+            }
+          },
+          "type": "fixed"
+        },
+        "level": {
+          "value": 3
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "haste",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.o6YCGx4lycsYpww4"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.C3lrAmSJ2km14IKC"
+    },
+    {
+      "_id": "zi2Eg3h0p54qGzTY",
+      "img": "icons/tools/navigation/hourglass.webp",
+      "name": "Curse of Lost Time",
+      "sort": 2150000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": true,
+        "damage": {
+          "pEPeRZBo0RPvHAd9": {
+            "applyMod": false,
+            "category": null,
+            "formula": "4d6",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "untyped"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You curse the target with rapid aging or erosion. The effect depends on whether the target is an object, a construct, or a living creature. Artifacts, along with objects and constructs made of precious materials (as determined by the GM), are immune.</p>\n<hr />\n<ul>\n<li><strong>Object</strong> If the object is attended, its bearer can attempt a Fortitude save. If the bearer fails or the object is unattended, the object immediately takes 4d6 damage (applying Hardness normally) and the item is cursed with an unlimited duration. Until the curse ends, the item becomes shoddy and can't be @UUID[Compendium.pf2e.actionspf2e.Item.bT3skovyLUtP22ME]{Repaired}, and the curse attempts to counteract any spell that would restore the object's Hit Points. @UUID[Compendium.pf2e.spells-srd.Item.SUKaxVZW2TlM8lu0]{Cleanse Affliction} can target an item affected by this spell.</li>\n<li><strong>Construct</strong> The construct takes 4d6 damage (basic Fortitude save). On a failure, for 1 hour the construct is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1}, is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled 1}, and can't be Repaired, and the curse attempts to counteract any spell that would restore the construct's Hit Points. On a critical failure, these effects have an unlimited duration.</li>\n<li><strong>Living Creature</strong> The living creature must attempt a Fortitude save. Ageless creatures are immune.\n<ul>\n<li><strong>Critical Success</strong> The living creature is unaffected.</li>\n<li><strong>Success</strong> The living creature briefly ages, becoming clumsy 1 and enfeebled 1 for 1 round.</li>\n<li><strong>Failure</strong> As success, with a duration of 1 hour.</li>\n<li><strong>Critical Failure</strong> As success, with an unlimited duration.</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "varies"
+        },
+        "heightening": {
+          "damage": {
+            "pEPeRZBo0RPvHAd9": "1d6"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 3
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core 2"
+        },
+        "range": {
+          "value": "touch"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 Large or smaller object, construct, or living creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "curse",
+            "manipulate",
+            "void"
+          ]
+        },
+        "slug": "curse-of-lost-time",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.B3eLlbaPxOYHcs1o"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.zi2Eg3h0p54qGzTY"
+    },
+    {
+      "_id": "dXt5yN84Bl3WWWqW",
+      "img": "systems/pf2e/icons/spells/phantasmal-killer.webp",
+      "name": "Phantasmal Killer",
+      "sort": 2160000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You create a phantasmal image of the most fearsome creature imaginable to the target. Only the spell's target can see the killer, though you can see the vague shape of the illusion as it races forth to attack. The effect of the killer is based on the outcome of the target's Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes @Damage[4d6[mental]] damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Failure</strong> The target takes @Damage[(max(8,@item.rank*2))d6[mental]] damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}.</p>\n<p><strong>Critical Failure</strong> The target is so afraid it might die. It must attempt a @Check[fortitude|traits:incapacitation] save; if the target fails, it dies. On a successful Fortitude save, the target takes @Damage[(max(12,@item.rank*3))d6[mental]] damage, is @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} until the end of its next turn, and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 4}. This effect has the incapacitation trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6 on a failure and by 3d6 on a critical failure.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 4
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 living creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "death",
+            "emotion",
+            "fear",
+            "illusion",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "phantasmal-killer",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.tlcrVRqW1MSKJ5IC"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.dXt5yN84Bl3WWWqW"
+    },
+    {
+      "_id": "ibY6PFcv7DJzk3i8",
+      "img": "systems/pf2e/icons/spells/blink.webp",
+      "name": "Flicker",
+      "sort": 2170000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You flicker quickly between your current plane and another. You gain resistance 5 to all damage, except force. At the end of each of your turns, you automatically teleport 10 feet in a random direction, as determined by the GM. You can Sustain the spell to teleport in this way.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.ZlsuhS9J0S3PuvCO]{Spell Effect: Flicker}</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The resistance increases by 3.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 4
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": ""
         },
         "requirements": "",
         "rules": [],
@@ -664,12 +1962,11 @@
           ],
           "value": [
             "concentrate",
-            "illusion",
             "manipulate",
-            "mental"
+            "teleportation"
           ]
         },
-        "slug": "phantasmal-calamity",
+        "slug": "flicker",
         "_migration": {
           "version": 0.959,
           "previous": null
@@ -680,106 +1977,19 @@
         "coreVersion": "14.361",
         "systemId": "pf2e",
         "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.pf2e.spells-srd.Item.0XP2XOxT9VSiXFDr"
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.zR67Rt3UMHKC5evy"
       },
       "effects": [],
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.rsVclNOErom8ftEs"
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.ibY6PFcv7DJzk3i8"
     },
     {
-      "_id": "RGq9BsFy8aUGoS1h",
-      "img": "icons/magic/fire/barrier-shield-explosion-yellow.webp",
-      "name": "Synaptic Pulse",
-      "sort": 800000,
-      "system": {
-        "location": {
-          "value": "sn715j2UJFaNDxzw",
-          "uses": {
-            "max": 2,
-            "value": 2
-          }
-        },
-        "area": {
-          "type": "emanation",
-          "value": 30
-        },
-        "cost": {
-          "value": ""
-        },
-        "counteraction": false,
-        "damage": {},
-        "defense": {
-          "save": {
-            "basic": false,
-            "statistic": "will"
-          }
-        },
-        "description": {
-          "value": "<p>You emit a pulsating mental blast that penetrates the minds of all enemies in the area. Each enemy in the area must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}.</p>\n<p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 2}.</p>\n<p><strong>Critical Failure</strong> The creature is Stunned for 1 round.</p>"
-        },
-        "duration": {
-          "sustained": false,
-          "value": "1 round"
-        },
-        "level": {
-          "value": 5
-        },
-        "publication": {
-          "license": "ORC",
-          "remaster": true,
-          "title": "Pathfinder Player Core"
-        },
-        "range": {
-          "value": ""
-        },
-        "requirements": "",
-        "rules": [],
-        "target": {
-          "value": ""
-        },
-        "time": {
-          "value": "2"
-        },
-        "traits": {
-          "rarity": "common",
-          "traditions": [
-            "occult"
-          ],
-          "value": [
-            "concentrate",
-            "incapacitation",
-            "manipulate",
-            "mental"
-          ]
-        },
-        "slug": "synaptic-pulse",
-        "_migration": {
-          "version": 0.959,
-          "previous": null
-        }
-      },
-      "type": "spell",
-      "_stats": {
-        "coreVersion": "14.361",
-        "systemId": "pf2e",
-        "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.pf2e.spells-srd.Item.BilnTGuXrof9Dt9D"
-      },
-      "effects": [],
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.RGq9BsFy8aUGoS1h"
-    },
-    {
-      "_id": "tURlls5qULl3K3fY",
+      "_id": "ju6BRoQowFgsH9R1",
       "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
       "name": "Translocate",
-      "sort": 900000,
+      "sort": 2180000,
       "system": {
         "location": {
-          "value": "sn715j2UJFaNDxzw",
-          "heightenedLevel": 5,
-          "uses": {
-            "max": 3,
-            "value": 3
-          }
+          "value": "kjKWREhbiGjlvhkT"
         },
         "area": null,
         "cost": {
@@ -850,16 +2060,1245 @@
         "compendiumSource": "Compendium.pf2e.spells-srd.Item.VlNcjmYyu95vOUe8"
       },
       "effects": [],
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.tURlls5qULl3K3fY"
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.ju6BRoQowFgsH9R1"
     },
     {
-      "_id": "pOC7fwyTtU4E3c2v",
-      "img": "systems/pf2e/icons/spells/mind-reading.webp",
-      "name": "Mind Reading",
-      "sort": 1000000,
+      "_id": "YpX4nVrRtdVlC1fD",
+      "img": "systems/pf2e/icons/spells/black-tentacles.webp",
+      "name": "Black Tentacles",
+      "sort": 2190000,
       "system": {
         "location": {
-          "value": "sn715j2UJFaNDxzw"
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": {
+          "details": "20-foot burst adjacent to a flat surface",
+          "type": "burst",
+          "value": 20
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "3d6",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "bludgeoning"
+          }
+        },
+        "defense": {
+          "passive": {
+            "statistic": "fortitude-dc"
+          },
+          "save": null
+        },
+        "description": {
+          "value": "<p><strong>Area</strong> 20-foot burst adjacent to a flat surface</p><hr /><p>Oily black tentacles rise up and attempt to capture creatures in the area. Make spell attack rolls against the Fortitude DC of each creature in the area. Any creature you succeed against is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{Grabbed} and takes 3d6 bludgeoning damage. Whenever a creature ends its turn in the area, the tentacles attempt to grab that creature if they haven't already, and they deal @Damage[1d6[bludgeoning]] damage to any creature already Grabbed.</p>\n<p>The tentacles' Escape DC is equal to your spell DC. A creature can attack a tentacle in an attempt to release its grip. Its AC is equal to your spell DC, and it is destroyed if it takes 12 or more damage. Even if destroyed, additional tentacles continue to grow in the area until the duration ends. You can Dismiss the spell.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 5
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "attack",
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "black-tentacles",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.2w4OpAGihn1JSHFD"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.YpX4nVrRtdVlC1fD"
+    },
+    {
+      "_id": "BUiTue7fiPgpoiN4",
+      "img": "systems/pf2e/icons/spells/rewinding-step.webp",
+      "name": "Rewinding Step",
+      "sort": 2200000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You anchor your location in time so that you can swiftly retrace your steps later with complex chronomancy. The space you're in when you Cast the Spell becomes your temporal anchor space. While you're within 500 feet of your temporal anchor space, you can Sustain this spell to instantaneously return to that space (you don't need to have line of effect). The spell then ends. You bring any items that are in your possession with you when you take the action to return.</p>\n<p>If the anchor space is occupied when you attempt to return to it or if this spell would bring another creature with you, the spell fails to transport you, then ends.</p><hr /><p><strong>Heightened (7th)</strong> You can return if you're within 1,000 feet of your anchor space.</p>\n<p><strong>Heightened (9th)</strong> You can return if you're within 1 mile of your anchor space.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "10 minutes"
+        },
+        "level": {
+          "value": 5
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "1 minute"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "rewinding-step",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.5tpk4Q2QI3FVhm99"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.BUiTue7fiPgpoiN4"
+    },
+    {
+      "_id": "au9KWLFbAzjQ05OI",
+      "img": "systems/pf2e/icons/spells/banishment.webp",
+      "name": "Banishment",
+      "sort": 2210000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You send the target back to its home plane. The target must attempt a Will save. You can spend an extra action while Casting this Spell and add a cost to the spell to give the creature a –2 circumstance penalty to its save. The cost must be a specially gathered object that is anathema to the creature. This spell fails if you aren't on your home plane when you cast it.</p>\n<hr />\n<p><strong>Critical Success</strong> The target resists being banished and you are @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}.</p>\n<p><strong>Success</strong> The target resists being banished.</p>\n<p><strong>Failure</strong> The target is banished.</p>\n<p><strong>Critical Failure</strong> The target is banished and can't return by any means to the plane it's banished from for 1 week.</p>\n<hr />\n<p><strong>Heightened (9th)</strong> You can target up to 10 creatures. The extra cost affects targets to which it is anathema.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "levels": {
+            "9": {
+              "target": {
+                "value": "10 creatures that aren't on their home plane"
+              }
+            }
+          },
+          "type": "fixed"
+        },
+        "level": {
+          "value": 5
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature that isn't on its home plane"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "incapacitation",
+            "manipulate"
+          ]
+        },
+        "slug": "banishment",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.bay4AfSu2iIozNNW"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.au9KWLFbAzjQ05OI"
+    },
+    {
+      "_id": "43qHdKCRGD4fc2jD",
+      "img": "icons/magic/time/hourglass-brown-orange.webp",
+      "name": "Cast into Time",
+      "sort": 2220000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": {
+          "type": "cone",
+          "value": 15
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "5d8",
+            "kinds": [
+              "damage"
+            ],
+            "type": "mental"
+          },
+          "1": {
+            "applyMod": false,
+            "category": null,
+            "formula": "5d6",
+            "kinds": [
+              "damage"
+            ],
+            "type": "bludgeoning"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You release a wave of temporal energy that sends creatures violently tumbling through time, scarring their thoughts with the information flowing around them. Although the journey can feel like it lasts for minutes or even days, the targets reappear instantly. Witnessing this chaotic flow of time and being bashed against objects from the past and future deals 5d8 mental damage and 5d6 bludgeoning damage to creatures in the area, with a Fortitude save. A creature that falls into time disappears until the end of your turn. It then reappears in the same space it left; if that space is occupied, it appears in the nearest empty space, chosen by the GM. Creatures that are immune to mental effects can still be affected by this spell but take no mental damage.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature falls into time. When it returns, it takes half damage.</p>\n<p><strong>Failure</strong> The creature falls into time. When it returns, it takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}.</p>\n<p><strong>Critical Failure</strong> The creature falls into time. When it returns, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2}.</p><hr /><p><strong>Heightened (+1)</strong> The bludgeoning damage increases by 2d6.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "area": 0,
+          "damage": {
+            "0": "0",
+            "1": "2d6"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 6
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "cast-into-time",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.OdqM06M0wDUqZWiR"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.43qHdKCRGD4fc2jD"
+    },
+    {
+      "_id": "mt9qrnRBBtGaprBP",
+      "img": "systems/pf2e/icons/spells/disintegrate.webp",
+      "name": "Disintegrate",
+      "sort": 2230000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "12d10",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "untyped"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": true,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>A black tracer bolt flies toward your target, and upon making contact intensifies into a powerful destructive beam. Make a spell attack against the target. If you hit an object or force construct (such as a wall of force), it's destroyed with no save unless it's an artifact or similarly powerful. A single casting can destroy no more than a 10-foot cube of matter. If you hit a creature, it takes 12d10 damage (no damage type) with a basic Fortitude save. If you critically hit, the target gets a result one degree of success worse than the outcome of its Fortitude save. A creature reduced to 0 HP is blasted to fine powder; its gear remains.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 2d10.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "damage": {
+            "0": "2d10"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 6
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature, unattended object, or force construct"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane"
+          ],
+          "value": [
+            "attack",
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "slug": "disintegrate",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.mt9qrnRBBtGaprBP"
+    },
+    {
+      "_id": "hLERW0CbvaQqrpxC",
+      "img": "systems/pf2e/icons/spells/wall-of-force.webp",
+      "name": "Wall of Force",
+      "sort": 2240000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You form an @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{Invisible} wall of pure magical force up to 50 feet long and up to 20 feet high. The wall has no discernible thickness. You must create the wall in an unbroken open space so its edges don't pass through any creatures or objects, or the spell is lost. The wall has AC 10, Hardness 30, and 60 Hit Points, and it's immune to critical hits and precision damage. The wall blocks physical effects from passing through it, and because it's made of force, it blocks incorporeal and ethereal creatures as well. Teleportation effects can pass through the barrier, as can visual effects (since the wall is invisible). Wall of force is immune to counteracting effects of its level or lower, but the wall is automatically destroyed by a @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{Disintegrate} spell of any rank.</p><hr /><p><strong>Heightened (+2)</strong> The Hit Points of the wall increase by 20.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 6
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "force",
+            "manipulate"
+          ]
+        },
+        "slug": "wall-of-force",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.hLERW0CbvaQqrpxC"
+    },
+    {
+      "_id": "CduFxFv3il5Qf5OR",
+      "img": "systems/pf2e/icons/spells/warp-mind.webp",
+      "name": "Warp Mind",
+      "sort": 2250000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": true,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You scramble a creature's mental faculties and sensory input. The target must attempt a Will saving throw. Regardless of the result of that save, the target is then temporarily immune for 10 minutes. Warp mind's effects happen instantly, so @UUID[Compendium.pf2e.spells-srd.Item.9HpwDN4MYQJnW0LG]{Dispel Magic} and other effects that counteract spells can't counteract them. However, @UUID[Compendium.pf2e.spells-srd.Item.6dDtGIUerazSHIOu]{Wish} rituals and abilities that can remove non-magical effects can still counteract the effects.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target spends the first action on its next turn with the @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{Confused} condition.</p>\n<p><strong>Failure</strong> The target is Confused for 1 minute.</p>\n<p><strong>Critical Failure</strong> The target is Confused permanently.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 7
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "emotion",
+            "incapacitation",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "warp-mind",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.8kJbiBEjMWG4VUjs"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.CduFxFv3il5Qf5OR"
+    },
+    {
+      "_id": "rK0tCb27brLe0Vyh",
+      "img": "icons/magic/time/hourglass-yellow-green.webp",
+      "name": "Time Beacon",
+      "sort": 2260000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": true,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You create a beacon in time to return to it if things go wrong. You can cast <em>time beacon</em> only on your turn. Keep careful track of everything that happens this turn after you cast <em>time beacon</em>. At the end of your turn, you can choose to rewind time back to just after you cast <em>time beacon</em>, removing all effects of your turn since then. Curses, traps, and other harmful effects that happen during your turn might prevent you from returning to the beacon if they're powerful enough. If you were affected by any harmful effects during your turn after casting <em>time beacon</em>, in order to return to your beacon, <em>time beacon</em> attempts a counteract check against each such effect. If it fails at any of these checks, you can't return. After returning to the time beacon, the spell ends.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "until the end of your turn"
+        },
+        "level": {
+          "value": 7
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Dark Archive (Remastered)"
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "1"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "manipulate"
+          ]
+        },
+        "slug": "time-beacon",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.G56DJkxlUjFv0C4Z"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.rK0tCb27brLe0Vyh"
+    },
+    {
+      "_id": "lr7HiKRkf3hlrHsO",
+      "img": "icons/magic/light/explosion-star-glow-blue-purple.webp",
+      "name": "Stars of Another Sky",
+      "sort": 2270000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": {
+          "type": "cylinder",
+          "value": 30
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You replace the sky with a mesmerizing vision of the Astral Plane's River of Souls, pulling creatures toward their final destiny. You can Cast this Spell only if you're outside. All creatures in the area must attempt a Will save, and they repeat the save each time you Sustain the spell.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and temporarily immune to stars of another sky for 1 day.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{Fascinated} by the beauty of the sky and rises 20 feet into the air. Creatures without a fly Speed remain in the air for the spell's duration but fall when they recover from their fascinated condition. A creature that reaches the top of the cylinder doesn't rise farther but takes @Damage[5d10[mental]] damage each time it starts its turn there due to a desire to become more immersed in the sky. Creatures without souls take double damage. If this damage drops the creature to 0 Hit Points, it dies instantly.</p>\n<p><strong>Failure</strong> As success, but the creature rises 50 feet into the air. Additionally, hostile actions don't affect its fascinated condition for 1 round.</p>\n<p><strong>Critical Failure</strong> As failure, but the creature rises 100 feet into the air.</p>"
+        },
+        "duration": {
+          "sustained": true,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 8
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Impossible Magic"
+        },
+        "range": {
+          "value": "100"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "death",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "stars-of-another-sky",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.o4ew3prcQTQ8suoa"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.lr7HiKRkf3hlrHsO"
+    },
+    {
+      "_id": "aS0fH5EEg14TIcpo",
+      "img": "systems/pf2e/icons/spells/maze.webp",
+      "name": "Quandary",
+      "sort": 2280000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You transport the target into an extraplanar puzzle room of mysterious origin, locking them there. Once each turn as a single action, the target can attempt an @Check[occultism] check, @Check[perception] check, or @Check[thievery] check against your spell DC to solve the puzzle. Teleportation effects can't carry the target outside the puzzle room unless they can also traverse the planes, such as @UUID[Compendium.pf2e.spells-srd.Item.5bTt2CvYHPvaR7QQ]{Interplanar Teleport}. When the spell ends, the target returns to the space it occupied when it was banished, or to the nearest space if the original is now filled.</p><hr /><p><strong>Critical Success</strong> The target solves the puzzle and escapes.</p>\n<p><strong>Success</strong> The target is on the right path to the solution. If it was already on the right path, it solves the puzzle and escapes.</p>\n<p><strong>Failure</strong> The target makes no progress toward a solution.</p>\n<p><strong>Critical Failure</strong> The target makes no progress and, if it was on the right path, it no longer is.</p>"
+        },
+        "duration": {
+          "sustained": true,
+          "value": ""
+        },
+        "level": {
+          "value": 8
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "extradimensional",
+            "manipulate",
+            "teleportation"
+          ]
+        },
+        "slug": "quandary",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.aS0fH5EEg14TIcpo"
+    },
+    {
+      "_id": "Do3JD61rztPeHmI1",
+      "img": "systems/pf2e/icons/spells/disapperance.webp",
+      "name": "Disappearance",
+      "sort": 2290000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You shroud a creature from others' senses. The target becomes @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{Invisible}, but not merely to vision. The invisibility granted by <em>disappearance</em> applies to all precise senses an observer might have. It's still possible for a creature to find the target by Seeking using various senses, looking for disturbed dust, hearing gaps in the sound spectrum, or finding some other way to discover the presence of a creature that is otherwise undetectable.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "10 minutes"
+        },
+        "level": {
+          "value": 8
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "touch"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "illusion",
+            "manipulate",
+            "subtle"
+          ]
+        },
+        "slug": "disappearance",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.Do3JD61rztPeHmI1"
+    },
+    {
+      "_id": "g6pD96mjTwnxv9aL",
+      "img": "icons/magic/death/projectile-skull-fire-orange.webp",
+      "name": "Power Word Kill",
+      "sort": 2300000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "50",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "untyped"
+          }
+        },
+        "defense": null,
+        "description": {
+          "value": "<p>You utter the most powerful arcane word of power. Once targeted, the target is then temporarily immune for 10 minutes. The effect of the spell depends on the target's level.</p><ul>\n<li><strong>14th or Lower</strong> The target dies instantly.</li>\n<li><strong>15th</strong> If the target has 50 Hit Points or fewer, it dies instantly; otherwise, it drops to 0 Hit Points and becomes @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{Dying 1}, or increases its Dying condition by 1 if it's already Dying.</li>\n<li><strong>16th or Higher</strong> The target takes 50 damage; if this brings the target to 0 Hit Points, the target dies instantly.</li>\n</ul>\n<hr />\n<p><strong>Heightened (10th)</strong> The levels at which each outcome applies increase by 2.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "varies"
+        },
+        "level": {
+          "value": 9
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "1"
+        },
+        "traits": {
+          "rarity": "uncommon",
+          "traditions": [
+            "arcane"
+          ],
+          "value": [
+            "auditory",
+            "concentrate",
+            "death",
+            "mental"
+          ]
+        },
+        "slug": "power-word-kill",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.m3lcOFm400lQCUps"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.g6pD96mjTwnxv9aL"
+    },
+    {
+      "_id": "qmlCEVlv5L2ug3oI",
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.qmlCEVlv5L2ug3oI",
+      "name": "The Hours Unbound",
+      "type": "spell",
+      "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "14d10",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "void"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": true,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You show the target the moment of its own ending, and its remaining hours drain away. The target takes 14d10 void damage with a basic Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p><p><strong>Success</strong> The target takes half damage.</p><p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Critical Failure</strong> The target takes double damage, is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 minute, and is @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 2}.</p><hr /><p><strong>Echo</strong> Every cast adds 1 Regard to the Codex of the Coterminous Gate.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d10.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "type": "interval",
+          "interval": 1,
+          "damage": {
+            "0": "2d10"
+          }
+        },
+        "level": {
+          "value": 9
+        },
+        "publication": {
+          "title": "Kingmaker: Cyclops Thresholders",
+          "authors": "",
+          "license": "ORC",
+          "remaster": true
+        },
+        "range": {
+          "value": "60 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "rare",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "unholy",
+            "void"
+          ]
+        },
+        "slug": "the-hours-unbound",
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 2310000,
+      "flags": {}
+    },
+    {
+      "_id": "aCfCh95aMwBwJ5Zb",
+      "img": "systems/pf2e/icons/spells/weird.webp",
+      "name": "Weird",
+      "sort": 2320000,
+      "system": {
+        "location": {
+          "value": "kjKWREhbiGjlvhkT"
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "16d6",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "mental"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>You fill the targets' minds with terrifying images of fearsome creatures, each drawn from the targets' worst fears. Only the targets can see their assailants. Each target takes 16d6 mental damage and must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}.</p>\n<p><strong>Critical Failure</strong> The target is so afraid, it might instantly die. It must attempt a Fortitude saving throw. If the target succeeds, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}, and it's also @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} until the end of its next turn unless it critically succeeded. If it fails, it is reduced to 0 Hit Points and dies.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 9
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "any number of creatures"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "death",
+            "emotion",
+            "fear",
+            "illusion",
+            "manipulate",
+            "mental"
+          ]
+        },
+        "slug": "weird",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.aCfCh95aMwBwJ5Zb"
+    },
+    {
+      "_id": "Dov1w034qOBYoD0h",
+      "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
+      "name": "Translocate",
+      "sort": 2330000,
+      "system": {
+        "location": {
+          "value": "38AibNyyurlGFb0E",
+          "heightenedLevel": 5
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You instantly transport yourself and any items you're wearing and holding from your current space to an unoccupied space within range you can see. If this would bring another creature with you—even if you're carrying it in an extradimensional container—the spell is lost.</p>\n<hr />\n<p><strong>Heightened (5th)</strong> The range increases to 1 mile. You don't need to be able to see your destination, as long as you have been there in the past and know its relative location and distance from you. You are then temporarily immune for 1 hour.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "levels": {
+            "5": {
+              "range": {
+                "value": "1 mile"
+              }
+            }
+          },
+          "type": "fixed"
+        },
+        "level": {
+          "value": 4
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "teleportation"
+          ]
+        },
+        "slug": "translocate",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.VlNcjmYyu95vOUe8"
+      },
+      "effects": [],
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.Dov1w034qOBYoD0h"
+    },
+    {
+      "_id": "N450itDEF30uU0PB",
+      "img": "systems/pf2e/icons/spells/mind-reading.webp",
+      "name": "Mind Reading",
+      "sort": 2340000,
+      "system": {
+        "location": {
+          "value": "38AibNyyurlGFb0E"
         },
         "area": null,
         "cost": {
@@ -926,7 +3365,7 @@
         "compendiumSource": "Compendium.pf2e.spells-srd.Item.KHnhPHL4x1AQHfbC"
       },
       "effects": [],
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.pOC7fwyTtU4E3c2v"
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.N450itDEF30uU0PB"
     }
   ],
   "effects": [],

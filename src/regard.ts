@@ -16,7 +16,7 @@ export const MAX_REGARD = 20;
 
 /** Each omen starts at its threshold and lasts until the next. */
 export const OMENS = [
-  { at: 0, key: 'quiet', img: `${ASSETS}/icons/codex-of-the-coterminous-gate.webp` },
+  { at: 0, key: 'quiet', img: 'icons/magic/perception/eye-tendrils-web-purple.webp' },
   { at: 5, key: 'glance', img: `${ASSETS}/tokens/unspooled-hours.webp` },
   { at: 10, key: 'heralds', img: `${ASSETS}/tokens/unbound-reader.webp` },
   { at: 15, key: 'thinning', img: `${ASSETS}/tokens/threshold-warden.webp` },
