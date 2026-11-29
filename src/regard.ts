@@ -3,6 +3,7 @@ import { CODEX_ID } from './treasure';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
 const SETTING = 'regard';
+const GATE_SETTING = 'gate';
 const ASSETS = `modules/${MODULE_ID}/assets`;
 
 export const CODEX_SLUG = 'codex-of-the-coterminous-gate';
@@ -64,9 +65,15 @@ export interface ActorPlan {
   delete: string[];
 }
 
-/** What each actor needs so that every member sees the current omen while the party holds the Codex. */
-export function planRegard(holders: Holder[], regard: number, omen: Omen): ActorPlan[] {
-  const present = holders.some((h) => h.carries);
+/**
+ * Sealed: nobody has studied the Codex yet. Studied: the gaze rests on the party whether or not it
+ * still holds the book. Closed: the Codex burned and the gate shut for good.
+ */
+export type Gate = 'sealed' | 'studied' | 'closed';
+
+/** What each actor needs so that every member sees the current omen while the gaze rests on the party. */
+export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: Gate = 'sealed'): ActorPlan[] {
+  const present = gate !== 'closed' && (gate === 'studied' || holders.some((h) => h.carries));
   const plans: ActorPlan[] = [];
   for (const h of holders) {
     const plan: ActorPlan = { actor: h.id, create: [], update: [], delete: [] };
@@ -113,6 +120,11 @@ function isCodex(item: ItemView): boolean {
 function isTracker(item: ItemView): boolean {
   const slug = slugOf(item);
   return slug === OMEN_SLUG || slug === COUNTER_SLUG;
+}
+
+export function getGate(): Gate {
+  const gate = game.settings.get(MODULE_ID as never, GATE_SETTING as never) as unknown;
+  return gate === 'studied' || gate === 'closed' ? gate : 'sealed';
 }
 
 export function getRegard(): number {
@@ -171,6 +183,7 @@ async function sync(): Promise<void> {
     actors.map(({ actor, member }) => holderOf(actor, member)),
     regard,
     omen,
+    getGate(),
   );
   if (!plans.length) return;
 
@@ -231,6 +244,31 @@ export function addRegard(amount: number): Promise<void> {
   return setRegard(getRegard() + amount);
 }
 
+/** The first study fixes the gaze on the party, so getting rid of the book no longer lifts it. */
+export async function markStudied(): Promise<void> {
+  if (getGate() !== 'sealed') return;
+  await game.settings.set(MODULE_ID as never, GATE_SETTING as never, 'studied' as never);
+}
+
+/** The Codex burned while the gate stood open: the gate shuts, Regard ends and every copy is gone. */
+export async function burnCodex(): Promise<void> {
+  const t = (key: string) => game.i18n.localize(`${MODULE_ID}.regard.burn.${key}`);
+  const confirmed = await foundry.applications.api.DialogV2.confirm({
+    window: { title: t('title') },
+    content: `<p>${t('content')}</p>`,
+    rejectClose: false,
+  });
+  if (!confirmed) return;
+
+  await game.settings.set(MODULE_ID as never, SETTING as never, 0 as never);
+  await game.settings.set(MODULE_ID as never, GATE_SETTING as never, 'closed' as never);
+  for (const { actor } of partyActors()) {
+    const copies = ([...actor.items] as unknown as ItemView[]).filter(isCodex).map((i) => i.id);
+    if (copies.length) await actor.deleteEmbeddedDocuments('Item', copies);
+  }
+  await ChatMessage.create({ content: `<p>${t('chat')}</p>` });
+}
+
 function onItemChange(item: ItemView & { parent?: unknown }): void {
   if (!isActiveGM() || !(item.parent instanceof Actor)) return;
   if (isCodex(item) || isTracker(item)) scheduleSync();
@@ -244,6 +282,16 @@ export function registerRegard(): void {
       config: false,
       type: Number,
       default: 0,
+      onChange: () => {
+        if (isActiveGM()) scheduleSync();
+      },
+    } as never);
+    game.settings.register(MODULE_ID as never, GATE_SETTING as never, {
+      name: `${MODULE_ID}.regard.gate`,
+      scope: 'world',
+      config: false,
+      type: String,
+      default: 'sealed',
       onChange: () => {
         if (isActiveGM()) scheduleSync();
       },

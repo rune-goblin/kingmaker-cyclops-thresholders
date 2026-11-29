@@ -1,0 +1,13 @@
+{
+  "_id": "kmcycBurnCodex01",
+  "_key": "!macros!kmcycBurnCodex01",
+  "name": "Kingmaker: Burn the Codex",
+  "type": "script",
+  "img": "icons/magic/fire/flame-burning-hand-purple.webp",
+  "scope": "global",
+  "command": "game.modules.get('kingmaker-cyclops-thresholders')?.api?.burnCodex();",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

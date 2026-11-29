@@ -1,5 +1,5 @@
 import { MODULE_ID } from './constants';
-import { addRegard, getRegard } from './regard';
+import { addRegard, getRegard, markStudied } from './regard';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
 const OPTION = 'codex-learn';
@@ -103,6 +103,7 @@ async function glimpse(actor: Actor): Promise<{ regard: number; items: string[] 
 }
 
 async function apply(actor: Actor, learn: LearnRoll): Promise<void> {
+  await markStudied();
   if (learn.reroll) await undo(actor);
   const { regard: extra, items } = learn.outcome === 'criticalFailure' ? await glimpse(actor) : { regard: 0, items: [] };
   const cost = LEARN_COST[learn.rank][learn.outcome] + extra;

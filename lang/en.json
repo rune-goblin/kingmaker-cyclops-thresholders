@@ -53,6 +53,12 @@
           "name": "The Arrival",
           "text": "<p>The spheres are here.</p>"
         }
+      },
+      "gate": "Gate of the Codex",
+      "burn": {
+        "title": "Burn the Codex",
+        "content": "Burn the Codex of the Coterminous Gate for good? The gate shuts, Regard falls to 0, every omen effect ends and the party loses every copy of the Codex. This can't be undone.",
+        "chat": "The Codex of the Coterminous Gate burns away. With a sound like a door slamming far overhead, the gate shuts, and the spheres are gone."
       }
     },
     "learn": {

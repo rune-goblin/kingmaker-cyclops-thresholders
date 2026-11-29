@@ -1,0 +1,405 @@
+{
+  "_id": "cdxAwknHzrd16Tnt",
+  "_key": "!actors!cdxAwknHzrd16Tnt",
+  "name": "The Codex Awakened",
+  "type": "hazard",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null
+  },
+  "system": {
+    "attributes": {
+      "ac": {
+        "value": 43
+      },
+      "emitsSound": "encounter",
+      "hardness": 20,
+      "hasHealth": true,
+      "hp": {
+        "details": "only fire damage harms it",
+        "max": 130,
+        "temp": 0,
+        "value": 130
+      },
+      "immunities": [
+        {
+          "type": "critical-hits"
+        },
+        {
+          "type": "precision"
+        },
+        {
+          "type": "mental"
+        },
+        {
+          "type": "physical"
+        },
+        {
+          "type": "acid"
+        },
+        {
+          "type": "cold"
+        },
+        {
+          "type": "electricity"
+        },
+        {
+          "type": "sonic"
+        },
+        {
+          "type": "force"
+        },
+        {
+          "type": "void"
+        },
+        {
+          "type": "vitality"
+        },
+        {
+          "type": "spirit"
+        },
+        {
+          "type": "poison"
+        },
+        {
+          "type": "bleed"
+        }
+      ],
+      "resistances": [],
+      "stealth": {
+        "details": "",
+        "value": 33
+      },
+      "weaknesses": []
+    },
+    "creatureType": "",
+    "details": {
+      "description": "<p>When the gate opens, the tentacles that bind the Codex of the Coterminous Gate thicken and uncoil. The book stays a book, but it means to survive: the tentacles lash at anyone who tries to burn it.</p>",
+      "disable": "<p>Burn the Pages @Check[arcana,occultism,religion|dc:42|name:Burn the Pages|overrideTraits:concentrate,manipulate] six times; a critical success counts as two. Each attempt takes two actions (concentrate, manipulate) and requires holding the Codex and an open flame. On a critical failure the tentacles lash back and the burner suffers a Glimpse from the Codex.</p>",
+      "isComplex": true,
+      "level": {
+        "value": 19
+      },
+      "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Kingmaker: Cyclops Thresholders"
+      },
+      "reset": "<p>If the gate closes before the Codex burns, the tentacles shrink back around the cover and the hazard resets. Its Hit Points and disable progress return.</p>",
+      "routine": "<p>(2 actions) The Codex makes two tentacle Strikes. It strikes whoever holds it or tried to Burn the Pages since its last turn, and otherwise the nearest creature that isn't a herald. It never attacks the heralds of Yog-Sothoth.</p>"
+    },
+    "saves": {
+      "fortitude": {
+        "saveDetail": "",
+        "value": 32
+      },
+      "reflex": {
+        "saveDetail": "",
+        "value": 26
+      },
+      "will": {
+        "saveDetail": "",
+        "value": 0
+      }
+    },
+    "statusEffects": [],
+    "traits": {
+      "rarity": "unique",
+      "size": {
+        "value": "tiny"
+      },
+      "value": [
+        "magical"
+      ]
+    }
+  },
+  "prototypeToken": {
+    "displayName": 20,
+    "displayBars": 20,
+    "disposition": -1,
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0,
+      "color": null
+    },
+    "name": "The Codex Awakened",
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "texture": {
+      "src": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+      "scaleX": 1,
+      "scaleY": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "width": 1,
+    "height": 1,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      },
+      "negative": false,
+      "priority": 0,
+      "color": null
+    },
+    "detectionModes": {},
+    "flags": {
+      "pf2e": {
+        "linkToActorSize": true,
+        "autoscale": true
+      }
+    },
+    "randomImg": false,
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "depth": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "ownership": {
+    "default": 0
+  },
+  "sort": 600000,
+  "items": [
+    {
+      "_id": "aWkn0CdxTntcls01",
+      "img": "systems/pf2e/icons/actions/Reaction.webp",
+      "name": "Awaken",
+      "sort": 100000,
+      "system": {
+        "actionType": {
+          "value": "reaction"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": null,
+        "description": {
+          "value": "<p><strong>Trigger</strong> The gate opens and the @UUID[Compendium.kingmaker-cyclops-thresholders.actors.Actor.ktwGioTilMQNi8CB]{Iridescent Herald} arrives.</p><hr /><p><strong>Effect</strong> The tentacles uncoil from the cover and the Codex rolls initiative.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!cdxAwknHzrd16Tnt.aWkn0CdxTntcls01"
+    },
+    {
+      "_id": "tNtcL0CdxStrk016",
+      "img": "systems/pf2e/icons/default-icons/melee.svg",
+      "name": "Tentacle",
+      "sort": 200000,
+      "system": {
+        "attack": {
+          "value": ""
+        },
+        "attackEffects": {
+          "value": []
+        },
+        "bonus": {
+          "value": 35
+        },
+        "damageRolls": {
+          "cdxTentacleDmg01": {
+            "damage": "4d10+20",
+            "damageType": "bludgeoning"
+          }
+        },
+        "description": {
+          "value": ""
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "range": null,
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "magical",
+            "reach-15"
+          ]
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "melee",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!cdxAwknHzrd16Tnt.tNtcL0CdxStrk016"
+    },
+    {
+      "_id": "sNtchBck0Cdx0016",
+      "img": "systems/pf2e/icons/actions/Reaction.webp",
+      "name": "Snatch Back",
+      "sort": 300000,
+      "system": {
+        "actionType": {
+          "value": "reaction"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": null,
+        "description": {
+          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Trigger</strong> A creature within 15 feet begins to Burn the Pages.</p><hr /><p><strong>Effect</strong> A tentacle lashes at the creature: the Codex makes a tentacle Strike against it. On a hit, the creature's attempt to Burn the Pages is disrupted.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!cdxAwknHzrd16Tnt.sNtchBck0Cdx0016"
+    },
+    {
+      "_id": "fRBrns0Cdx000016",
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "Only Fire Burns It",
+      "sort": 400000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": null,
+        "description": {
+          "value": "<p>Only fire damages the Codex. When its Hit Points reach 0, it burns away, exactly as if the party had Burned the Pages six times.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!cdxAwknHzrd16Tnt.fRBrns0Cdx000016"
+    }
+  ]
+}

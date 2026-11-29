@@ -67,3 +67,17 @@ describe('planRegard', () => {
     expect(plans).toEqual([{ actor: 'a', create: [], update: [], delete: ['o2'] }]);
   });
 });
+
+describe('planRegard after study', () => {
+  it('keeps the gaze on the party after the book leaves it', () => {
+    expect(planRegard([holder('a')], 7, glance, 'studied')).toEqual([
+      { actor: 'a', create: ['omen', 'counter'], update: [], delete: [] },
+    ]);
+  });
+
+  it('lifts every effect once the gate closes, even if a copy survives', () => {
+    expect(planRegard([holder('a', { carries: true, ...current })], 0, glance, 'closed')).toEqual([
+      { actor: 'a', create: [], update: [], delete: ['o1', 'c1'] },
+    ]);
+  });
+});

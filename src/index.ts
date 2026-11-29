@@ -5,7 +5,7 @@ import { restoreSpells } from './restore';
 import { setUpCandlemere } from './art';
 import { addSealControl, openAllGates, placeHelixTiles, setAllHidden } from './helix';
 import { SPIRAL } from './swaps';
-import { addRegard, getRegard, registerRegard, setRegard } from './regard';
+import { addRegard, burnCodex, getRegard, registerRegard, setRegard } from './regard';
 import { registerLearn } from './learn';
 import { refreshCodex } from './treasure';
 
@@ -18,6 +18,7 @@ interface ModuleApi {
   setUpCandlemere: () => Promise<void>;
   markHelixRooms: () => Promise<void>;
   regard: { get: () => number; set: (value: number) => Promise<void>; add: (amount: number) => Promise<void> };
+  burnCodex: () => Promise<void>;
 }
 
 const CHOICES: Record<string, string[] | undefined> = {
@@ -120,6 +121,14 @@ async function promptReplace(): Promise<void> {
   await runReplace(CHOICES[choice]);
 }
 
+async function runBurn(): Promise<void> {
+  if (!game.user.isGM) {
+    ui.notifications.warn(game.i18n.localize(`${MODULE_ID}.gmOnly`));
+    return;
+  }
+  await burnCodex();
+}
+
 Hooks.on('renderTileHUD', addSealControl);
 registerRegard();
 registerLearn();
@@ -136,6 +145,7 @@ Hooks.once('ready', () => {
     setUpCandlemere: runCandlemere,
     markHelixRooms: runHelix,
     regard: { get: getRegard, set: setRegard, add: addRegard },
+    burnCodex: runBurn,
   };
   // `api` is the Foundry convention for a public API, but isn't a typed field on Module.
   if (module) (module as { api?: ModuleApi }).api = api;
