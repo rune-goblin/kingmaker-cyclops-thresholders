@@ -102,6 +102,72 @@
           "text": "Something looks back.",
           "cost": "The gaze grows heavier."
         }
+      },
+      "awakened": "The Codex of the Coterminous Gate awakens to {actor}. Every page is open to them now."
+    },
+    "codex": {
+      "open": "Open the Codex",
+      "title": "Codex of the Coterminous Gate",
+      "noReader": "Choose who reads the Codex: assign a character to your user or select its token.",
+      "reader": "{actor} reads",
+      "gaze": "The gaze:",
+      "gazeHint": "Something beyond the spheres watches the party. Each reading draws its eye.",
+      "marginalia": "Every door has two sides. I have drawn only this one.",
+      "spells": "Spells",
+      "learnedCount": "{count} of {total} learned",
+      "rank": "{rank}th rank",
+      "dc": "DC {dc}",
+      "learned": "learned",
+      "learnLabel": "Learn a Spell: {spell}",
+      "learnTip": "Learn a Spell with {skill} against DC {dc}",
+      "rite": {
+        "name": "Rite of Effacement",
+        "text": "A week of downtime spent unwriting the party's names from the margins. Once per week of downtime.",
+        "roll": "Religion"
+      },
+      "awakenedPowers": "Awakened Powers",
+      "sealed": "The Codex keeps these pages shut until its reader has learned every spell in it.",
+      "notHeld": "Hold the Codex to use its powers.",
+      "daily": "Once per day",
+      "usedToday": "Spent until your next daily preparations",
+      "openPage": {
+        "name": "The Open Page",
+        "text": "During your daily preparations, open the Codex to one of its spells. You can cast it once before your next preparations.",
+        "button": "Open the Page",
+        "today": "Open to {spell} until your next daily preparations.",
+        "noRank": "You can't yet cast spells of the Codex's ranks.",
+        "chat": "{actor} opens the Codex to {spell}. The spheres take notice."
+      },
+      "lean": {
+        "name": "Lean Through the Door",
+        "text": "If your next action is to cast the spell the Codex is open to, it gains a +1 status bonus to its DC and spell attack, and each creature that fails its save is also stupefied 1 for 1 round.",
+        "button": "Lean Through the Door",
+        "chat": "{actor} leans through the door the Codex opens. The spheres take notice."
+      },
+      "passage": {
+        "name": "The Reader's Passage",
+        "text": "Your teleportation spells have double range and arrive exactly where you intend, and you ignore the Thinning. Record your first teleport each day.",
+        "button": "Record a Teleport",
+        "done": "Teleport recorded today",
+        "chat": "The spheres carry {actor} through. The spheres take notice."
+      },
+      "cost": "{actor} used {power}: Regard +{cost}, now {regard}.",
+      "markLearned": "GM: mark this spell learned",
+      "unmarkLearned": "GM: mark this spell unlearned",
+      "watcher": {
+        "button": "The Watcher",
+        "label": "The Watcher: Warp Mind",
+        "tip": "Opening the Codex draws the Watcher's Warp Mind: a Will save against DC {dc}. Roll it each time you touch or open the book, unless you are still immune.",
+        "spared": "The Codex knows {actor}. The Watcher lets them be."
+      }
+    },
+    "rite": {
+      "result": "{actor} performed the Rite of Effacement: {outcome}. Regard {change}, now {regard}.",
+      "outcomes": {
+        "criticalSuccess": "critical success",
+        "success": "success",
+        "failure": "failure",
+        "criticalFailure": "critical failure"
       }
     }
   }

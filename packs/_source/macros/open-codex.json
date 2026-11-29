@@ -1,0 +1,13 @@
+{
+  "_id": "kmcycOpenCodex01",
+  "_key": "!macros!kmcycOpenCodex01",
+  "name": "Open the Codex",
+  "type": "script",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "scope": "global",
+  "command": "game.modules.get('kingmaker-cyclops-thresholders')?.api?.openCodex(scope.event);",
+  "ownership": {
+    "default": 2
+  },
+  "flags": {}
+}

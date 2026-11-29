@@ -52,3 +52,40 @@ table.kct-table .kct-degree {
 table.kct-table .kct-degree + .kct-degree {
   margin-top: 0.2rem;
 }
+
+/* The Codex window paints its own grimoire background edge to edge. */
+.kct-codex-app .window-content {
+  padding: 0;
+  background: #0e0c12;
+}
+
+.kct-codex-app .kct-codex-root {
+  min-height: 100%;
+}
+
+.kct-open-codex-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgb(180 142 240 / 0.55);
+  border-radius: 6px;
+  background:
+    linear-gradient(100deg, rgb(180 142 240 / 0.28), rgb(79 179 169 / 0.22) 55%, rgb(199 107 152 / 0.24)),
+    #14111a;
+  color: #e4dccd;
+  font-family: var(--serif, Eczar, Georgia, serif);
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.kct-open-codex-button:hover,
+.kct-open-codex-button:focus-visible {
+  border-color: #b48ef0;
+  box-shadow: 0 0 14px rgb(180 142 240 / 0.45);
+}

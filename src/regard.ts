@@ -2,7 +2,7 @@ import { MODULE_ID } from './constants';
 import { CODEX_ID } from './treasure';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
-const SETTING = 'regard';
+export const SETTING = 'regard';
 const GATE_SETTING = 'gate';
 const ASSETS = `modules/${MODULE_ID}/assets`;
 
@@ -100,7 +100,7 @@ export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: 
   return plans;
 }
 
-interface ItemView {
+export interface ItemView {
   id: string;
   name: string;
   img: string;
@@ -113,8 +113,12 @@ function slugOf(item: ItemView): string | null | undefined {
   return item.slug ?? item.system.slug;
 }
 
-function isCodex(item: ItemView): boolean {
+export function isCodex(item: ItemView): boolean {
   return slugOf(item) === CODEX_SLUG || item.sourceId === CODEX_UUID;
+}
+
+export function holdsCodex(actor: Actor): boolean {
+  return ([...actor.items] as unknown as ItemView[]).some(isCodex);
 }
 
 function isTracker(item: ItemView): boolean {

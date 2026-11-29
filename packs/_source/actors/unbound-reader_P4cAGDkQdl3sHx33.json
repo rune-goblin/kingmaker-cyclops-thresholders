@@ -3025,47 +3025,31 @@
     },
     {
       "_id": "qmlCEVlv5L2ug3oI",
-      "_key": "!actors.items!P4cAGDkQdl3sHx33.qmlCEVlv5L2ug3oI",
       "name": "The Hours Unbound",
       "type": "spell",
       "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
       "system": {
-        "area": null,
+        "area": {
+          "type": "emanation",
+          "value": 60
+        },
         "cost": {
           "value": ""
         },
         "counteraction": false,
-        "damage": {
-          "0": {
-            "applyMod": false,
-            "category": null,
-            "formula": "14d10",
-            "kinds": [
-              "damage"
-            ],
-            "materials": [],
-            "type": "void"
-          }
-        },
+        "damage": {},
         "defense": {
           "save": {
             "basic": true,
-            "statistic": "fortitude"
+            "statistic": "will"
           }
         },
         "description": {
-          "value": "<p>You show the target the moment of its own ending, and its remaining hours drain away. The target takes 14d10 void damage with a basic Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p><p><strong>Success</strong> The target takes half damage.</p><p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Critical Failure</strong> The target takes double damage, is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 minute, and is @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 2}.</p><hr /><p><strong>Echo</strong> Every cast adds 1 Regard to the Codex of the Coterminous Gate.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d10.</p>"
+          "value": "<p>Time comes loose around you, and the hours of those near you run out through the spheres to something waiting beyond them.</p><p>Each creature of your choice that ends its turn in the emanation takes @Damage[7d6[void]] damage with a @Check[will|basic|options:area-effect] save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> The creature takes half damage.</p><p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Critical Failure</strong> The creature takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} for 1 round.</p><hr /><p><strong>Echo</strong> Every cast adds 1 Regard to the Codex of the Coterminous Gate.</p>"
         },
         "duration": {
-          "sustained": false,
-          "value": ""
-        },
-        "heightening": {
-          "type": "interval",
-          "interval": 1,
-          "damage": {
-            "0": "2d10"
-          }
+          "sustained": true,
+          "value": "1 minute"
         },
         "level": {
           "value": 9
@@ -3077,12 +3061,12 @@
           "remaster": true
         },
         "range": {
-          "value": "60 feet"
+          "value": ""
         },
         "requirements": "",
         "rules": [],
         "target": {
-          "value": "1 creature"
+          "value": ""
         },
         "time": {
           "value": "2"
@@ -3094,6 +3078,7 @@
             "occult"
           ],
           "value": [
+            "aura",
             "concentrate",
             "manipulate",
             "unholy",
@@ -3113,17 +3098,25 @@
         "coreVersion": "14.361",
         "systemId": "pf2e",
         "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn"
+        "compendiumSource": "Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "duplicateSource": null,
+        "exportSource": null
       },
       "effects": [],
-      "folder": null,
       "sort": 2310000,
-      "flags": {}
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_key": "!actors.items!P4cAGDkQdl3sHx33.qmlCEVlv5L2ug3oI"
     },
     {
       "_id": "aCfCh95aMwBwJ5Zb",
       "img": "systems/pf2e/icons/spells/weird.webp",
-      "name": "Weird",
+      "name": "Phantasmagoria",
       "sort": 2320000,
       "system": {
         "location": {
@@ -3135,7 +3128,7 @@
         },
         "counteraction": false,
         "damage": {
-          "0": {
+          "1pyYgYlbN6qQ6aOV": {
             "applyMod": false,
             "category": null,
             "formula": "16d6",
@@ -3153,7 +3146,7 @@
           }
         },
         "description": {
-          "value": "<p>You fill the targets' minds with terrifying images of fearsome creatures, each drawn from the targets' worst fears. Only the targets can see their assailants. Each target takes 16d6 mental damage and must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}.</p>\n<p><strong>Critical Failure</strong> The target is so afraid, it might instantly die. It must attempt a Fortitude saving throw. If the target succeeds, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}, and it's also @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} until the end of its next turn unless it critically succeeded. If it fails, it is reduced to 0 Hit Points and dies.</p>"
+          "value": "<p>You fill the targets' minds with endless images, like countless dreams and lives colliding with each other. The onrushing information deals @Damage[16d6[mental]] damage to each target, depending on its Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage and can't use reactions until the start of your next turn.</p>\n<p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{Confused} until the start of your next turn.</p>\n<p><strong>Critical Failure</strong> The target takes double damage and is confused for 1 minute.</p>"
         },
         "duration": {
           "sustained": false,
@@ -3163,9 +3156,9 @@
           "value": 9
         },
         "publication": {
-          "license": "OGL",
-          "remaster": false,
-          "title": "Pathfinder Core Rulebook"
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
         },
         "range": {
           "value": "120 feet"
@@ -3187,14 +3180,12 @@
           "value": [
             "concentrate",
             "death",
-            "emotion",
-            "fear",
             "illusion",
             "manipulate",
             "mental"
           ]
         },
-        "slug": "weird",
+        "slug": "phantasmagoria",
         "_migration": {
           "version": 0.959,
           "previous": null
@@ -3205,7 +3196,7 @@
         "coreVersion": "14.361",
         "systemId": "pf2e",
         "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
       },
       "effects": [],
       "_key": "!actors.items!P4cAGDkQdl3sHx33.aCfCh95aMwBwJ5Zb"

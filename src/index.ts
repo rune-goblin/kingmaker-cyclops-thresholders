@@ -7,6 +7,9 @@ import { addSealControl, openAllGates, placeHelixTiles, setAllHidden } from './h
 import { SPIRAL } from './swaps';
 import { addRegard, burnCodex, getRegard, registerRegard, setRegard } from './regard';
 import { registerLearn } from './learn';
+import { registerRite } from './rite';
+import { registerPowers } from './powers';
+import { openCodexFrom, registerCodexSheet, runWatcher } from './codex';
 import { refreshCodex } from './treasure';
 
 interface ModuleApi {
@@ -19,6 +22,8 @@ interface ModuleApi {
   markHelixRooms: () => Promise<void>;
   regard: { get: () => number; set: (value: number) => Promise<void>; add: (amount: number) => Promise<void> };
   burnCodex: () => Promise<void>;
+  openCodex: (event?: Event) => void;
+  watcher: () => Promise<void>;
 }
 
 const CHOICES: Record<string, string[] | undefined> = {
@@ -132,6 +137,9 @@ async function runBurn(): Promise<void> {
 Hooks.on('renderTileHUD', addSealControl);
 registerRegard();
 registerLearn();
+registerRite();
+registerPowers();
+registerCodexSheet();
 
 Hooks.once('ready', () => {
   const module = game.modules.get(MODULE_ID);
@@ -146,6 +154,8 @@ Hooks.once('ready', () => {
     markHelixRooms: runHelix,
     regard: { get: getRegard, set: setRegard, add: addRegard },
     burnCodex: runBurn,
+    openCodex: openCodexFrom,
+    watcher: runWatcher,
   };
   // `api` is the Foundry convention for a public API, but isn't a typed field on Module.
   if (module) (module as { api?: ModuleApi }).api = api;

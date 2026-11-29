@@ -1,0 +1,71 @@
+{
+  "_id": "cdxLeanDoorEfct1",
+  "_key": "!items!cdxLeanDoorEfct1",
+  "name": "Effect: Lean Through the Door",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>You lean through the door the Codex opens. If your next action is to Cast the spell the Codex is open to, the spell gains a +1 status bonus to its DC and spell attack modifier, and each creature that fails a save against it is also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": "turn-end",
+      "sustained": false,
+      "unit": "rounds",
+      "value": 0
+    },
+    "level": {
+      "value": 19
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": [
+          "spell-attack",
+          "spell-dc"
+        ],
+        "type": "status",
+        "value": 1,
+        "label": "Lean Through the Door"
+      }
+    ],
+    "slug": "effect-lean-through-the-door",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

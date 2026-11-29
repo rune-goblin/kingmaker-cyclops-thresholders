@@ -1,0 +1,103 @@
+import { MODULE_ID } from './constants';
+import { isCodex, type ItemView } from './regard';
+import { rollWatcher } from './reading';
+import { CodexApp } from './ui/CodexApp';
+
+/** The character reading the book: whoever carries it, else the user's own character or selected token. */
+export function codexReader(item?: { actor?: Actor | null } | null): Actor | null {
+  const owner = item?.actor;
+  if (owner?.type === 'character') return owner;
+  return game.user.character ?? canvas?.tokens?.controlled[0]?.actor ?? null;
+}
+
+export function openCodex(item?: { actor?: Actor | null } | null): void {
+  const reader = codexReader(item);
+  if (!reader) {
+    ui.notifications.warn(game.i18n.localize(`${MODULE_ID}.codex.noReader`));
+    return;
+  }
+  CodexApp.open(reader);
+}
+
+type CodexSource = { actor?: Actor | null } | null | undefined;
+
+interface AppLike {
+  actor?: Actor | null;
+  item?: { actor?: Actor | null } | null;
+}
+
+function appOf(element: Element): AppLike | undefined {
+  const window = element.closest('.application, .app');
+  if (!window) return undefined;
+  const appId = (window as HTMLElement).dataset.appid;
+  const v1 = appId ? (ui.windows as Record<string, unknown>)[appId] : undefined;
+  return (v1 ?? foundry.applications.instances.get(window.id)) as AppLike | undefined;
+}
+
+/** The Codex whose description link was clicked: a row on an actor sheet, an item sheet or a chat card. */
+function codexFromEvent(event: Event | undefined): CodexSource {
+  const target = event?.target;
+  if (!(target instanceof Element)) return undefined;
+  const app = appOf(target);
+  const itemId = (target.closest('[data-item-id]') as HTMLElement | null)?.dataset.itemId;
+  if (app?.actor && itemId) return app.actor.items.get(itemId) as CodexSource;
+  if (app?.item) return app.item;
+  const messageId = (target.closest('[data-message-id]') as HTMLElement | null)?.dataset.messageId;
+  return messageId ? ((game.messages.get(messageId) as { item?: CodexSource } | undefined)?.item ?? undefined) : undefined;
+}
+
+/** The Open the Codex macro, run from the hotbar or from the link in the Codex's own description. */
+export function openCodexFrom(event?: Event): void {
+  openCodex(codexFromEvent(event));
+}
+
+/** The GM's Watcher macro: every selected token, else the user's own character. */
+export async function runWatcher(): Promise<void> {
+  const selected = (canvas?.tokens?.controlled ?? []).flatMap((t) => (t.actor ? [t.actor as unknown as Actor] : []));
+  const actors = selected.length ? selected : game.user.character ? [game.user.character] : [];
+  if (!actors.length) {
+    ui.notifications.warn(game.i18n.localize(`${MODULE_ID}.codex.noReader`));
+    return;
+  }
+  for (const actor of actors) await rollWatcher(actor);
+}
+
+interface SheetLike {
+  item: ItemView & { actor?: Actor | null };
+}
+
+function codexButton(sheet: SheetLike): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'kct-open-codex-button';
+  const icon = document.createElement('i');
+  icon.className = 'fa-solid fa-book-skull';
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon, ` ${game.i18n.localize(`${MODULE_ID}.codex.open`)}`);
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    openCodex(sheet.item);
+  });
+  return button;
+}
+
+export function registerCodexSheet(): void {
+  // pf2e item sheets are ApplicationV1 and rebuild their content on every render, so the button goes back in each time.
+  Hooks.on('renderItemSheetPF2e', ((sheet: SheetLike, html: HTMLElement | { 0?: HTMLElement }) => {
+    if (!isCodex(sheet.item)) return;
+    const root = html instanceof HTMLElement ? html : html[0];
+    if (!root || root.querySelector('.kct-open-codex-button')) return;
+    const target = root.querySelector('.sheet-content > .sidebar') ?? root.querySelector('.tab.description');
+    target?.prepend(codexButton(sheet));
+  }) as never);
+
+  Hooks.on('getItemSheetPF2eHeaderButtons', ((sheet: SheetLike, buttons: Record<string, unknown>[]) => {
+    if (!isCodex(sheet.item)) return;
+    buttons.unshift({
+      label: `${MODULE_ID}.codex.open`,
+      class: 'kct-open-codex',
+      icon: 'fa-solid fa-book-skull',
+      onclick: () => openCodex(sheet.item),
+    });
+  }) as never);
+}

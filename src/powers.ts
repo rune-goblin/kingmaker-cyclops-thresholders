@@ -1,0 +1,179 @@
+import { MODULE_ID } from './constants';
+import { SPELLS, isMastered, learnedBy } from './learn';
+import { addRegard, getRegard } from './regard';
+
+const ITEM_PACK = `${MODULE_ID}.items`;
+const USED_FLAG = 'codexUsed';
+const ENTRY_FLAG = 'openPage';
+const LEAN_ID = 'cdxLeanDoorEfct1';
+const CODEX_IMG = `modules/${MODULE_ID}/assets/icons/codex-of-the-coterminous-gate.webp`;
+
+export const POWERS = ['openPage', 'lean', 'passage'] as const;
+export type Power = (typeof POWERS)[number];
+
+export const POWER_COST: Record<Power, number> = { openPage: 2, lean: 1, passage: 1 };
+
+interface EntryView {
+  prepared: string;
+  slots?: Record<string, { max?: number } | undefined>;
+}
+
+const SLOTLESS = ['innate', 'focus', 'items', 'ritual'];
+
+/** The highest spell rank the reader has a slot for; a reader can only open the Codex to a spell they could cast. */
+export function castableRank(entries: EntryView[]): number {
+  let rank = 0;
+  for (const entry of entries) {
+    if (SLOTLESS.includes(entry.prepared)) continue;
+    for (const [key, slot] of Object.entries(entry.slots ?? {})) {
+      const n = Number(key.replace('slot', ''));
+      if (n > rank && (slot?.max ?? 0) > 0) rank = n;
+    }
+  }
+  return rank;
+}
+
+interface ItemDoc {
+  id: string;
+  type: string;
+  name: string;
+  system: Record<string, unknown> & { location?: { value?: string | null }; prepared?: { value?: string }; slots?: EntryView['slots'] };
+  getFlag(scope: string, key: string): unknown;
+}
+
+function itemsOf(actor: Actor): ItemDoc[] {
+  return [...actor.items] as unknown as ItemDoc[];
+}
+
+export function readerRank(actor: Actor): number {
+  const entries = itemsOf(actor)
+    .filter((i) => i.type === 'spellcastingEntry')
+    .map((i) => ({ prepared: i.system.prepared?.value ?? '', slots: i.system.slots }));
+  return castableRank(entries);
+}
+
+export function usedPowers(actor: Actor): Power[] {
+  const used = (actor.getFlag(MODULE_ID as never, USED_FLAG as never) as Power[] | undefined) ?? [];
+  return used.filter((p) => POWERS.includes(p));
+}
+
+export function isAwakened(actor: Actor): boolean {
+  return isMastered(learnedBy(actor));
+}
+
+function openPageEntry(actor: Actor): ItemDoc | undefined {
+  return itemsOf(actor).find((i) => i.type === 'spellcastingEntry' && i.getFlag(MODULE_ID, ENTRY_FLAG));
+}
+
+/** The Codex spell the reader opened the book to at their last daily preparations. */
+export function openPageSpell(actor: Actor): string | null {
+  const entry = openPageEntry(actor);
+  if (!entry) return null;
+  return itemsOf(actor).find((i) => i.type === 'spell' && i.system.location?.value === entry.id)?.name ?? null;
+}
+
+async function markUsed(actor: Actor, power: Power): Promise<void> {
+  const used = usedPowers(actor);
+  if (!used.includes(power)) await actor.setFlag(MODULE_ID as never, USED_FLAG as never, [...used, power] as never);
+}
+
+// Players can't change world settings, so a power announces itself in chat and the GM's client adds the Regard.
+async function announce(actor: Actor, power: Power, data: Record<string, string> = {}): Promise<void> {
+  await markUsed(actor, power);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${game.i18n.format(`${MODULE_ID}.codex.${power}.chat`, { actor: actor.name ?? '', ...data })}</p>`,
+    flags: { [MODULE_ID]: { power } },
+  });
+}
+
+async function packSource(id: string): Promise<Record<string, unknown>> {
+  const doc = await game.packs.get(ITEM_PACK)?.getDocument(id);
+  if (!doc) throw new Error(`${ITEM_PACK}.${id} missing`);
+  return game.items.fromCompendium(doc as never) as Record<string, unknown>;
+}
+
+/** The Open Page: the spell joins a once-per-day innate entry, emptied again at the next daily preparations. */
+export async function openPage(actor: Actor, slug: string): Promise<void> {
+  const spell = SPELLS[slug];
+  if (!spell) return;
+  let entry = openPageEntry(actor);
+  if (!entry) {
+    const [created] = await actor.createEmbeddedDocuments('Item', [
+      {
+        name: game.i18n.localize(`${MODULE_ID}.codex.title`),
+        type: 'spellcastingEntry',
+        img: CODEX_IMG,
+        system: {
+          tradition: { value: 'arcane' },
+          prepared: { value: 'innate' },
+          proficiency: { value: 1 },
+          showSlotlessLevels: { value: false },
+        },
+        flags: { [MODULE_ID]: { [ENTRY_FLAG]: true } },
+      },
+    ] as never);
+    entry = created as unknown as ItemDoc;
+  }
+  await clearOpenPage(actor);
+
+  const doc = await fromUuid(spell.uuid);
+  if (!doc) throw new Error(`${spell.uuid} missing`);
+  const source = game.items.fromCompendium(doc as never) as { system: { location?: unknown } };
+  source.system.location = { value: entry.id, uses: { max: 1, value: 1 } };
+  await actor.createEmbeddedDocuments('Item', [source] as never);
+  await announce(actor, 'openPage', { spell: spell.name });
+}
+
+async function clearOpenPage(actor: Actor): Promise<void> {
+  const entry = openPageEntry(actor);
+  if (!entry) return;
+  const spells = itemsOf(actor)
+    .filter((i) => i.type === 'spell' && i.system.location?.value === entry.id)
+    .map((i) => i.id);
+  if (spells.length) await actor.deleteEmbeddedDocuments('Item', spells);
+}
+
+export async function leanThroughTheDoor(actor: Actor): Promise<void> {
+  await actor.createEmbeddedDocuments('Item', [await packSource(LEAN_ID)] as never);
+  await announce(actor, 'lean');
+}
+
+export async function readersPassage(actor: Actor): Promise<void> {
+  await announce(actor, 'passage');
+}
+
+function gmIds(): string[] {
+  return game.users.filter((u) => u.isGM).map((u) => u.id!);
+}
+
+export function registerPowers(): void {
+  Hooks.on('createChatMessage', ((message: ChatMessage) => {
+    if (!game.users.activeGM?.isSelf) return;
+    const power = (message.flags as Record<string, { power?: Power } | undefined>)[MODULE_ID]?.power;
+    if (!power || !POWERS.includes(power)) return;
+    const actor = ChatMessage.getSpeakerActor(message.speaker);
+    const cost = POWER_COST[power];
+    addRegard(cost)
+      .then(() =>
+        ChatMessage.create({
+          content: game.i18n.format(`${MODULE_ID}.codex.cost`, {
+            actor: actor?.name ?? '',
+            power: game.i18n.localize(`${MODULE_ID}.codex.${power}.name`),
+            cost: String(cost),
+            regard: String(getRegard()),
+          }),
+          whisper: gmIds(),
+        }),
+      )
+      .catch((error: unknown) => console.error(`${MODULE_ID} | Codex power Regard failed`, error));
+  }) as never);
+
+  // pf2e calls this only on the client that rested, which owns the actor.
+  Hooks.on('pf2e.restForTheNight', ((actor: Actor) => {
+    if (!actor.isOwner) return;
+    Promise.all([actor.unsetFlag(MODULE_ID as never, USED_FLAG as never), clearOpenPage(actor)]).catch(
+      (error: unknown) => console.error(`${MODULE_ID} | Codex daily reset failed`, error),
+    );
+  }) as never);
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GLIMPSES, LEARN_COST, readLearnRoll } from './learn';
+import { GLIMPSES, LEARN_COST, SPELLS, isMastered, learnOptions, readLearnRoll } from './learn';
 
 const options = (rank: number, spell = 'gate') => ['skill-check', 'codex-learn', `codex-learn-rank-${rank}`, `codex-learn-spell-${spell}`];
 
@@ -7,6 +7,7 @@ describe('readLearnRoll', () => {
   it('reads the rank, spell and outcome of a Learn check rolled from the Codex', () => {
     expect(readLearnRoll({ options: options(10), outcome: 'success' })).toEqual({
       rank: 10,
+      slug: 'gate',
       spell: 'Gate',
       outcome: 'success',
       reroll: false,
@@ -47,5 +48,21 @@ describe('GLIMPSES', () => {
       'returnedGaze',
     ]);
     expect(GLIMPSES[5].regard).toBe(2);
+  });
+});
+
+describe('isMastered', () => {
+  it('needs all six Codex spells', () => {
+    const all = Object.keys(SPELLS);
+    expect(all).toHaveLength(6);
+    expect(isMastered(all)).toBe(true);
+    expect(isMastered(all.slice(1))).toBe(false);
+  });
+});
+
+describe('learnOptions', () => {
+  it('produces options that readLearnRoll reads back', () => {
+    const options = learnOptions('freeze-time');
+    expect(readLearnRoll({ options, outcome: 'success' })).toMatchObject({ rank: 10, spell: 'Freeze Time' });
   });
 });

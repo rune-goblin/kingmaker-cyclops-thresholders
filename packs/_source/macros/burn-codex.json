@@ -1,7 +1,7 @@
 {
   "_id": "kmcycBurnCodex01",
   "_key": "!macros!kmcycBurnCodex01",
-  "name": "Kingmaker: Burn the Codex",
+  "name": "Burn the Codex",
   "type": "script",
   "img": "icons/magic/fire/flame-burning-hand-purple.webp",
   "scope": "global",

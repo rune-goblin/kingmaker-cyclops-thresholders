@@ -13,14 +13,64 @@ export const LEARN_COST: Record<Rank, Record<Outcome, number>> = {
   10: { criticalSuccess: 1, success: 2, failure: 2, criticalFailure: 3 },
 };
 
-const SPELLS: Record<string, string> = {
-  'unfathomable-song': 'Unfathomable Song',
-  'voracious-gestalt': 'Voracious Gestalt',
-  'power-word-kill': 'Power Word Kill',
-  'the-hours-unbound': 'The Hours Unbound',
-  'freeze-time': 'Freeze Time',
-  gate: 'Gate',
+const LEARNED_FLAG = 'codexLearned';
+const AWAKENED_ID = 'cdxMstrAwknEfct1';
+
+export type LearnSkill = 'arcana' | 'occultism' | 'religion';
+
+export interface CodexSpell {
+  name: string;
+  rank: Rank;
+  uuid: string;
+  skills: LearnSkill[];
+}
+
+export const LEARN_DC: Record<Rank, number> = { 9: 42, 10: 47 };
+
+/** Every spell in the Codex; a reader who learns them all masters it. */
+export const SPELLS: Record<string, CodexSpell> = {
+  'dimensional-excision': {
+    name: 'Dimensional Excision',
+    rank: 9,
+    uuid: 'Compendium.pf2e.spells-srd.Item.MFPvs0ARxtThYPFq',
+    skills: ['arcana', 'occultism', 'religion'],
+  },
+  phantasmagoria: {
+    name: 'Phantasmagoria',
+    rank: 9,
+    uuid: 'Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4',
+    skills: ['arcana', 'occultism'],
+  },
+  'power-word-kill': {
+    name: 'Power Word Kill',
+    rank: 9,
+    uuid: 'Compendium.pf2e.spells-srd.Item.m3lcOFm400lQCUps',
+    skills: ['arcana'],
+  },
+  'the-hours-unbound': {
+    name: 'The Hours Unbound',
+    rank: 9,
+    uuid: `Compendium.${ITEM_PACK}.Item.3XBb9RtCq9Wihewn`,
+    skills: ['arcana', 'occultism'],
+  },
+  'freeze-time': {
+    name: 'Freeze Time',
+    rank: 10,
+    uuid: 'Compendium.pf2e.spells-srd.Item.1dsahW4g1ggXtypx',
+    skills: ['arcana', 'occultism'],
+  },
+  gate: {
+    name: 'Gate',
+    rank: 10,
+    uuid: 'Compendium.pf2e.spells-srd.Item.U13bC0tNgrlHoeTK',
+    skills: ['arcana', 'occultism', 'religion'],
+  },
 };
+
+/** The roll options the Codex description's Learn checks carry, which the GM hook reads back. */
+export function learnOptions(slug: string): string[] {
+  return [OPTION, `${OPTION}-rank-${SPELLS[slug].rank}`, `${OPTION}-spell-${slug}`];
+}
 
 /** The d6 Glimpse table, in roll order. */
 export const GLIMPSES: { key: string; effect?: string; mark?: string; regard?: number }[] = [
@@ -34,6 +84,7 @@ export const GLIMPSES: { key: string; effect?: string; mark?: string; regard?: n
 
 export interface LearnRoll {
   rank: Rank;
+  slug: string;
   spell: string;
   outcome: Outcome;
   reroll: boolean;
@@ -53,12 +104,20 @@ export function readLearnRoll(context: CheckContext | undefined): LearnRoll | nu
   const rank = options.includes(`${OPTION}-rank-10`) ? 10 : options.includes(`${OPTION}-rank-9`) ? 9 : null;
   if (!outcome || !rank) return null;
   const slug = options.find((o) => o.startsWith(`${OPTION}-spell-`))?.slice(`${OPTION}-spell-`.length) ?? '';
-  return { rank, spell: SPELLS[slug] ?? slug, outcome, reroll: !!context?.isReroll };
+  return { rank, slug, spell: SPELLS[slug]?.name ?? slug, outcome, reroll: !!context?.isReroll };
 }
 
 // A hero-point reroll deletes the first message and posts a new one; this remembers what the first
 // one applied so the reroll can take it back. Rerolls follow within moments, so memory suffices.
-const applied = new Map<string, { regard: number; items: string[] }>();
+const applied = new Map<string, { regard: number; items: string[]; learned?: string }>();
+
+export function isMastered(learned: readonly string[]): boolean {
+  return Object.keys(SPELLS).every((slug) => learned.includes(slug));
+}
+
+export function learnedBy(actor: Actor): string[] {
+  return (actor.getFlag(MODULE_ID as never, LEARNED_FLAG as never) as string[] | undefined) ?? [];
+}
 
 async function effectSource(id: string): Promise<Record<string, unknown>> {
   const doc = await game.packs.get(ITEM_PACK)?.getDocument(id);
@@ -75,6 +134,10 @@ async function undo(actor: Actor): Promise<void> {
   if (!before) return;
   applied.delete(actor.id!);
   if (before.regard) await addRegard(-before.regard);
+  if (before.learned) {
+    const learned = learnedBy(actor).filter((slug) => slug !== before.learned);
+    await actor.setFlag(MODULE_ID as never, LEARNED_FLAG as never, learned as never);
+  }
   const items = before.items.filter((id) => actor.items.has(id));
   if (items.length) await actor.deleteEmbeddedDocuments('Item', items);
   await ChatMessage.create({
@@ -102,12 +165,44 @@ async function glimpse(actor: Actor): Promise<{ regard: number; items: string[] 
   return { regard: entry.regard ?? 0, items: created.map((i) => i.id!) };
 }
 
+/** Record a learned spell; on the sixth, the Codex awakens to its reader. Returns the effect it created, if any. */
+async function recordLearned(actor: Actor, slug: string): Promise<{ learned?: string; items: string[] }> {
+  const before = learnedBy(actor);
+  if (before.includes(slug) || !(slug in SPELLS)) return { items: [] };
+  const after = [...before, slug];
+  await actor.setFlag(MODULE_ID as never, LEARNED_FLAG as never, after as never);
+  if (!isMastered(after)) return { learned: slug, items: [] };
+  const created = await actor.createEmbeddedDocuments('Item', [await effectSource(AWAKENED_ID)] as never);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${game.i18n.format(`${MODULE_ID}.learn.awakened`, { actor: actor.name ?? '' })}</p>`,
+  });
+  return { learned: slug, items: created.map((i) => i.id!) };
+}
+
+/** The GM marks a spell learned or unlearned by hand, for readers who learned it before the module tracked it. */
+export async function setLearned(actor: Actor, slug: string, learned: boolean): Promise<void> {
+  if (learned) {
+    await recordLearned(actor, slug);
+    return;
+  }
+  await actor.setFlag(MODULE_ID as never, LEARNED_FLAG as never, learnedBy(actor).filter((s) => s !== slug) as never);
+  const awakened = [...actor.items]
+    .filter((i) => (i as unknown as { sourceId?: string }).sourceId?.endsWith(AWAKENED_ID))
+    .map((i) => i.id!);
+  if (awakened.length) await actor.deleteEmbeddedDocuments('Item', awakened);
+}
+
 async function apply(actor: Actor, learn: LearnRoll): Promise<void> {
   await markStudied();
   if (learn.reroll) await undo(actor);
+  const mastered = isMastered(learnedBy(actor));
   const { regard: extra, items } = learn.outcome === 'criticalFailure' ? await glimpse(actor) : { regard: 0, items: [] };
-  const cost = LEARN_COST[learn.rank][learn.outcome] + extra;
-  applied.set(actor.id!, { regard: cost, items });
+  const learnedNow =
+    learn.outcome === 'success' || learn.outcome === 'criticalSuccess' ? await recordLearned(actor, learn.slug) : { items: [] };
+  // Study after mastery feeds the gaze nothing: the Codex already holds its reader.
+  const cost = mastered ? 0 : LEARN_COST[learn.rank][learn.outcome] + extra;
+  applied.set(actor.id!, { regard: cost, items: [...items, ...learnedNow.items], learned: learnedNow.learned });
   await addRegard(cost);
   await ChatMessage.create({
     content: game.i18n.format(`${MODULE_ID}.learn.result`, {

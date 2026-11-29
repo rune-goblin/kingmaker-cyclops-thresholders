@@ -1,7 +1,7 @@
 {
   "_id": "cdxAwknHzrd16Tnt",
   "_key": "!actors!cdxAwknHzrd16Tnt",
-  "name": "The Codex Awakened",
+  "name": "The Codex Resists",
   "type": "hazard",
   "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
   "_stats": {
@@ -131,7 +131,7 @@
       "contrast": 0,
       "color": null
     },
-    "name": "The Codex Awakened",
+    "name": "The Codex Resists",
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
