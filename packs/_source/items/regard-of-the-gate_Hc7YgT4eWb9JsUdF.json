@@ -1,0 +1,65 @@
+{
+  "_id": "Hc7YgT4eWb9JsUdF",
+  "_key": "!items!Hc7YgT4eWb9JsUdF",
+  "name": "Regard",
+  "type": "effect",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": {
+      "type": "counter",
+      "value": 0,
+      "min": 0,
+      "max": 20
+    },
+    "description": {
+      "value": "<p>The party's Regard, from 0 to 20. Left-click the badge to add Regard and right-click to remove it. Players can't see this effect.</p><p>The party's Beyond the Spheres effect changes at each omen: 5 The Glance, 10 The Heralds, 15 The Thinning and 20 The Arrival.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": null,
+      "sustained": false,
+      "unit": "unlimited",
+      "value": -1
+    },
+    "level": {
+      "value": 19
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [],
+    "slug": "effect-regard-of-the-gate",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": true
+  }
+}

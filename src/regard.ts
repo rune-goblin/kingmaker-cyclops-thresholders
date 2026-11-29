@@ -1,0 +1,268 @@
+import { MODULE_ID } from './constants';
+import { CODEX_ID } from './treasure';
+
+const ITEM_PACK = `${MODULE_ID}.items`;
+const SETTING = 'regard';
+const ASSETS = `modules/${MODULE_ID}/assets`;
+
+export const CODEX_SLUG = 'codex-of-the-coterminous-gate';
+export const OMEN_SLUG = 'effect-beyond-the-spheres';
+export const COUNTER_SLUG = 'effect-regard-of-the-gate';
+const OMEN_ID = 'qLm3Vx8RtNw2KpZa';
+const COUNTER_ID = 'Hc7YgT4eWb9JsUdF';
+const CODEX_UUID = `Compendium.${ITEM_PACK}.Item.${CODEX_ID}`;
+
+export const MAX_REGARD = 20;
+
+/** Each omen starts at its threshold and lasts until the next. */
+export const OMENS = [
+  { at: 0, key: 'quiet', img: `${ASSETS}/icons/codex-of-the-coterminous-gate.webp` },
+  { at: 5, key: 'glance', img: `${ASSETS}/tokens/unspooled-hours.webp` },
+  { at: 10, key: 'heralds', img: `${ASSETS}/tokens/unbound-reader.webp` },
+  { at: 15, key: 'thinning', img: `${ASSETS}/tokens/threshold-warden.webp` },
+  { at: 20, key: 'arrival', img: `${ASSETS}/tokens/iridescent-herald.webp` },
+] as const;
+
+export function omenIndex(regard: number): number {
+  let index = 0;
+  OMENS.forEach((o, i) => {
+    if (regard >= o.at) index = i;
+  });
+  return index;
+}
+
+export function clampRegard(value: number): number {
+  return Math.min(MAX_REGARD, Math.max(0, Math.round(value)));
+}
+
+export interface Omen {
+  name: string;
+  img: string;
+  text: string;
+  counter: string;
+}
+
+interface Effect {
+  id: string;
+  name: string;
+  img: string;
+}
+
+export interface Holder {
+  id: string;
+  /** Party members receive the effects; the party's stash only counts as carrying. */
+  member: boolean;
+  carries: boolean;
+  omens: (Effect & { text: string })[];
+  counters: (Effect & { value: number })[];
+}
+
+export interface ActorPlan {
+  actor: string;
+  create: ('omen' | 'counter')[];
+  update: Record<string, unknown>[];
+  delete: string[];
+}
+
+/** What each actor needs so that every member sees the current omen while the party holds the Codex. */
+export function planRegard(holders: Holder[], regard: number, omen: Omen): ActorPlan[] {
+  const present = holders.some((h) => h.carries);
+  const plans: ActorPlan[] = [];
+  for (const h of holders) {
+    const plan: ActorPlan = { actor: h.id, create: [], update: [], delete: [] };
+    const wanted = present && h.member;
+    const [firstOmen, ...extraOmens] = h.omens;
+    const [firstCounter, ...extraCounters] = h.counters;
+    plan.delete.push(...extraOmens.map((e) => e.id), ...extraCounters.map((e) => e.id));
+
+    if (!wanted) {
+      if (firstOmen) plan.delete.push(firstOmen.id);
+      if (firstCounter) plan.delete.push(firstCounter.id);
+    } else {
+      if (!firstOmen) plan.create.push('omen');
+      else if (firstOmen.name !== omen.name || firstOmen.img !== omen.img || firstOmen.text !== omen.text) {
+        plan.update.push({ _id: firstOmen.id, name: omen.name, img: omen.img, 'system.description.value': omen.text });
+      }
+      if (!firstCounter) plan.create.push('counter');
+      else if (firstCounter.value !== regard || firstCounter.name !== omen.counter) {
+        plan.update.push({ _id: firstCounter.id, name: omen.counter, 'system.badge.value': regard });
+      }
+    }
+    if (plan.create.length || plan.update.length || plan.delete.length) plans.push(plan);
+  }
+  return plans;
+}
+
+interface ItemView {
+  id: string;
+  name: string;
+  img: string;
+  slug?: string | null;
+  sourceId?: string | null;
+  system: { slug?: string | null; badge?: { value?: number } | null; description?: { value?: string } };
+}
+
+function slugOf(item: ItemView): string | null | undefined {
+  return item.slug ?? item.system.slug;
+}
+
+function isCodex(item: ItemView): boolean {
+  return slugOf(item) === CODEX_SLUG || item.sourceId === CODEX_UUID;
+}
+
+function isTracker(item: ItemView): boolean {
+  const slug = slugOf(item);
+  return slug === OMEN_SLUG || slug === COUNTER_SLUG;
+}
+
+export function getRegard(): number {
+  return clampRegard(Number(game.settings.get(MODULE_ID as never, SETTING as never)) || 0);
+}
+
+function omenFor(regard: number): Omen {
+  const { key, img } = OMENS[omenIndex(regard)];
+  const name = game.i18n.localize(`${MODULE_ID}.regard.omens.${key}.name`);
+  return {
+    name,
+    img,
+    text: game.i18n.localize(`${MODULE_ID}.regard.omens.${key}.text`),
+    counter: game.i18n.format(`${MODULE_ID}.regard.counter`, { omen: name }),
+  };
+}
+
+function partyActors(): { actor: Actor; member: boolean }[] {
+  const party = (game.actors as unknown as { party: (Actor & { members: Actor[] }) | null }).party;
+  if (!party) {
+    return game.actors
+      .filter((a) => a.type === 'character' && a.hasPlayerOwner)
+      .map((actor) => ({ actor, member: true }));
+  }
+  return [...party.members.map((actor) => ({ actor, member: true })), { actor: party, member: false }];
+}
+
+function holderOf(actor: Actor, member: boolean): Holder {
+  const items = [...actor.items] as unknown as ItemView[];
+  const effect = (i: ItemView) => ({ id: i.id, name: i.name, img: i.img });
+  return {
+    id: actor.id!,
+    member,
+    carries: items.some(isCodex),
+    omens: items
+      .filter((i) => slugOf(i) === OMEN_SLUG)
+      .map((i) => ({ ...effect(i), text: i.system.description?.value ?? '' })),
+    counters: items
+      .filter((i) => slugOf(i) === COUNTER_SLUG)
+      .map((i) => ({ ...effect(i), value: i.system.badge?.value ?? 0 })),
+  };
+}
+
+async function effectSource(id: string): Promise<Record<string, unknown>> {
+  const pack = game.packs.get(ITEM_PACK);
+  const doc = await pack?.getDocument(id);
+  if (!doc) throw new Error(`${ITEM_PACK}.${id} missing`);
+  return game.items.fromCompendium(doc as never) as Record<string, unknown>;
+}
+
+async function sync(): Promise<void> {
+  const regard = getRegard();
+  const omen = omenFor(regard);
+  const actors = partyActors();
+  const plans = planRegard(
+    actors.map(({ actor, member }) => holderOf(actor, member)),
+    regard,
+    omen,
+  );
+  if (!plans.length) return;
+
+  const sources = { omen: await effectSource(OMEN_ID), counter: await effectSource(COUNTER_ID) };
+  const create = {
+    omen: () =>
+      foundry.utils.mergeObject(foundry.utils.deepClone(sources.omen), {
+        name: omen.name,
+        img: omen.img,
+        system: { description: { value: omen.text } },
+      }),
+    counter: () =>
+      foundry.utils.mergeObject(foundry.utils.deepClone(sources.counter), {
+        name: omen.counter,
+        system: { badge: { value: regard } },
+      }),
+  };
+  for (const plan of plans) {
+    const actor = game.actors.get(plan.actor);
+    if (!actor) continue;
+    if (plan.delete.length) await actor.deleteEmbeddedDocuments('Item', plan.delete);
+    if (plan.update.length) await actor.updateEmbeddedDocuments('Item', plan.update as never);
+    if (plan.create.length) await actor.createEmbeddedDocuments('Item', plan.create.map((k) => create[k]()) as never);
+  }
+}
+
+let running: Promise<void> = Promise.resolve();
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+// Item hooks fire once per change, and moving the Codex fires a create and a delete; one pass
+// after the burst settles keeps the effects from being created twice.
+function scheduleSync(): void {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    running = running.then(sync).catch((error: unknown) => console.error(`${MODULE_ID} | Regard sync failed`, error));
+  }, 150);
+}
+
+function isActiveGM(): boolean {
+  return !!game.users.activeGM?.isSelf;
+}
+
+export async function setRegard(value: number): Promise<void> {
+  const before = getRegard();
+  const after = clampRegard(value);
+  if (after === before) return;
+  await game.settings.set(MODULE_ID as never, SETTING as never, after as never);
+  if (omenIndex(after) !== omenIndex(before)) {
+    const omen = omenFor(after);
+    await ChatMessage.create({
+      content: game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omen.name }),
+      whisper: game.users.filter((u) => u.isGM).map((u) => u.id!),
+    });
+  }
+}
+
+export function addRegard(amount: number): Promise<void> {
+  return setRegard(getRegard() + amount);
+}
+
+function onItemChange(item: ItemView & { parent?: unknown }): void {
+  if (!isActiveGM() || !(item.parent instanceof Actor)) return;
+  if (isCodex(item) || isTracker(item)) scheduleSync();
+}
+
+export function registerRegard(): void {
+  Hooks.once('init', () => {
+    game.settings.register(MODULE_ID as never, SETTING as never, {
+      name: `${MODULE_ID}.regard.setting`,
+      scope: 'world',
+      config: false,
+      type: Number,
+      default: 0,
+      onChange: () => {
+        if (isActiveGM()) scheduleSync();
+      },
+    } as never);
+  });
+
+  Hooks.once('ready', () => {
+    if (isActiveGM()) scheduleSync();
+  });
+
+  Hooks.on('createItem', onItemChange as never);
+  Hooks.on('deleteItem', onItemChange as never);
+  Hooks.on('updateItem', ((item: ItemView & { parent?: unknown }, changes: { system?: { badge?: { value?: number } } }) => {
+    if (!isActiveGM()) return;
+    const value = changes.system?.badge?.value;
+    if (slugOf(item) === COUNTER_SLUG && typeof value === 'number') void setRegard(value);
+    onItemChange(item);
+  }) as never);
+  Hooks.on('updateActor', ((actor: Actor) => {
+    if (isActiveGM() && actor.type === 'party') scheduleSync();
+  }) as never);
+}

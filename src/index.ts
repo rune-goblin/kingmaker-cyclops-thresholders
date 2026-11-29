@@ -5,6 +5,7 @@ import { restoreSpells } from './restore';
 import { setUpCandlemere } from './art';
 import { addSealControl, openAllGates, placeHelixTiles, setAllHidden } from './helix';
 import { SPIRAL } from './swaps';
+import { addRegard, getRegard, registerRegard, setRegard } from './regard';
 
 interface ModuleApi {
   version: string;
@@ -14,6 +15,7 @@ interface ModuleApi {
   restoreSpells: () => Promise<void>;
   setUpCandlemere: () => Promise<void>;
   markHelixRooms: () => Promise<void>;
+  regard: { get: () => number; set: (value: number) => Promise<void>; add: (amount: number) => Promise<void> };
 }
 
 const CHOICES: Record<string, string[] | undefined> = {
@@ -117,6 +119,7 @@ async function promptReplace(): Promise<void> {
 }
 
 Hooks.on('renderTileHUD', addSealControl);
+registerRegard();
 
 Hooks.once('ready', () => {
   const module = game.modules.get(MODULE_ID);
@@ -129,6 +132,7 @@ Hooks.once('ready', () => {
     restoreSpells: runRestore,
     setUpCandlemere: runCandlemere,
     markHelixRooms: runHelix,
+    regard: { get: getRegard, set: setRegard, add: addRegard },
   };
   // `api` is the Foundry convention for a public API, but isn't a typed field on Module.
   if (module) (module as { api?: ModuleApi }).api = api;

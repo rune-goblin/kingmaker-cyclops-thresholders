@@ -27,6 +27,33 @@
         "hide": "Hide from players",
         "open": "Open all gates"
       }
+    },
+    "regard": {
+      "setting": "Regard of the Gate",
+      "counter": "Regard: {omen}",
+      "reached": "Regard {regard}: {omen}.",
+      "omens": {
+        "quiet": {
+          "name": "Beyond the Spheres",
+          "text": "<p>Someone in the party carries the Codex of the Coterminous Gate. On quiet nights the book seems heavier than it was.</p>"
+        },
+        "glance": {
+          "name": "The Glance",
+          "text": "<p>Clocks run wrong around you. Each of you has dreamed of spheres turning in a sky without stars and woken certain that something saw you.</p>"
+        },
+        "heralds": {
+          "name": "The Heralds",
+          "text": "<p>Something is coming. Footsteps fall a moment after your own, and a stranger's name waits at the back of your tongue.</p>"
+        },
+        "thinning": {
+          "name": "The Thinning",
+          "text": "<p>The world feels thin, like a page held up to a lamp. Any mortal creature, you included, that teleports into, out of or within 1 mile of the Codex attempts a DC 11 flat check. On a failure, the teleportation fails and its action and spell are spent.</p>"
+        },
+        "arrival": {
+          "name": "The Arrival",
+          "text": "<p>The spheres are here.</p>"
+        }
+      }
     }
   }
 }

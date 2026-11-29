@@ -1,0 +1,483 @@
+{
+  "_id": "DyehX1VeIYFA1byI",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/portraits/unspooled-hours.webp",
+  "name": "Unspooled Hours",
+  "type": "npc",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null
+  },
+  "system": {
+    "abilities": {
+      "str": {
+        "mod": 0
+      },
+      "dex": {
+        "mod": 8
+      },
+      "con": {
+        "mod": 4
+      },
+      "int": {
+        "mod": 0
+      },
+      "wis": {
+        "mod": 5
+      },
+      "cha": {
+        "mod": 3
+      }
+    },
+    "attributes": {
+      "ac": {
+        "details": "",
+        "value": 36
+      },
+      "allSaves": {
+        "value": ""
+      },
+      "hp": {
+        "details": "",
+        "max": 220,
+        "temp": 0,
+        "value": 220
+      },
+      "immunities": [
+        {
+          "type": "mental"
+        },
+        {
+          "type": "precision"
+        },
+        {
+          "type": "grabbed"
+        },
+        {
+          "type": "prone"
+        },
+        {
+          "type": "restrained"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "value": 15
+        }
+      ],
+      "speed": {
+        "otherSpeeds": [
+          {
+            "type": "fly",
+            "value": 50
+          }
+        ],
+        "value": 0
+      },
+      "weaknesses": [
+        {
+          "type": "area-damage",
+          "value": 15
+        },
+        {
+          "type": "splash-damage",
+          "value": 15
+        }
+      ]
+    },
+    "details": {
+      "blurb": "Herald of the Hours",
+      "languages": {
+        "details": "telepathy 100 feet (heralds only)",
+        "value": []
+      },
+      "level": {
+        "value": 15
+      },
+      "privateNotes": "",
+      "publicNotes": "<p>A cloud of iridescent spheres, each the size of a marble, turning slowly about one another like a lesser orrery. Every sphere holds one stolen moment, and the swarm hungers for more. It takes them from anyone it passes through, and it spends them to be where it was a moment ago.</p><p>It arrives with the Heralds when the party's Regard reaches 10.</p>",
+      "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Kingmaker: Cyclops Thresholders"
+      }
+    },
+    "initiative": {
+      "statistic": "perception"
+    },
+    "perception": {
+      "details": "",
+      "mod": 27,
+      "senses": [
+        {
+          "type": "darkvision"
+        }
+      ]
+    },
+    "resources": {},
+    "saves": {
+      "fortitude": {
+        "saveDetail": "",
+        "value": 24
+      },
+      "reflex": {
+        "saveDetail": "",
+        "value": 29
+      },
+      "will": {
+        "saveDetail": "",
+        "value": 26
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "base": 31
+      },
+      "stealth": {
+        "base": 29
+      }
+    },
+    "traits": {
+      "rarity": "rare",
+      "size": {
+        "value": "lg"
+      },
+      "value": [
+        "aberration",
+        "swarm"
+      ]
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
+    }
+  },
+  "prototypeToken": {
+    "displayName": 20,
+    "displayBars": 20,
+    "disposition": -1,
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0,
+      "color": null
+    },
+    "name": "Unspooled Hours",
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "texture": {
+      "src": "modules/kingmaker-cyclops-thresholders/assets/tokens/unspooled-hours.webp",
+      "scaleX": 1,
+      "scaleY": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "width": 2,
+    "height": 2,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      },
+      "negative": false,
+      "priority": 0,
+      "color": null
+    },
+    "detectionModes": {},
+    "flags": {
+      "pf2e": {
+        "linkToActorSize": true,
+        "autoscale": true
+      }
+    },
+    "randomImg": false,
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "depth": 1
+  },
+  "items": [
+    {
+      "_id": "y6BQP37y1c3awf6x",
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "Swarm Mind",
+      "sort": 100000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "offensive",
+        "description": {
+          "value": "<p>@Localize[PF2E.NPC.Abilities.Glossary.SwarmMind]</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.baA0nSMhQyFyJIia"
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.y6BQP37y1c3awf6x"
+    },
+    {
+      "_id": "rvlfiNjO2Jd67H6j",
+      "img": "systems/pf2e/icons/actions/OneAction.webp",
+      "name": "Steal Moments",
+      "sort": 200000,
+      "system": {
+        "actionType": {
+          "value": "action"
+        },
+        "actions": {
+          "value": 1
+        },
+        "category": "offensive",
+        "description": {
+          "value": "<p>Each enemy in the swarm's space takes @Damage[(4d10)[mental]] damage with a @Check[will|dc:36|basic|traits:mental,occult] save. A creature that fails loses a moment into one of the spheres: it can't use reactions until the start of its next turn, and the swarm gains one stolen moment. The swarm can hold up to three stolen moments.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "mental",
+            "occult"
+          ]
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.rvlfiNjO2Jd67H6j"
+    },
+    {
+      "_id": "XhER15qX9v6CVlZx",
+      "img": "systems/pf2e/icons/actions/FreeAction.webp",
+      "name": "Spend a Moment",
+      "sort": 300000,
+      "system": {
+        "actionType": {
+          "value": "free"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "offensive",
+        "description": {
+          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Requirements</strong> The swarm holds a stolen moment.</p><hr /><p><strong>Effect</strong> The swarm spends the moment and takes one extra action, which it must use to Fly or Steal Moments.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "occult"
+          ]
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.XhER15qX9v6CVlZx"
+    },
+    {
+      "_id": "9nHisY7jPVXutKjE",
+      "img": "systems/pf2e/icons/actions/Reaction.webp",
+      "name": "Rewind",
+      "sort": 400000,
+      "system": {
+        "actionType": {
+          "value": "reaction"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "defensive",
+        "description": {
+          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Requirements</strong> The swarm holds a stolen moment.</p><p><strong>Trigger</strong> The swarm takes damage.</p><hr /><p><strong>Effect</strong> The swarm spends the moment and returns to a space it occupied since the end of its last turn. Reduce the triggering damage by 20.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "occult"
+          ]
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.9nHisY7jPVXutKjE"
+    },
+    {
+      "_id": "0Q5ysK4zj4nprFgI",
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "Frozen Instants",
+      "sort": 500000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "interaction",
+        "description": {
+          "value": "<p>Each sphere holds one moment of some other place and time: a candle mid-gutter, a leaf mid-fall, a face mid-word. A creature that looks into the swarm sees its own face among them, a little older.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!DyehX1VeIYFA1byI.0Q5ysK4zj4nprFgI"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "core": {}
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 500000,
+  "_key": "!actors!DyehX1VeIYFA1byI"
+}

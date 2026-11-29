@@ -230,6 +230,25 @@
         "default": -1
       },
       "flags": {}
+    },
+    {
+      "_id": "9iQI2R9lHl6yODFM",
+      "_key": "!journal.pages!7GQ5pIphx6GyLjbj.9iQI2R9lHl6yODFM",
+      "name": "B14. Foras Transformed",
+      "type": "image",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "src": "modules/kingmaker-cyclops-thresholders/assets/images/foras-transformed.webp",
+      "image": {
+        "caption": "Ritual Chamber"
+      },
+      "sort": 1050000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {}
     }
   ],
   "folder": null,
