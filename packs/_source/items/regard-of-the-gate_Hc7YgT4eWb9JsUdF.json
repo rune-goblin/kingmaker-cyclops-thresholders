@@ -30,7 +30,7 @@
       "max": 20
     },
     "description": {
-      "value": "<p>The party's Regard, from 0 to 20: one bead in the crystal eye for each point. Every member of the party sees it. The GM left-clicks the badge to add Regard and right-clicks to remove it.</p><p>The Beyond the Spheres effect rests on the reader alone: the member who holds the Codex or, while no member holds it, everyone who has learned one of its spells. It changes at each omen: 5 The Glance, 10 The Heralds, 15 The Thinning and 20 The Arrival.</p>",
+      "value": "<p>The party's Regard, 0 to 20: one bead in the crystal eye per point. Every party member sees it. The GM left-clicks the badge to add Regard and right-clicks to remove it.</p><p>The reader alone bears Beyond the Spheres: the member holding the Codex or, while no member holds it, everyone who has learned one of its spells. It changes at each omen: 5 The Glance, 10 The Heralds, 15 The Thinning and 20 The Arrival.</p>",
       "gm": ""
     },
     "duration": {

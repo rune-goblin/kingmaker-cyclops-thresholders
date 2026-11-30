@@ -124,7 +124,7 @@ async function apply({ actor, outcome, reroll }: Roll, isOpen: (actor: Actor) =>
   }
   await ChatMessage.create({
     speaker,
-    content: `<p>${t('result', { outcome: game.i18n.localize(`${MODULE_ID}.learn.outcomes.${outcome}`), note: secondNote(reading) })}</p>`,
+    content: `<p>${t('result', { outcome: game.i18n.localize(`${MODULE_ID}.rite.outcomes.${outcome}`), note: secondNote(reading) })}</p>`,
   });
 }
 

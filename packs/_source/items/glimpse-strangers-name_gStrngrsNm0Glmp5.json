@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>You spoke a stranger's name. You are frightened 1 for 24 hours, and the frightened value doesn't fall until then.</p>",
+      "value": "<p>You spoke a stranger's name. You are frightened 1 for 24 hours, and the value holds until then.</p>",
       "gm": ""
     },
     "duration": {

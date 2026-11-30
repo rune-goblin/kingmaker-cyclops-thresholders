@@ -124,7 +124,7 @@ test.describe('Codex cover', () => {
     await newMessage('already worked this week');
 
     await page.evaluate((moduleId) => game.modules.get(moduleId).api.openCodex(), MODULE_ID);
-    await expect(win.locator('.rite .pending')).toContainText('It works again in 7 days');
+    await expect(win.locator('.rite .pending')).toContainText('Ready again in 7 days');
     await expect(win.locator('.rite-actions button').filter({ hasText: 'Religion' })).toBeDisabled();
   });
 
@@ -187,14 +187,14 @@ test.describe('Codex cover', () => {
     const win = page.locator(`#kct-codex-${actorId}`);
     await win.locator('.second button').filter({ hasText: 'Add Second Reader' }).click();
     await win.locator('[data-action="close"]').click();
-    const card = page.locator('#chat .chat-message, #chat-log .chat-message').filter({ hasText: 'read the marginalia aloud' }).last();
+    const card = page.locator('#chat .chat-message, #chat-log .chat-message').filter({ hasText: 'marginalia aloud' }).last();
     await card.screenshot({ path: info.outputPath('second-card.png') });
 
     // The test character is also the second reader: with the book shut to them, the reading doesn't count.
     await page.evaluate(({ id, moduleId }) => game.actors.get(id).unsetFlag(moduleId, 'watcher'), { id: actorId, moduleId: MODULE_ID });
     await card.locator('a.inline-check[data-pf2-dc="38"]').click();
     await rollIfAsked();
-    await newMessage("can't read the marginalia");
+    await newMessage('is shut to');
 
     await card.locator('a.content-link').filter({ hasText: "Meet the Watcher's gaze" }).click();
     await rollIfAsked();
@@ -209,7 +209,7 @@ test.describe('Codex cover', () => {
     );
     await card.locator('a.inline-check[data-pf2-dc="38"]').click();
     await rollIfAsked();
-    await newMessage('Read the marginalia aloud:');
+    await newMessage('Read aloud:');
 
     await openBook();
     await expect(win.locator('.second .pending')).toBeVisible();
@@ -217,7 +217,7 @@ test.describe('Codex cover', () => {
 
     await win.locator('.spells li').first().locator('button.skill').first().click();
     await rollIfAsked();
-    await newMessage('read the marginalia aloud:');
+    await newMessage("'s reading:");
     await expect(win.locator('.second .pending')).toHaveCount(0);
   });
 
@@ -278,6 +278,22 @@ test.describe('Codex cover', () => {
       await context.close();
       await page.evaluate((uid) => game.users.get(uid)?.delete(), userId);
     }
+  });
+
+  test('rising into the Heralds whispers the GM draggable links to its encounter', async ({ gmPage: page }, info) => {
+    await page.evaluate(async (moduleId) => {
+      await game.modules.get(moduleId).api.regard.set(9);
+      ui.sidebar.expand();
+      ui.sidebar.changeTab('chat', 'primary');
+      await game.modules.get(moduleId).api.regard.set(10);
+    }, MODULE_ID);
+    const message = page.locator('#chat .chat-message, #chat-log .chat-message').filter({ hasText: 'Regard 10: The Heralds' }).last();
+    await expect(message.locator('a.content-link[data-type="Actor"]')).toHaveText([
+      'Unbound Reader',
+      'Threshold Warden',
+      'Unspooled Hours',
+    ]);
+    await message.screenshot({ path: info.outputPath('heralds.png') });
   });
 });
 

@@ -19,14 +19,34 @@ export function regardIcon(regard: number): string {
   return `${ASSETS}/icons/regard/regard-${String(clampRegard(regard)).padStart(2, '0')}.webp`;
 }
 
-/** Each omen starts at its threshold and lasts until the next. */
-export const OMENS = [
+const ACTOR_PACK = `${MODULE_ID}.actors`;
+const OMENS_PAGE = `Compendium.${MODULE_ID}.gm-guide.JournalEntry.cdxGmGuide000001.JournalEntryPage.cdxGuidePage0004`;
+
+/** Each omen starts at its threshold and lasts until the next. An encounter lists the module actors it brings. */
+export const OMENS: readonly { at: number; key: string; img: string; encounter?: readonly string[] }[] = [
   { at: 0, key: 'quiet', img: 'icons/magic/perception/eye-tendrils-web-purple.webp' },
   { at: 5, key: 'glance', img: `${ASSETS}/tokens/unspooled-hours.webp` },
-  { at: 10, key: 'heralds', img: `${ASSETS}/tokens/unbound-reader.webp` },
+  {
+    at: 10,
+    key: 'heralds',
+    img: `${ASSETS}/tokens/unbound-reader.webp`,
+    // The Unbound Reader, the Threshold Warden and the Unspooled Hours.
+    encounter: ['P4cAGDkQdl3sHx33', '1ZSlTAdT708g73gV', 'DyehX1VeIYFA1byI'],
+  },
   { at: 15, key: 'thinning', img: `${ASSETS}/tokens/threshold-warden.webp` },
-  { at: 20, key: 'arrival', img: `${ASSETS}/tokens/iridescent-herald.webp` },
-] as const;
+  {
+    at: 20,
+    key: 'arrival',
+    img: `${ASSETS}/tokens/iridescent-herald.webp`,
+    // The Iridescent Herald, and the Codex itself fighting back as the gate opens.
+    encounter: ['ktwGioTilMQNi8CB', 'cdxAwknHzrd16Tnt'],
+  },
+];
+
+/** The encounter omens Regard rose into, in order; falling back below an omen brings nothing. */
+export function risenEncounters(before: number, after: number): (typeof OMENS)[number][] {
+  return OMENS.filter((o) => o.encounter && o.at > before && o.at <= after);
+}
 
 export function omenIndex(regard: number): number {
   let index = 0;
@@ -271,8 +291,17 @@ export async function setRegard(value: number): Promise<void> {
   await game.settings.set(MODULE_ID as never, SETTING as never, after as never);
   if (omenIndex(after) !== omenIndex(before)) {
     const omen = omenFor(after);
+    const encounters = risenEncounters(before, after).map((o) => {
+      const links = o.encounter!.map((id) => `@UUID[Compendium.${ACTOR_PACK}.Actor.${id}]`).join(' ');
+      const name = game.i18n.localize(`${MODULE_ID}.regard.omens.${o.key}.name`);
+      return `<p>${game.i18n.format(`${MODULE_ID}.regard.encounter`, { omen: name })} ${links}</p>`;
+    });
     await ChatMessage.create({
-      content: game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omen.name }),
+      content: [
+        `<p>${game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omen.name })}</p>`,
+        ...encounters,
+        `<p>@UUID[${OMENS_PAGE}]{${game.i18n.localize(`${MODULE_ID}.regard.guide`)}}</p>`,
+      ].join(''),
       whisper: game.users.filter((u) => u.isGM).map((u) => u.id!),
     });
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Holder, type Omen, clampRegard, omenIndex, planRegard } from './regard';
+import { type Holder, type Omen, clampRegard, omenIndex, planRegard, risenEncounters } from './regard';
 
 const glance: Omen = { name: 'The Glance', img: 'glance.webp', text: '<p>Clocks run wrong.</p>', counter: 'Regard: The Glance', counterImg: 'regard-07.webp' };
 
@@ -104,5 +104,20 @@ describe('planRegard after study', () => {
     expect(planRegard([holder('a', { carries: true, ...current })], 0, glance, 'closed')).toEqual([
       { actor: 'a', create: [], update: [], delete: ['o1', 'c1'] },
     ]);
+  });
+});
+
+describe('risenEncounters', () => {
+  it('brings the heralds when Regard rises to 10', () => {
+    expect(risenEncounters(9, 10).map((o) => o.key)).toEqual(['heralds']);
+  });
+
+  it('brings every encounter a single jump crosses', () => {
+    expect(risenEncounters(8, 20).map((o) => o.key)).toEqual(['heralds', 'arrival']);
+  });
+
+  it('brings nothing when Regard falls or crosses an omen without an encounter', () => {
+    expect(risenEncounters(12, 8)).toEqual([]);
+    expect(risenEncounters(4, 6)).toEqual([]);
   });
 });

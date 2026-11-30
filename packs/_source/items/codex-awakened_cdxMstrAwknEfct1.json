@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>You have learned all six spells in the Codex of the Coterminous Gate, and it has awakened to you. Touching or opening it no longer draws the Watcher's Warp Mind. While you hold it, you can use its awakened powers: the Open Page, Lean Through the Door and the Reader's Passage.</p>",
+      "value": "<p>You learned all six spells in the Codex of the Coterminous Gate, and it awakened to you. The Watcher spares you. While you hold the Codex, you can use its awakened powers: the Open Page, Lean Through the Door and the Reader's Passage.</p>",
       "gm": ""
     },
     "duration": {

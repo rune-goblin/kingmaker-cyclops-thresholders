@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>Your shadow trails a heartbeat behind you and points towards the Codex. You are clumsy 2 for 24 hours.</p>",
+      "value": "<p>Your shadow trails a heartbeat behind you and points at the Codex. You are clumsy 2 for 24 hours.</p>",
       "gm": ""
     },
     "duration": {

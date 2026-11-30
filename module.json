@@ -52,6 +52,18 @@
       "path": "packs/journal",
       "type": "JournalEntry",
       "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
+    },
+    {
+      "name": "gm-guide",
+      "label": "Cyclops Thresholders GM Guide",
+      "path": "packs/gm-guide",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
     }
   ],
   "relationships": {
