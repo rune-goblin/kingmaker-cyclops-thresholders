@@ -2,17 +2,22 @@
   import { MODULE_ID } from '../constants';
   import { LEARN_DC, SPELLS, type LearnSkill, type Rank, isMastered, learnedBy, setLearned } from '../learn';
   import { MAX_REGARD, OMENS, SETTING, getRegard, holdsCodex, omenIndex } from '../regard';
-  import { RITE_DC } from '../rite';
+  import { RITE_DC, RITE_SETTING, postRite, riteWaitNow, riteWaitText } from '../rite';
+  import { SECOND_DC, SECOND_SETTING, pendingSecond, postSecond, secondNote } from '../second';
   import { type Power, leanThroughTheDoor, openPage, openPageSpell, readerRank, readersPassage, usedPowers } from '../powers';
-  import { WATCHER_DC, rollLearn, rollRite, rollWatcher, statistic } from '../reading';
-  import RegardEye from './RegardEye.svelte';
+  import { rollLearn, rollRite, rollWatcher, statistic } from '../reading';
+  import { untrack } from 'svelte';
+  import { type Layout, coverOf, setCover } from '../cover';
+  import CrystalEye from './CrystalEye.svelte';
+  import CodexCover from './CodexCover.svelte';
 
-  let { actor }: { actor: Actor } = $props();
+  let { actor, onLayout }: { actor: Actor; onLayout?: (layout: Layout) => void } = $props();
 
   const t = (key: string, data?: Record<string, string>) =>
     data ? game.i18n.format(`${MODULE_ID}.codex.${key}`, data) : game.i18n.localize(`${MODULE_ID}.codex.${key}`);
   const isGM = game.user.isGM;
   const RANKS: Rank[] = [9, 10];
+  const EYES = `modules/${MODULE_ID}/assets/icons`;
   const SPELL_COUNT = Object.keys(SPELLS).length;
 
   // Foundry documents aren't reactive; hooks bump this so every derived view rereads them.
@@ -24,9 +29,12 @@
       if (mine(doc)) tick++;
     };
     const onSetting = (setting: { key?: string }) => {
-      if (setting.key === `${MODULE_ID}.${SETTING}`) tick++;
+      const watched = [SETTING, SECOND_SETTING, RITE_SETTING].map((key) => `${MODULE_ID}.${key}`);
+      if (setting.key && watched.includes(setting.key)) tick++;
     };
     const hooks: [string, (...args: never[]) => void][] = [
+      // The Watcher's immunity runs on world time, so the cover can close again as the clock moves.
+      ['updateWorldTime', () => tick++],
       ['updateActor', onDoc],
       ['createItem', onDoc],
       ['updateItem', onDoc],
@@ -51,8 +59,29 @@
       used: usedPowers(actor),
       opened: openPageSpell(actor),
       rank: readerRank(actor),
+      cover: coverOf(actor),
+      second: pendingSecond(),
+      riteWait: riteWaitNow(),
     };
   });
+
+  const SWING_MS = 950;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = $state<Layout>(untrack(() => (coverOf(actor) === 'open' ? 'book' : 'cover')));
+  let opening = $state(false);
+
+  $effect(() => {
+    const cover = view.cover;
+    if (cover === 'open' && shown === 'cover' && !opening) {
+      opening = true;
+      setTimeout(() => {
+        opening = false;
+        shown = 'book';
+      }, reduced ? 0 : SWING_MS);
+    } else if (cover !== 'open' && shown === 'book') shown = 'cover';
+  });
+
+  $effect(() => onLayout?.(shown));
 
   const choices = $derived(Object.entries(SPELLS).filter(([, spell]) => spell.rank <= view.rank));
   let choice = $state('');
@@ -92,10 +121,23 @@
   const canUse = (power: Power) => view.mastered && view.holds && actor.isOwner && !view.used.includes(power) && !busy;
 </script>
 
+{#if shown === 'cover'}
+  <!-- While the cover swings open the reader still sees it closed. -->
+  <CodexCover
+    {actor}
+    cover={view.cover === 'open' ? 'closed' : view.cover}
+    {opening}
+    {busy}
+    will={skillMod('will')}
+    onRoll={() => run(() => rollWatcher(actor))}
+    onOpen={() => run(() => setCover(actor, true))}
+  />
+{:else}
 <div class="codex" class:awakened={view.mastered}>
+  <div class="page left">
   <header class="head">
     <div class="eye-wrap" data-tooltip={isGM ? `${view.regard} / ${MAX_REGARD}` : t('gazeHint')}>
-      <RegardEye regard={view.regard} max={MAX_REGARD} label={view.omen} />
+      <CrystalEye regard={view.regard} max={MAX_REGARD} label={view.omen} />
       {#if isGM}<span class="gm-count">{view.regard}<small>/{MAX_REGARD}</small></span>{/if}
     </div>
     <div class="heading">
@@ -103,16 +145,9 @@
       <h1>{t('title')}</h1>
       <p class="omen"><span>{t('gaze')}</span> {view.omen}</p>
       <p class="marginalia">{t('marginalia')}</p>
-      {#if !view.mastered}
-        <button
-          type="button"
-          class="skill watcher"
-          disabled={busy || !actor.isOwner}
-          data-tooltip={t('watcher.tip', { dc: String(WATCHER_DC) })}
-          onclick={() => run(() => rollWatcher(actor))}
-        >
-          <i class="fa-solid fa-eye" aria-hidden="true"></i>
-          {t('watcher.button')} <b>{skillMod('will')}</b>
+      {#if isGM && !view.mastered}
+        <button type="button" class="gm-close" disabled={busy} onclick={() => run(() => setCover(actor, false))}>
+          {t('cover.gmClose')}
         </button>
       {/if}
     </div>
@@ -143,9 +178,11 @@
                 data-tooltip={t(learned ? 'unmarkLearned' : 'markLearned')}
                 disabled={busy}
                 onclick={() => run(() => setLearned(actor, slug, !learned))}
-              ></button>
+              >
+                <img src="{EYES}/codex-eye-{learned ? 'open' : 'closed'}.webp" alt="" />
+              </button>
             {:else}
-              <span class="sigil" aria-hidden="true"></span>
+              <span class="sigil" aria-hidden="true"><img src="{EYES}/codex-eye-{learned ? 'open' : 'closed'}.webp" alt="" /></span>
             {/if}
             <button type="button" class="spell-name" onclick={() => showSpell(spell.uuid)}>{spell.name}</button>
             {#if learned}
@@ -170,6 +207,25 @@
       </ul>
     {/each}
   </section>
+  </div>
+
+  <div class="page right">
+  {#if !view.mastered}
+    <section class="second">
+      <div class="section-head">
+        <h2>{t('second.name')}</h2>
+        <span class="dc">{t('dc', { dc: String(SECOND_DC) })}</span>
+      </div>
+      <p>{t('second.text')}</p>
+      {#if view.second}<p class="pending">{secondNote(view.second)}</p>{/if}
+      <div class="row">
+        <button type="button" class="skill" disabled={busy} data-tooltip={t('second.postTip')} onclick={() => run(() => postSecond(actor))}>
+          <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+          {t('second.post')}
+        </button>
+      </div>
+    </section>
+  {/if}
 
   <section class="rite">
     <div class="section-head">
@@ -177,10 +233,22 @@
       <span class="dc">{t('dc', { dc: String(RITE_DC) })}</span>
     </div>
     <p>{t('rite.text')}</p>
-    <button type="button" class="skill wide" disabled={busy || !actor.isOwner} onclick={() => run(() => rollRite(actor))}>
-      <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
-      {t('rite.roll')} <b>{skillMod('religion')}</b>
-    </button>
+    {#if view.riteWait > 0}<p class="pending">{t('rite.waiting', { wait: riteWaitText(view.riteWait) })}</p>{/if}
+    <div class="row rite-actions">
+      <button
+        type="button"
+        class="skill"
+        disabled={busy || !actor.isOwner || view.riteWait > 0}
+        onclick={() => run(() => rollRite(actor))}
+      >
+        <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+        {t('rite.roll')} <b>{skillMod('religion')}</b>
+      </button>
+      <button type="button" class="skill" disabled={busy} data-tooltip={t('rite.postTip')} onclick={() => run(() => postRite(actor))}>
+        <i class="fa-solid fa-comment" aria-hidden="true"></i>
+        {t('rite.post')}
+      </button>
+    </div>
   </section>
 
   <section class="powers">
@@ -235,7 +303,9 @@
       </article>
     {/if}
   </section>
+  </div>
 </div>
+{/if}
 
 <style>
   .codex {
@@ -246,13 +316,14 @@
     --faded: #9a90a3;
     --violet: #b48ef0;
     --teal: #4fb3a9;
-    --rose: #c76b98;
+    --rose: #d77fa8;
     --iridescent: linear-gradient(100deg, var(--violet), var(--teal) 55%, var(--rose));
 
-    min-height: 100%;
-    padding: 1.1rem 1.35rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
     color: var(--bone);
-    font-family: var(--body-serif, Gelasio, Georgia, serif);
+    font-family: var(--sans-serif, Roboto, sans-serif);
     font-size: 0.92rem;
     line-height: 1.45;
     background:
@@ -260,6 +331,46 @@
       radial-gradient(ellipse at 15% 0%, rgb(79 179 169 / 0.08), transparent 55%),
       radial-gradient(ellipse at 100% 100%, rgb(199 107 152 / 0.07), transparent 50%),
       var(--ink);
+    animation: unfold 0.6s ease-out;
+  }
+
+  /* Two facing pages, each scrolling on its own, shadowed toward the spine. */
+  .page {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.1rem 1.35rem 1.5rem;
+    scrollbar-width: thin;
+  }
+
+  .left {
+    border-right: 1px solid rgb(0 0 0 / 0.6);
+    box-shadow: inset -28px 0 32px -26px rgb(0 0 0 / 0.95);
+  }
+
+  .right {
+    border-left: 1px solid var(--rule);
+    box-shadow: inset 28px 0 32px -26px rgb(0 0 0 / 0.95);
+  }
+
+  .right > section:first-child {
+    padding-top: 0;
+  }
+
+  .pending {
+    color: var(--violet);
+  }
+
+  .gm-close {
+    width: auto;
+    height: auto;
+    margin: 0.35rem 0 0;
+    padding: 0.1rem 0.55rem;
+    border: 1px dashed var(--rule);
+    border-radius: 999px;
+    background: none;
+    color: var(--faded);
+    font-size: 0.72rem;
+    cursor: pointer;
   }
 
   h1,
@@ -267,7 +378,7 @@
   h3 {
     margin: 0;
     border: none;
-    font-family: var(--serif, Eczar, Georgia, serif);
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
     color: var(--bone);
     text-shadow: none;
   }
@@ -304,7 +415,7 @@
     border: 1px solid var(--rule);
     border-radius: 999px;
     background: var(--hide);
-    font-family: var(--serif, Eczar, serif);
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
   }
@@ -316,8 +427,6 @@
   .reader {
     color: var(--faded);
     font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   h1 {
@@ -327,27 +436,20 @@
   }
 
   .omen {
-    font-family: var(--serif, Eczar, serif);
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
     font-size: 1rem;
-    background: var(--iridescent);
-    background-clip: text;
-    color: transparent;
+    color: var(--violet);
   }
 
   .omen span {
     color: var(--faded);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    -webkit-text-fill-color: var(--faded);
   }
 
   .marginalia {
-    font-family: var(--journal-cursive, 'La Belle Aurore', cursive);
     color: var(--faded);
-    font-size: 0.95rem;
-    transform: rotate(-1.5deg);
-    transform-origin: left;
+    font-size: 0.85rem;
+    font-style: italic;
   }
 
   /* Sections */
@@ -366,7 +468,6 @@
   h2 {
     font-size: 1.15rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
   }
 
   .tally {
@@ -397,8 +498,6 @@
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--faded);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   .dc {
@@ -415,7 +514,7 @@
 
   .spells li {
     display: grid;
-    grid-template-columns: 14px minmax(9rem, 1fr) auto;
+    grid-template-columns: 30px minmax(8rem, 1fr) auto;
     gap: 0.6rem;
     align-items: center;
     padding: 0.4rem 0;
@@ -425,33 +524,40 @@
   }
 
   .sigil {
-    width: 10px;
-    height: 10px;
+    display: block;
+    width: 30px;
+    height: auto;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--faded);
-    border-radius: 50%;
+    border: none;
     background: none;
+    line-height: 0;
+  }
+
+  .sigil img {
+    width: 100%;
+    border: none;
+    opacity: 0.75;
   }
 
   button.sigil {
     cursor: pointer;
   }
 
-  button.sigil:hover {
-    box-shadow: 0 0 0 3px rgb(180 142 240 / 0.3);
+  button.sigil:hover img {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgb(180 142 240 / 0.6));
   }
 
-  .learned .sigil {
-    border-color: transparent;
-    background: var(--iridescent);
-    box-shadow: 0 0 8px rgb(180 142 240 / 0.6);
+  .learned .sigil img {
+    opacity: 1;
+    filter: brightness(1.4) saturate(1.5) hue-rotate(-14deg) drop-shadow(0 0 2px rgb(180 142 240 / 0.3));
   }
 
   .spell-name {
     all: unset;
     cursor: pointer;
-    font-family: var(--serif, Eczar, serif);
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
     font-size: 1.02rem;
   }
 
@@ -466,11 +572,10 @@
   }
 
   .learned-mark {
-    font-family: var(--journal-cursive, 'La Belle Aurore', cursive);
-    background: var(--iridescent);
-    background-clip: text;
-    color: transparent;
-    font-size: 1rem;
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
+    color: var(--teal);
+    font-size: 0.88rem;
+    font-weight: 600;
   }
 
   .skills {
@@ -513,18 +618,20 @@
     box-shadow: 0 0 12px rgb(180 142 240 / 0.25);
   }
 
+  /* Muted by colour, not opacity, so disabled labels keep WCAG AA contrast. */
   .skill:disabled,
   .act:disabled {
-    opacity: 0.45;
+    border-style: dashed;
+    color: var(--faded);
     cursor: default;
   }
 
-  .wide,
-  .watcher {
-    margin-top: 0.35rem;
+  .skill:disabled b {
+    color: var(--faded);
   }
 
-  .rite p,
+  .second p:not(.pending),
+  .rite p:not(.pending),
   .power p,
   .sealed {
     color: var(--faded);
@@ -547,9 +654,7 @@
     border: 1px dashed var(--rule);
     border-radius: 4px;
     color: var(--faded);
-    font-family: var(--serif, Eczar, serif);
-    filter: blur(0.6px);
-    opacity: 0.6;
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
   }
 
   .power {
@@ -566,16 +671,12 @@
     gap: 0.45rem;
     color: var(--bone);
     font-size: 1rem;
-    letter-spacing: 0.02em;
-    text-transform: none;
   }
 
   .freq {
     margin-left: auto;
     color: var(--faded);
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .action-glyph {
@@ -611,7 +712,7 @@
 
   .opened {
     color: var(--bone) !important;
-    font-family: var(--serif, Eczar, serif);
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
   }
 
   .warn {
@@ -624,6 +725,14 @@
     border-image: var(--iridescent) 1;
   }
 
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+      filter: brightness(1.6) blur(2px);
+    }
+  }
+
   @keyframes surface {
     from {
       opacity: 0;
@@ -633,6 +742,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .codex,
     .spells li {
       animation: none;
     }

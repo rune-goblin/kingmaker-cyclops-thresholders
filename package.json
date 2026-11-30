@@ -31,6 +31,7 @@
     "build:adventure": "node scripts/build-adventure.ts",
     "normalize": "node scripts/normalize-refs.ts",
     "sync-spells": "node scripts/sync-spells.ts",
+    "regard-icons": "node scripts/regard-icons.ts",
     "capture-art": "node scripts/capture-art.ts",
     "optimize-art": "node scripts/optimize-art.ts"
   },

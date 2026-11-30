@@ -1,4 +1,4 @@
-import { MODULE_ID } from './constants';
+import { LEARNED_FLAG, MODULE_ID } from './constants';
 import { CODEX_ID } from './treasure';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
@@ -14,6 +14,10 @@ const COUNTER_ID = 'Hc7YgT4eWb9JsUdF';
 const CODEX_UUID = `Compendium.${ITEM_PACK}.Item.${CODEX_ID}`;
 
 export const MAX_REGARD = 20;
+
+export function regardIcon(regard: number): string {
+  return `${ASSETS}/icons/regard/regard-${String(clampRegard(regard)).padStart(2, '0')}.webp`;
+}
 
 /** Each omen starts at its threshold and lasts until the next. */
 export const OMENS = [
@@ -41,6 +45,8 @@ export interface Omen {
   img: string;
   text: string;
   counter: string;
+  /** The crystal eye holding one bead per point of Regard. */
+  counterImg: string;
 }
 
 interface Effect {
@@ -54,8 +60,11 @@ export interface Holder {
   /** Party members receive the effects; the party's stash only counts as carrying. */
   member: boolean;
   carries: boolean;
+  /** Learned at least one of the Codex's spells. */
+  studied: boolean;
   omens: (Effect & { text: string })[];
-  counters: (Effect & { value: number })[];
+  /** Hidden: a counter from before players could see the Regard. */
+  counters: (Effect & { value: number; hidden?: boolean })[];
 }
 
 export interface ActorPlan {
@@ -71,29 +80,46 @@ export interface ActorPlan {
  */
 export type Gate = 'sealed' | 'studied' | 'closed';
 
-/** What each actor needs so that every member sees the current omen while the gaze rests on the party. */
+/**
+ * The reader is the member who holds the Codex, or, while no member holds it, every member who has studied it.
+ * What each actor needs so that every member sees the Regard and only the reader bears the omen.
+ */
 export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: Gate = 'sealed'): ActorPlan[] {
   const present = gate !== 'closed' && (gate === 'studied' || holders.some((h) => h.carries));
+  const holding = holders.some((h) => h.member && h.carries);
+  const isReader = (h: Holder) => (holding ? h.carries : h.studied);
   const plans: ActorPlan[] = [];
   for (const h of holders) {
     const plan: ActorPlan = { actor: h.id, create: [], update: [], delete: [] };
-    const wanted = present && h.member;
+    const sees = present && h.member;
+    const bears = sees && isReader(h);
     const [firstOmen, ...extraOmens] = h.omens;
     const [firstCounter, ...extraCounters] = h.counters;
     plan.delete.push(...extraOmens.map((e) => e.id), ...extraCounters.map((e) => e.id));
 
-    if (!wanted) {
+    if (!bears) {
       if (firstOmen) plan.delete.push(firstOmen.id);
+    } else if (!firstOmen) plan.create.push('omen');
+    else if (firstOmen.name !== omen.name || firstOmen.img !== omen.img || firstOmen.text !== omen.text) {
+      plan.update.push({ _id: firstOmen.id, name: omen.name, img: omen.img, 'system.description.value': omen.text });
+    }
+
+    if (!sees) {
       if (firstCounter) plan.delete.push(firstCounter.id);
-    } else {
-      if (!firstOmen) plan.create.push('omen');
-      else if (firstOmen.name !== omen.name || firstOmen.img !== omen.img || firstOmen.text !== omen.text) {
-        plan.update.push({ _id: firstOmen.id, name: omen.name, img: omen.img, 'system.description.value': omen.text });
-      }
-      if (!firstCounter) plan.create.push('counter');
-      else if (firstCounter.value !== regard || firstCounter.name !== omen.counter) {
-        plan.update.push({ _id: firstCounter.id, name: omen.counter, 'system.badge.value': regard });
-      }
+    } else if (!firstCounter) plan.create.push('counter');
+    else if (
+      firstCounter.value !== regard ||
+      firstCounter.name !== omen.counter ||
+      firstCounter.img !== omen.counterImg ||
+      firstCounter.hidden
+    ) {
+      plan.update.push({
+        _id: firstCounter.id,
+        name: omen.counter,
+        img: omen.counterImg,
+        'system.badge.value': regard,
+        'system.unidentified': false,
+      });
     }
     if (plan.create.length || plan.update.length || plan.delete.length) plans.push(plan);
   }
@@ -106,7 +132,12 @@ export interface ItemView {
   img: string;
   slug?: string | null;
   sourceId?: string | null;
-  system: { slug?: string | null; badge?: { value?: number } | null; description?: { value?: string } };
+  system: {
+    slug?: string | null;
+    badge?: { value?: number } | null;
+    description?: { value?: string };
+    unidentified?: boolean;
+  };
 }
 
 function slugOf(item: ItemView): string | null | undefined {
@@ -143,10 +174,11 @@ function omenFor(regard: number): Omen {
     img,
     text: game.i18n.localize(`${MODULE_ID}.regard.omens.${key}.text`),
     counter: game.i18n.format(`${MODULE_ID}.regard.counter`, { omen: name }),
+    counterImg: regardIcon(regard),
   };
 }
 
-function partyActors(): { actor: Actor; member: boolean }[] {
+export function partyActors(): { actor: Actor; member: boolean }[] {
   const party = (game.actors as unknown as { party: (Actor & { members: Actor[] }) | null }).party;
   if (!party) {
     return game.actors
@@ -163,12 +195,13 @@ function holderOf(actor: Actor, member: boolean): Holder {
     id: actor.id!,
     member,
     carries: items.some(isCodex),
+    studied: ((actor.getFlag(MODULE_ID as never, LEARNED_FLAG as never) as string[] | undefined)?.length ?? 0) > 0,
     omens: items
       .filter((i) => slugOf(i) === OMEN_SLUG)
       .map((i) => ({ ...effect(i), text: i.system.description?.value ?? '' })),
     counters: items
       .filter((i) => slugOf(i) === COUNTER_SLUG)
-      .map((i) => ({ ...effect(i), value: i.system.badge?.value ?? 0 })),
+      .map((i) => ({ ...effect(i), value: i.system.badge?.value ?? 0, hidden: !!i.system.unidentified })),
   };
 }
 
@@ -202,6 +235,7 @@ async function sync(): Promise<void> {
     counter: () =>
       foundry.utils.mergeObject(foundry.utils.deepClone(sources.counter), {
         name: omen.counter,
+        img: omen.counterImg,
         system: { badge: { value: regard } },
       }),
   };
@@ -308,10 +342,16 @@ export function registerRegard(): void {
 
   Hooks.on('createItem', onItemChange as never);
   Hooks.on('deleteItem', onItemChange as never);
-  Hooks.on('updateItem', ((item: ItemView & { parent?: unknown }, changes: { system?: { badge?: { value?: number } } }) => {
+  Hooks.on('updateItem', ((
+    item: ItemView & { parent?: unknown },
+    changes: { system?: { badge?: { value?: number } } },
+    _options: unknown,
+    userId: string,
+  ) => {
     if (!isActiveGM()) return;
     const value = changes.system?.badge?.value;
-    if (slugOf(item) === COUNTER_SLUG && typeof value === 'number') void setRegard(value);
+    // Players see the counter on their own sheets; only a GM's click moves the Regard, and the sync resets theirs.
+    if (slugOf(item) === COUNTER_SLUG && typeof value === 'number' && game.users.get(userId)?.isGM) void setRegard(value);
     onItemChange(item);
   }) as never);
   Hooks.on('updateActor', ((actor: Actor) => {

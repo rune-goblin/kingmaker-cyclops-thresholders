@@ -35,7 +35,7 @@
       "omens": {
         "quiet": {
           "name": "Beyond the Spheres",
-          "text": "<p>Someone in the party carries the Codex of the Coterminous Gate. On quiet nights the book seems heavier than it was.</p>"
+          "text": "<p>The Codex of the Coterminous Gate has chosen its reader, and it is you. On quiet nights the book seems heavier than it was.</p>"
         },
         "glance": {
           "name": "The Glance",
@@ -55,6 +55,11 @@
         }
       },
       "gate": "Gate of the Codex",
+      "bond": {
+        "left": "{actor} lets go of the Codex of the Coterminous Gate. Far overhead, a door creaks.",
+        "cost": "{actor} parted with the Codex: Regard +1, now {regard}. It returns to them the following day or when the party next rests for the night.",
+        "returned": "The Codex of the Coterminous Gate lies among {actor}'s things again, as though it never left."
+      },
       "burn": {
         "title": "Burn the Codex",
         "content": "Burn the Codex of the Coterminous Gate for good? The gate shuts, Regard falls to 0, every omen effect ends and the party loses every copy of the Codex. This can't be undone.",
@@ -64,6 +69,8 @@
     "learn": {
       "result": "{actor} attempted to learn {spell} ({rank}th rank): {outcome}. Regard +{cost}, now {regard}.",
       "reroll": "{actor} rerolled; the earlier result's Regard and Glimpse are undone.",
+      "second": "{reader} read the marginalia aloud: {change} Regard.",
+      "noSpellbook": "{actor} learned {spell}, but has no prepared spellcasting entry of its traditions to hold it. Add the spell to their spellbook by hand.",
       "outcomes": {
         "criticalSuccess": "critical success, learned",
         "success": "success, learned",
@@ -80,7 +87,7 @@
         "crowding": {
           "name": "Crowding Spheres",
           "text": "Spheres crowd {actor}'s thoughts.",
-          "cost": "Stupefied 2 for 24 hours."
+          "cost": "Stupefied 1 for 24 hours."
         },
         "lagging": {
           "name": "Lagging Shadow",
@@ -117,13 +124,53 @@
       "learnedCount": "{count} of {total} learned",
       "rank": "{rank}th rank",
       "dc": "DC {dc}",
-      "learned": "learned",
+      "learned": "Learned",
       "learnLabel": "Learn a Spell: {spell}",
       "learnTip": "Learn a Spell with {skill} against DC {dc}",
+      "openStep": {
+        "name": "1. Open the book",
+        "text": "{watcher}: a Will save against DC {dc}. On a failure the Codex stays shut to you until your next daily preparations.",
+        "watcher": "Meet the Watcher's gaze"
+      },
+      "second": {
+        "name": "Second Reader",
+        "text": "Another character opens the book and reads the marginalia aloud while you study. Their Occultism check changes what your next Learn a Spell result costs.",
+        "post": "Add Second Reader",
+        "postTip": "Post to chat, so another party member can open the book and read the marginalia aloud",
+        "cardText": "{actor} is studying the Codex and needs someone to read the marginalia aloud.",
+        "benefit": "Benefit",
+        "benefitText": "On a success, the next Learn a Spell result costs 1 less Regard.",
+        "risk": "Risk",
+        "riskText": "On a critical failure, it costs 1 more Regard and the second reader suffers a Glimpse.",
+        "read": "2. Read the marginalia",
+        "notOpen": "{reader} can't read the marginalia: the Codex is shut to them. They must meet the Watcher's gaze first.",
+        "result": "Read the marginalia aloud: {outcome}. {note}",
+        "pending": {
+          "less": "{reader}'s reading takes 1 Regard off the next Learn a Spell result.",
+          "more": "{reader} stumbled over the marginalia: the next Learn a Spell result costs 1 more Regard.",
+          "same": "{reader}'s reading leaves the next Learn a Spell result's cost unchanged."
+        }
+      },
       "rite": {
         "name": "Rite of Effacement",
-        "text": "A week of downtime spent unwriting the party's names from the margins. Once per week of downtime.",
-        "roll": "Religion"
+        "text": "An hour spent unwriting the party's names from the margins. It works once per week.",
+        "roll": "Religion",
+        "benefit": "Benefit",
+        "benefitText": "On a success, remove 2 Regard; on a critical success, remove 4.",
+        "risk": "Risk",
+        "riskText": "On a critical failure, add 1 Regard, and whoever performed the rite suffers a Glimpse.",
+        "waiting": "Performed this week. It works again in {wait}.",
+        "oneDay": "1 day",
+        "days": "{days} days",
+        "notOpen": "{actor} can't perform the rite: the Codex is shut to them. They must meet the Watcher's gaze first.",
+        "notYet": "The Rite of Effacement already worked this week. It works again in {wait}.",
+        "post": "Post to chat",
+        "postTip": "Post the rite to chat, so another party member can perform it or Aid it",
+        "perform": "2. Perform the rite",
+        "help": "Help",
+        "aid": "Aid",
+        "aidName": "Aid the Rite of Effacement",
+        "aidText": "Another party member can {aid} the rite with {check}. Their result adds a circumstance bonus or penalty to the rite's check."
       },
       "awakenedPowers": "Awakened Powers",
       "sealed": "The Codex keeps these pages shut until its reader has learned every spell in it.",
@@ -132,9 +179,9 @@
       "usedToday": "Spent until your next daily preparations",
       "openPage": {
         "name": "The Open Page",
-        "text": "During your daily preparations, open the Codex to one of its spells. You can cast it once before your next preparations.",
+        "text": "During your daily preparations, open the Codex to one of its spells. You can cast it once, and the page stays open until you do.",
         "button": "Open the Page",
-        "today": "Open to {spell} until your next daily preparations.",
+        "today": "Open to {spell} until you cast it.",
         "noRank": "You can't yet cast spells of the Codex's ranks.",
         "chat": "{actor} opens the Codex to {spell}. The spheres take notice."
       },
@@ -154,8 +201,18 @@
       "cost": "{actor} used {power}: Regard +{cost}, now {regard}.",
       "markLearned": "GM: mark this spell learned",
       "unmarkLearned": "GM: mark this spell unlearned",
+      "cover": {
+        "reach": "The tentacles reach for you.",
+        "prompt": "Meet the Watcher's gaze to open the Codex.",
+        "meet": "Meet the gaze",
+        "dc": "DC {dc}",
+        "stakes": "Will save against Warp Mind. Failure: confused for 1 minute. Critical failure: confused permanently. On any failure the Codex stays shut to you until your next daily preparations.",
+        "sealed": "Bound shut",
+        "sealedText": "The tentacles knot across the cover. The Codex stays shut to {actor} until their next daily preparations.",
+        "gmOpen": "GM: open the Codex to this reader",
+        "gmClose": "GM: close the cover"
+      },
       "watcher": {
-        "button": "The Watcher",
         "label": "The Watcher: Warp Mind",
         "tip": "Opening the Codex draws the Watcher's Warp Mind: a Will save against DC {dc}. Roll it each time you touch or open the book, unless you are still immune.",
         "spared": "The Codex knows {actor}. The Watcher lets them be."

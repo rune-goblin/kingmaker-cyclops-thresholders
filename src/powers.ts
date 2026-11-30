@@ -125,6 +125,18 @@ export async function openPage(actor: Actor, slug: string): Promise<void> {
   await announce(actor, 'openPage', { spell: spell.name });
 }
 
+interface SpellUse {
+  type: string;
+  system: { location?: { value?: string | null; uses?: { value?: number } } };
+}
+
+/** The page closes once its spell is cast: the one use is spent. */
+export function isSpentPage(item: SpellUse, entryId: string | undefined): boolean {
+  return (
+    !!entryId && item.type === 'spell' && item.system.location?.value === entryId && item.system.location?.uses?.value === 0
+  );
+}
+
 async function clearOpenPage(actor: Actor): Promise<void> {
   const entry = openPageEntry(actor);
   if (!entry) return;
@@ -169,11 +181,21 @@ export function registerPowers(): void {
       .catch((error: unknown) => console.error(`${MODULE_ID} | Codex power Regard failed`, error));
   }) as never);
 
-  // pf2e calls this only on the client that rested, which owns the actor.
+  // pf2e calls this only on the client that rested, which owns the actor. The open page stays open until its
+  // spell is cast, so a reader who paid the Regard keeps the spell across later preparations.
   Hooks.on('pf2e.restForTheNight', ((actor: Actor) => {
     if (!actor.isOwner) return;
-    Promise.all([actor.unsetFlag(MODULE_ID as never, USED_FLAG as never), clearOpenPage(actor)]).catch(
-      (error: unknown) => console.error(`${MODULE_ID} | Codex daily reset failed`, error),
-    );
+    actor
+      .unsetFlag(MODULE_ID as never, USED_FLAG as never)
+      .catch((error: unknown) => console.error(`${MODULE_ID} | Codex daily reset failed`, error));
+  }) as never);
+
+  // pf2e refills innate uses at every rest, so the spent spell leaves the entry rather than coming back.
+  Hooks.on('updateItem', ((item: SpellUse & { id: string; parent?: unknown }, _changes: unknown, _options: unknown, userId: string) => {
+    const actor = item.parent;
+    if (userId !== game.user.id || !(actor instanceof Actor) || !isSpentPage(item, openPageEntry(actor)?.id)) return;
+    actor
+      .deleteEmbeddedDocuments('Item', [item.id])
+      .catch((error: unknown) => console.error(`${MODULE_ID} | Closing the open page failed`, error));
   }) as never);
 }

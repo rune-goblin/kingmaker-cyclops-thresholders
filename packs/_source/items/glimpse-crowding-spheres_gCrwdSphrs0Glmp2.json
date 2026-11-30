@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>Spheres crowd your thoughts. You are stupefied 2 for 24 hours.</p>",
+      "value": "<p>Spheres crowd your thoughts. You are stupefied 1 for 24 hours.</p>",
       "gm": ""
     },
     "duration": {
@@ -51,7 +51,7 @@
           {
             "mode": "override",
             "property": "badge-value",
-            "value": 2
+            "value": 1
           }
         ]
       }

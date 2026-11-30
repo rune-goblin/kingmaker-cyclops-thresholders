@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { type Holder, type Omen, clampRegard, omenIndex, planRegard } from './regard';
 
-const glance: Omen = { name: 'The Glance', img: 'glance.webp', text: '<p>Clocks run wrong.</p>', counter: 'Regard: The Glance' };
+const glance: Omen = { name: 'The Glance', img: 'glance.webp', text: '<p>Clocks run wrong.</p>', counter: 'Regard: The Glance', counterImg: 'regard-07.webp' };
 
 function holder(id: string, over: Partial<Holder> = {}): Holder {
-  return { id, member: true, carries: false, omens: [], counters: [], ...over };
+  return { id, member: true, carries: false, studied: false, omens: [], counters: [], ...over };
 }
 
 const current = {
   omens: [{ id: 'o1', name: glance.name, img: glance.img, text: glance.text }],
-  counters: [{ id: 'c1', name: glance.counter, img: 'codex.webp', value: 7 }],
+  counters: [{ id: 'c1', name: glance.counter, img: glance.counterImg, value: 7 }],
 };
 
 describe('omenIndex', () => {
@@ -25,19 +25,35 @@ describe('clampRegard', () => {
 });
 
 describe('planRegard', () => {
-  it('gives every member both effects when one of them carries the Codex', () => {
-    const plans = planRegard([holder('a', { carries: true }), holder('b')], 7, glance);
+  it('shows every member the Regard and lays the omen on the reader who holds the Codex', () => {
+    const plans = planRegard([holder('a', { carries: true }), holder('b', { studied: true })], 7, glance);
 
     expect(plans).toEqual([
       { actor: 'a', create: ['omen', 'counter'], update: [], delete: [] },
-      { actor: 'b', create: ['omen', 'counter'], update: [], delete: [] },
+      { actor: 'b', create: ['counter'], update: [], delete: [] },
     ]);
   });
 
-  it('counts the Codex in the party stash without giving the stash effects', () => {
-    const plans = planRegard([holder('a'), holder('party', { member: false, carries: true })], 7, glance);
+  it('lays the omen on everyone who studied the Codex while the party stash holds it', () => {
+    const plans = planRegard(
+      [holder('a', { studied: true }), holder('b'), holder('party', { member: false, carries: true })],
+      7,
+      glance,
+    );
 
-    expect(plans).toEqual([{ actor: 'a', create: ['omen', 'counter'], update: [], delete: [] }]);
+    expect(plans).toEqual([
+      { actor: 'a', create: ['omen', 'counter'], update: [], delete: [] },
+      { actor: 'b', create: ['counter'], update: [], delete: [] },
+    ]);
+  });
+
+  it('lifts the omen from a member who hands the Codex on', () => {
+    const plans = planRegard([holder('a', { studied: true, ...current }), holder('b', { carries: true })], 7, glance);
+
+    expect(plans).toEqual([
+      { actor: 'a', create: [], update: [], delete: ['o1'] },
+      { actor: 'b', create: ['omen', 'counter'], update: [], delete: [] },
+    ]);
   });
 
   it('removes the effects once nobody in the party has the Codex', () => {
@@ -56,7 +72,16 @@ describe('planRegard', () => {
 
     expect(plans[0].update).toEqual([
       { _id: 'o1', name: 'The Glance', img: 'glance.webp', 'system.description.value': '<p>Clocks run wrong.</p>' },
-      { _id: 'c1', name: 'Regard: The Glance', 'system.badge.value': 8 },
+      { _id: 'c1', name: 'Regard: The Glance', img: 'regard-07.webp', 'system.badge.value': 8, 'system.unidentified': false },
+    ]);
+  });
+
+  it('reveals a counter left hidden from before players could see the Regard', () => {
+    const hidden = { omens: current.omens, counters: [{ ...current.counters[0], hidden: true }] };
+    const plans = planRegard([holder('a', { carries: true, ...hidden })], 7, glance);
+
+    expect(plans[0].update).toEqual([
+      { _id: 'c1', name: glance.counter, img: glance.counterImg, 'system.badge.value': 7, 'system.unidentified': false },
     ]);
   });
 
@@ -70,7 +95,7 @@ describe('planRegard', () => {
 
 describe('planRegard after study', () => {
   it('keeps the gaze on the party after the book leaves it', () => {
-    expect(planRegard([holder('a')], 7, glance, 'studied')).toEqual([
+    expect(planRegard([holder('a', { studied: true })], 7, glance, 'studied')).toEqual([
       { actor: 'a', create: ['omen', 'counter'], update: [], delete: [] },
     ]);
   });

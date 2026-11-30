@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { castableRank } from './powers';
+import { castableRank, isSpentPage } from './powers';
 
 describe('castableRank', () => {
   it('takes the highest rank with a slot across the reader\'s entries', () => {
@@ -13,5 +13,22 @@ describe('castableRank', () => {
 
   it('ignores innate, focus and ritual entries', () => {
     expect(castableRank([{ prepared: 'innate', slots: { slot10: { max: 1 } } }, { prepared: 'focus' }])).toBe(0);
+  });
+});
+
+describe('isSpentPage', () => {
+  const spell = (value: number, entry = 'page') => ({ type: 'spell', system: { location: { value: entry, uses: { value } } } });
+
+  it('closes the page once its spell has been cast', () => {
+    expect(isSpentPage(spell(0), 'page')).toBe(true);
+  });
+
+  it('keeps an uncast page open', () => {
+    expect(isSpentPage(spell(1), 'page')).toBe(false);
+  });
+
+  it('ignores spells in other entries', () => {
+    expect(isSpentPage(spell(0, 'prepared'), 'page')).toBe(false);
+    expect(isSpentPage(spell(0), undefined)).toBe(false);
   });
 });

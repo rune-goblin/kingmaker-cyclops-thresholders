@@ -6,8 +6,11 @@ import { setUpCandlemere } from './art';
 import { addSealControl, openAllGates, placeHelixTiles, setAllHidden } from './helix';
 import { SPIRAL } from './swaps';
 import { addRegard, burnCodex, getRegard, registerRegard, setRegard } from './regard';
+import { registerBond } from './bond';
+import { coverOf, registerCover } from './cover';
 import { registerLearn } from './learn';
 import { registerRite } from './rite';
+import { registerSecond } from './second';
 import { registerPowers } from './powers';
 import { openCodexFrom, registerCodexSheet, runWatcher } from './codex';
 import { refreshCodex } from './treasure';
@@ -136,8 +139,11 @@ async function runBurn(): Promise<void> {
 
 Hooks.on('renderTileHUD', addSealControl);
 registerRegard();
+registerBond();
+registerCover();
 registerLearn();
-registerRite();
+registerRite((actor) => coverOf(actor) === 'open');
+registerSecond((actor) => coverOf(actor) === 'open');
 registerPowers();
 registerCodexSheet();
 

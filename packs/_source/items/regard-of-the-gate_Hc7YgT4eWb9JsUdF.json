@@ -3,7 +3,7 @@
   "_key": "!items!Hc7YgT4eWb9JsUdF",
   "name": "Effect: Regard",
   "type": "effect",
-  "img": "icons/magic/perception/orb-eye-scrying.webp",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/regard/regard-00.webp",
   "_stats": {
     "coreVersion": "14.361",
     "systemId": "pf2e",
@@ -30,7 +30,7 @@
       "max": 20
     },
     "description": {
-      "value": "<p>The party's Regard, from 0 to 20. Left-click the badge to add Regard and right-click to remove it. Players can't see this effect.</p><p>The party's Beyond the Spheres effect changes at each omen: 5 The Glance, 10 The Heralds, 15 The Thinning and 20 The Arrival.</p>",
+      "value": "<p>The party's Regard, from 0 to 20: one bead in the crystal eye for each point. Every member of the party sees it. The GM left-clicks the badge to add Regard and right-clicks to remove it.</p><p>The Beyond the Spheres effect rests on the reader alone: the member who holds the Codex or, while no member holds it, everyone who has learned one of its spells. It changes at each omen: 5 The Glance, 10 The Heralds, 15 The Thinning and 20 The Arrival.</p>",
       "gm": ""
     },
     "duration": {
@@ -60,6 +60,6 @@
       "value": [],
       "rarity": "rare"
     },
-    "unidentified": true
+    "unidentified": false
   }
 }

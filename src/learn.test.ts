@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { GLIMPSES, LEARN_COST, SPELLS, isMastered, learnOptions, readLearnRoll } from './learn';
+import { GLIMPSES } from './glimpse';
+import { LEARN_COST, SPELLS, isMastered, learnOptions, readLearnRoll, spellbookFor } from './learn';
 
 const options = (rank: number, spell = 'gate') => ['skill-check', 'codex-learn', `codex-learn-rank-${rank}`, `codex-learn-spell-${spell}`];
 
@@ -64,5 +65,23 @@ describe('learnOptions', () => {
   it('produces options that readLearnRoll reads back', () => {
     const options = learnOptions('freeze-time');
     expect(readLearnRoll({ options, outcome: 'success' })).toMatchObject({ rank: 10, spell: 'Freeze Time' });
+  });
+});
+
+describe('spellbookFor', () => {
+  const entry = (id: string, prepared: string, tradition: string) => ({ id, prepared, tradition });
+
+  it('puts the spell in the arcane prepared spellbook first', () => {
+    const entries = [entry('occult', 'prepared', 'occult'), entry('arcane', 'prepared', 'arcane')];
+    expect(spellbookFor(entries, ['arcane', 'occult'])).toBe('arcane');
+  });
+
+  it('falls back to a prepared entry of another of the spell\'s traditions', () => {
+    expect(spellbookFor([entry('witch', 'prepared', 'occult')], ['arcane', 'occult'])).toBe('witch');
+  });
+
+  it('finds no spellbook among spontaneous, innate or foreign entries', () => {
+    const entries = [entry('sorcerer', 'spontaneous', 'arcane'), entry('innate', 'innate', 'arcane'), entry('cleric', 'prepared', 'divine')];
+    expect(spellbookFor(entries, ['arcane', 'occult'])).toBeNull();
   });
 });

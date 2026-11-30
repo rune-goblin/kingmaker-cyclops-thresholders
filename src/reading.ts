@@ -1,7 +1,8 @@
-import { MODULE_ID } from './constants';
+import { MODULE_ID, WATCHER_DC } from './constants';
 import { LEARN_DC, SPELLS, type LearnSkill, learnOptions } from './learn';
 import { RITE_DC, RITE_OPTIONS } from './rite';
 import { isAwakened } from './powers';
+import { WATCHER_OPTIONS } from './cover';
 
 interface Rollable {
   mod: number;
@@ -26,14 +27,14 @@ export async function rollRite(actor: Actor): Promise<void> {
   await statistic(actor, 'religion')?.roll({
     dc: { value: RITE_DC },
     label: game.i18n.localize(`${MODULE_ID}.codex.rite.name`),
-    traits: ['downtime'],
+    traits: ['concentrate', 'exploration'],
     extraRollOptions: RITE_OPTIONS,
   });
 }
 
 const WARP_MIND = 'Compendium.pf2e.spells-srd.Item.8kJbiBEjMWG4VUjs';
 export const WATCHER_RANK = 8;
-export const WATCHER_DC = 37;
+export { WATCHER_DC };
 
 // pf2e sets an incapacitation save's threshold from the item the roll carries: twice the rank for a spell, the
 // level for any other item. Carrying the spell keeps the threshold at 16 whatever the Codex's own level, and a
@@ -55,6 +56,6 @@ export async function rollWatcher(actor: Actor): Promise<void> {
     item: await watcherSpell(),
     label: game.i18n.localize(`${MODULE_ID}.codex.watcher.label`),
     traits: ['incapacitation', 'mental', 'emotion', 'occult'],
-    extraRollOptions: ['codex-watcher'],
+    extraRollOptions: WATCHER_OPTIONS,
   });
 }
