@@ -56,7 +56,10 @@ describe('addTreasure', () => {
 });
 
 describe('refreshCodex', () => {
-  const current = { img: 'codex.webp', system: { description: { value: 'new' }, level: { value: 16 }, price: { value: { gp: 18500 } } } };
+  const current = {
+    img: 'codex.webp',
+    system: { description: { value: 'new' }, level: { value: 16 }, price: { value: { gp: 18500 } }, rules: [{ key: 'Note' }] },
+  };
   const getProperty = (obj: object, path: string) =>
     path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], obj);
 
@@ -79,7 +82,7 @@ describe('refreshCodex', () => {
 
   beforeEach(() => vi.unstubAllGlobals());
 
-  it('brings an old copy up to the module text, level and price', async () => {
+  it('brings an old copy up to the module text, level, price and rules', async () => {
     const actor = setupWorld([copy('old', { ...current, system: { ...current.system, level: { value: 19 } } })]);
 
     expect(await refreshCodex()).toBe(1);
@@ -90,6 +93,7 @@ describe('refreshCodex', () => {
         'system.description': { value: 'new' },
         'system.level': { value: 16 },
         'system.price': { value: { gp: 18500 } },
+        'system.rules': [{ key: 'Note' }],
       },
     ]);
   });

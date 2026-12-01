@@ -15,16 +15,29 @@ const CODEX_UUID = `Compendium.${ITEM_PACK}.Item.${CODEX_ID}`;
 
 export const MAX_REGARD = 20;
 
+/** Fired on the GM's client with (before, after, options) whenever Regard changes. */
+export const REGARD_HOOK = `${MODULE_ID}.regardChanged`;
+
 export function regardIcon(regard: number): string {
   return `${ASSETS}/icons/regard/regard-${String(clampRegard(regard)).padStart(2, '0')}.webp`;
 }
 
 const ACTOR_PACK = `${MODULE_ID}.actors`;
 const OMENS_PAGE = `Compendium.${MODULE_ID}.gm-guide.JournalEntry.cdxGmGuide000001.JournalEntryPage.cdxGuidePage0004`;
+const REGARD_PAGE = `Compendium.${MODULE_ID}.journal.JournalEntry.1XCWSB4TCgbvQu3R.JournalEntryPage.cdxRegardPage001`;
 
 /** Each omen starts at its threshold and lasts until the next. An encounter lists the module actors it brings. */
-export const OMENS: readonly { at: number; key: string; img: string; encounter?: readonly string[] }[] = [
-  { at: 0, key: 'quiet', img: 'icons/magic/perception/eye-tendrils-web-purple.webp' },
+export const OMENS: readonly {
+  at: number;
+  key: string;
+  img: string;
+  encounter?: readonly string[];
+}[] = [
+  {
+    at: 0,
+    key: 'quiet',
+    img: 'icons/magic/perception/eye-tendrils-web-purple.webp',
+  },
   { at: 5, key: 'glance', img: `${ASSETS}/tokens/unspooled-hours.webp` },
   {
     at: 10,
@@ -36,9 +49,9 @@ export const OMENS: readonly { at: number; key: string; img: string; encounter?:
   { at: 15, key: 'thinning', img: `${ASSETS}/tokens/threshold-warden.webp` },
   {
     at: 20,
-    key: 'arrival',
+    key: 'rift',
     img: `${ASSETS}/tokens/iridescent-herald.webp`,
-    // The Iridescent Herald, and the Codex itself fighting back as the gate opens.
+    // The Waycarver, and the Codex itself fighting back as the rift opens.
     encounter: ['ktwGioTilMQNi8CB', 'cdxAwknHzrd16Tnt'],
   },
 ];
@@ -64,7 +77,10 @@ export interface Omen {
   name: string;
   img: string;
   text: string;
+  /** GM notes on both effects; PF2e hides them from players. */
+  gm: string;
   counter: string;
+  counterText: string;
   /** The crystal eye holding one bead per point of Regard. */
   counterImg: string;
 }
@@ -82,9 +98,14 @@ export interface Holder {
   carries: boolean;
   /** Learned at least one of the Codex's spells. */
   studied: boolean;
-  omens: (Effect & { text: string })[];
+  omens: (Effect & { text: string; gm: string })[];
   /** Hidden: a counter from before players could see the Regard. */
-  counters: (Effect & { value: number; hidden?: boolean })[];
+  counters: (Effect & {
+    value: number;
+    text: string;
+    gm: string;
+    hidden?: boolean;
+  })[];
 }
 
 export interface ActorPlan {
@@ -96,7 +117,7 @@ export interface ActorPlan {
 
 /**
  * Sealed: nobody has studied the Codex yet. Studied: the gaze rests on the party whether or not it
- * still holds the book. Closed: the Codex burned and the gate shut for good.
+ * still holds the book. Closed: the Codex burned and the rift sealed for good.
  */
 export type Gate = 'sealed' | 'studied' | 'closed';
 
@@ -120,8 +141,19 @@ export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: 
     if (!bears) {
       if (firstOmen) plan.delete.push(firstOmen.id);
     } else if (!firstOmen) plan.create.push('omen');
-    else if (firstOmen.name !== omen.name || firstOmen.img !== omen.img || firstOmen.text !== omen.text) {
-      plan.update.push({ _id: firstOmen.id, name: omen.name, img: omen.img, 'system.description.value': omen.text });
+    else if (
+      firstOmen.name !== omen.name ||
+      firstOmen.img !== omen.img ||
+      firstOmen.text !== omen.text ||
+      firstOmen.gm !== omen.gm
+    ) {
+      plan.update.push({
+        _id: firstOmen.id,
+        name: omen.name,
+        img: omen.img,
+        'system.description.value': omen.text,
+        'system.description.gm': omen.gm,
+      });
     }
 
     if (!sees) {
@@ -131,12 +163,16 @@ export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: 
       firstCounter.value !== regard ||
       firstCounter.name !== omen.counter ||
       firstCounter.img !== omen.counterImg ||
+      firstCounter.text !== omen.counterText ||
+      firstCounter.gm !== omen.gm ||
       firstCounter.hidden
     ) {
       plan.update.push({
         _id: firstCounter.id,
         name: omen.counter,
         img: omen.counterImg,
+        'system.description.value': omen.counterText,
+        'system.description.gm': omen.gm,
         'system.badge.value': regard,
         'system.unidentified': false,
       });
@@ -155,7 +191,7 @@ export interface ItemView {
   system: {
     slug?: string | null;
     badge?: { value?: number } | null;
-    description?: { value?: string };
+    description?: { value?: string; gm?: string };
     unidentified?: boolean;
   };
 }
@@ -186,14 +222,24 @@ export function getRegard(): number {
   return clampRegard(Number(game.settings.get(MODULE_ID as never, SETTING as never)) || 0);
 }
 
+function guideLink(): string {
+  return `<p>@UUID[${OMENS_PAGE}]{${game.i18n.localize(`${MODULE_ID}.regard.guide`)}}</p>`;
+}
+
+function playerLink(): string {
+  return `<p>@UUID[${REGARD_PAGE}]{${game.i18n.localize(`${MODULE_ID}.regard.playerGuide`)}}</p>`;
+}
+
 function omenFor(regard: number): Omen {
   const { key, img } = OMENS[omenIndex(regard)];
   const name = game.i18n.localize(`${MODULE_ID}.regard.omens.${key}.name`);
   return {
     name,
     img,
-    text: game.i18n.localize(`${MODULE_ID}.regard.omens.${key}.text`),
+    text: game.i18n.localize(`${MODULE_ID}.regard.omens.${key}.text`) + playerLink(),
+    gm: guideLink(),
     counter: game.i18n.format(`${MODULE_ID}.regard.counter`, { omen: name }),
+    counterText: game.i18n.localize(`${MODULE_ID}.regard.counterText`) + playerLink(),
     counterImg: regardIcon(regard),
   };
 }
@@ -218,10 +264,20 @@ function holderOf(actor: Actor, member: boolean): Holder {
     studied: ((actor.getFlag(MODULE_ID as never, LEARNED_FLAG as never) as string[] | undefined)?.length ?? 0) > 0,
     omens: items
       .filter((i) => slugOf(i) === OMEN_SLUG)
-      .map((i) => ({ ...effect(i), text: i.system.description?.value ?? '' })),
+      .map((i) => ({
+        ...effect(i),
+        text: i.system.description?.value ?? '',
+        gm: i.system.description?.gm ?? '',
+      })),
     counters: items
       .filter((i) => slugOf(i) === COUNTER_SLUG)
-      .map((i) => ({ ...effect(i), value: i.system.badge?.value ?? 0, hidden: !!i.system.unidentified })),
+      .map((i) => ({
+        ...effect(i),
+        value: i.system.badge?.value ?? 0,
+        text: i.system.description?.value ?? '',
+        gm: i.system.description?.gm ?? '',
+        hidden: !!i.system.unidentified,
+      })),
   };
 }
 
@@ -244,19 +300,25 @@ async function sync(): Promise<void> {
   );
   if (!plans.length) return;
 
-  const sources = { omen: await effectSource(OMEN_ID), counter: await effectSource(COUNTER_ID) };
+  const sources = {
+    omen: await effectSource(OMEN_ID),
+    counter: await effectSource(COUNTER_ID),
+  };
   const create = {
     omen: () =>
       foundry.utils.mergeObject(foundry.utils.deepClone(sources.omen), {
         name: omen.name,
         img: omen.img,
-        system: { description: { value: omen.text } },
+        system: { description: { value: omen.text, gm: omen.gm } },
       }),
     counter: () =>
       foundry.utils.mergeObject(foundry.utils.deepClone(sources.counter), {
         name: omen.counter,
         img: omen.counterImg,
-        system: { badge: { value: regard } },
+        system: {
+          description: { value: omen.counterText, gm: omen.gm },
+          badge: { value: regard },
+        },
       }),
   };
   for (const plan of plans) {
@@ -284,27 +346,33 @@ function isActiveGM(): boolean {
   return !!game.users.activeGM?.isSelf;
 }
 
-export async function setRegard(value: number): Promise<void> {
+export interface RegardOptions {
+  /** The one encounter omen this change brings, skipping any others it passes. */
+  only?: string;
+}
+
+export async function setRegard(value: number, options: RegardOptions = {}): Promise<void> {
   const before = getRegard();
   const after = clampRegard(value);
   if (after === before) return;
   await game.settings.set(MODULE_ID as never, SETTING as never, after as never);
   if (omenIndex(after) !== omenIndex(before)) {
     const omen = omenFor(after);
-    const encounters = risenEncounters(before, after).map((o) => {
-      const links = o.encounter!.map((id) => `@UUID[Compendium.${ACTOR_PACK}.Actor.${id}]`).join(' ');
-      const name = game.i18n.localize(`${MODULE_ID}.regard.omens.${o.key}.name`);
-      return `<p>${game.i18n.format(`${MODULE_ID}.regard.encounter`, { omen: name })} ${links}</p>`;
-    });
     await ChatMessage.create({
-      content: [
-        `<p>${game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omen.name })}</p>`,
-        ...encounters,
-        `<p>@UUID[${OMENS_PAGE}]{${game.i18n.localize(`${MODULE_ID}.regard.guide`)}}</p>`,
-      ].join(''),
+      content: [`<p>${game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omen.name })}</p>`, guideLink()].join(''),
       whisper: game.users.filter((u) => u.isGM).map((u) => u.id!),
     });
   }
+  Hooks.callAll(REGARD_HOOK, before, after, options);
+}
+
+/** The Codex burns only in the open rift. */
+export function canBurn(regard: number, gate: Gate): boolean {
+  return gate !== 'closed' && regard >= MAX_REGARD;
+}
+
+export function encounterLinks(ids: readonly string[]): string {
+  return ids.map((id) => `@UUID[Compendium.${ACTOR_PACK}.Actor.${id}]`).join(' ');
 }
 
 export function addRegard(amount: number): Promise<void> {
@@ -317,9 +385,13 @@ export async function markStudied(): Promise<void> {
   await game.settings.set(MODULE_ID as never, GATE_SETTING as never, 'studied' as never);
 }
 
-/** The Codex burned while the gate stood open: the gate shuts, Regard ends and every copy is gone. */
+/** The Codex burned in the open rift: the rift seals, the Waycarver goes back with it, Regard ends and every copy is gone. */
 export async function burnCodex(): Promise<void> {
   const t = (key: string) => game.i18n.localize(`${MODULE_ID}.regard.burn.${key}`);
+  if (!canBurn(getRegard(), getGate())) {
+    ui.notifications.warn(t('shut'));
+    return;
+  }
   const confirmed = await foundry.applications.api.DialogV2.confirm({
     window: { title: t('title') },
     content: `<p>${t('content')}</p>`,

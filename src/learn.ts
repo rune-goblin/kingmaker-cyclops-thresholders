@@ -1,10 +1,11 @@
-import { LEARNED_FLAG, MODULE_ID, OUTCOMES, type Outcome } from './constants';
-import { addRegard, getRegard, markStudied } from './regard';
+import { LEARNED_FLAG, MASTER_FLAG, MODULE_ID, OUTCOMES, type Outcome, TRIES_FLAG } from './constants';
+import { MAX_REGARD, addRegard, getRegard, markStudied, setRegard } from './regard';
 import { type SecondReading, studyCost, takeSecond } from './second';
 import { effectSource, glimpse } from './glimpse';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
 const OPTION = 'codex-learn';
+export const LEARN_ACTION = 'action:learn-a-spell';
 
 export { OUTCOMES, type Outcome };
 export type Rank = 9 | 10;
@@ -27,7 +28,30 @@ export interface CodexSpell {
 
 export const LEARN_DC: Record<Rank, number> = { 9: 42, 10: 47 };
 
-/** Every spell in the Codex; a reader who learns them all masters it. */
+/** Learn a Spell's material price by rank, and the share of it each degree of success expends. */
+export const LEARN_PRICE: Record<Rank, number> = { 9: 1500, 10: 7000 };
+const MATERIALS: Record<Outcome, number> = { criticalSuccess: 0.5, success: 1, failure: 0, criticalFailure: 0.5 };
+
+export function materialCost(rank: Rank, outcome: Outcome): number {
+  return LEARN_PRICE[rank] * MATERIALS[outcome];
+}
+
+/** A failed reader gets one retry at a higher DC; failing that too, they wait until they gain a level. */
+export const RETRY_STEP = 2;
+export const MAX_FAILS = 2;
+
+/** A reader's failures at one spell, and the level they failed at. */
+export interface Tries {
+  fails: number;
+  level: number;
+}
+
+/** Failures that still count: gaining a level clears them, as Learn a Spell allows a fresh try. */
+export function failsAt(tries: Tries | undefined, level: number): number {
+  return tries && tries.level >= level ? tries.fails : 0;
+}
+
+/** Every spell in the Codex; a reader who learns them all calls the Waycarver, and masters the Codex by defeating it. */
 export const SPELLS: Record<string, CodexSpell> = {
   'dimensional-excision': {
     name: 'Dimensional Excision',
@@ -67,9 +91,29 @@ export const SPELLS: Record<string, CodexSpell> = {
   },
 };
 
-/** The roll options the Codex description's Learn checks carry, which the GM hook reads back. */
+/**
+ * The roll options the Codex description's Learn checks carry, which the GM hook reads back. pf2e keys
+ * Learn a Spell bonuses and degree adjustments (Endless Grimoire, Magical Shorthand) on the action option.
+ */
 export function learnOptions(slug: string): string[] {
-  return [OPTION, `${OPTION}-rank-${SPELLS[slug].rank}`, `${OPTION}-spell-${slug}`];
+  return [LEARN_ACTION, OPTION, `${OPTION}-rank-${SPELLS[slug].rank}`, `${OPTION}-spell-${slug}`];
+}
+
+export function learnDC(slug: string, fails: number): number {
+  return LEARN_DC[SPELLS[slug].rank] + (fails > 0 ? RETRY_STEP : 0);
+}
+
+/** The spell and skill of a Learn check link, read from the roll options it carries. */
+export function readLearnLink(check: string | undefined, options: readonly string[]): { slug: string; skill: LearnSkill } | null {
+  if (!options.includes(OPTION)) return null;
+  const slug = options.find((o) => o.startsWith(`${OPTION}-spell-`))?.slice(`${OPTION}-spell-`.length) ?? '';
+  const skill = SPELLS[slug]?.skills.find((s) => s === check);
+  return skill ? { slug, skill } : null;
+}
+
+/** The inline Learn check the Codex description and the retry card both carry. */
+export function learnCheck(slug: string, skill: LearnSkill, dc: number, name: string, label: string): string {
+  return `@Check[${skill}|dc:${dc}|name:${name}|overrideTraits:concentrate,exploration|options:${learnOptions(slug).join(',')}]{${label}}`;
 }
 
 export interface LearnRoll {
@@ -99,14 +143,67 @@ export function readLearnRoll(context: CheckContext | undefined): LearnRoll | nu
 
 // A hero-point reroll deletes the first message and posts a new one; this remembers what the first
 // one applied so the reroll can take it back. Rerolls follow within moments, so memory suffices.
-const applied = new Map<string, { regard: number; items: string[]; learned?: string; second: SecondReading | null }>();
+const applied = new Map<
+  string,
+  { regard: number; items: string[]; learned?: string; tried?: string; retry?: string; second: SecondReading | null }
+>();
 
-export function isMastered(learned: readonly string[]): boolean {
+export function learnedAll(learned: readonly string[]): boolean {
   return Object.keys(SPELLS).every((slug) => learned.includes(slug));
+}
+
+export function isMaster(actor: Actor): boolean {
+  return actor.getFlag(MODULE_ID as never, MASTER_FLAG as never) === true;
+}
+
+async function awaken(actor: Actor): Promise<void> {
+  await actor.setFlag(MODULE_ID as never, MASTER_FLAG as never, true as never);
+  if (!itemsOf(actor).some((i) => i.sourceId?.endsWith(AWAKENED_ID))) {
+    await actor.createEmbeddedDocuments('Item', [await effectSource(AWAKENED_ID)] as never);
+  }
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${game.i18n.format(`${MODULE_ID}.learn.awakened`, { actor: actor.name ?? '' })}</p>`,
+  });
+}
+
+/** A reader who learned every spell and then slew the Waycarver: the Codex awakens to them. */
+export async function crown(actor: Actor): Promise<void> {
+  if (isMaster(actor) || !learnedAll(learnedBy(actor))) return;
+  await awaken(actor);
+}
+
+/** The GM grants or revokes mastery by hand, for readers who mastered the Codex before the module tracked it. */
+export async function setMastery(actor: Actor, master: boolean): Promise<void> {
+  if (!game.user.isGM || master === isMaster(actor)) return;
+  if (master) return awaken(actor);
+  await actor.unsetFlag(MODULE_ID as never, MASTER_FLAG as never);
+  const awakened = itemsOf(actor)
+    .filter((i) => i.sourceId?.endsWith(AWAKENED_ID))
+    .map((i) => i.id);
+  if (awakened.length) await actor.deleteEmbeddedDocuments('Item', awakened);
 }
 
 export function learnedBy(actor: Actor): string[] {
   return (actor.getFlag(MODULE_ID as never, LEARNED_FLAG as never) as string[] | undefined) ?? [];
+}
+
+function levelOf(actor: Actor): number {
+  return (actor as unknown as { level?: number }).level ?? 0;
+}
+
+function triesBy(actor: Actor): Record<string, Tries> {
+  return (actor.getFlag(MODULE_ID as never, TRIES_FLAG as never) as Record<string, Tries> | undefined) ?? {};
+}
+
+export function failsOf(actor: Actor, slug: string): number {
+  return failsAt(triesBy(actor)[slug], levelOf(actor));
+}
+
+async function addFail(actor: Actor, slug: string, change: number): Promise<number> {
+  const fails = Math.max(0, failsOf(actor, slug) + change);
+  await actor.setFlag(MODULE_ID as never, TRIES_FLAG as never, { ...triesBy(actor), [slug]: { fails, level: levelOf(actor) } } as never);
+  return fails;
 }
 
 function gmIds(): string[] {
@@ -125,6 +222,8 @@ async function undo(actor: Actor): Promise<SecondReading | null> {
   }
   const items = before.items.filter((id) => actor.items.has(id));
   if (items.length) await actor.deleteEmbeddedDocuments('Item', items);
+  if (before.tried) await addFail(actor, before.tried, -1);
+  if (before.retry) await game.messages.get(before.retry)?.delete();
   await ChatMessage.create({
     content: game.i18n.format(`${MODULE_ID}.learn.reroll`, { actor: actor.name ?? '' }),
     whisper: gmIds(),
@@ -132,7 +231,6 @@ async function undo(actor: Actor): Promise<SecondReading | null> {
   return before.second;
 }
 
-/** Record a learned spell; on the sixth, the Codex awakens to its reader. Returns the effect it created, if any. */
 const BOOK_FLAG = 'fromCodex';
 
 export interface EntryView {
@@ -189,16 +287,19 @@ async function recordLearned(actor: Actor, slug: string): Promise<{ learned?: st
   const after = [...before, slug];
   await actor.setFlag(MODULE_ID as never, LEARNED_FLAG as never, after as never);
   const book = await addToSpellbook(actor, slug);
-  if (!isMastered(after)) return { learned: slug, items: book };
-  const created = await actor.createEmbeddedDocuments('Item', [await effectSource(AWAKENED_ID)] as never);
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<p>${game.i18n.format(`${MODULE_ID}.learn.awakened`, { actor: actor.name ?? '' })}</p>`,
-  });
-  return { learned: slug, items: [...book, ...created.map((i) => i.id!)] };
+  if (learnedAll(after)) await callWaycarver(actor);
+  return { learned: slug, items: book };
 }
 
-/** The GM marks a spell learned or unlearned by hand, for readers who learned it before the module tracked it. */
+/** The last page read opens the rift: a Waycarver steps through to test the reader, and any Heralds it passes stay away. */
+async function callWaycarver(actor: Actor): Promise<void> {
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${game.i18n.format(`${MODULE_ID}.learn.claimed`, { actor: actor.name ?? '' })}</p>`,
+  });
+  await setRegard(MAX_REGARD, { only: 'rift' });
+}
+
 /** The GM marks a spell learned or unlearned by hand; a player learns only by rolling. */
 export async function setLearned(actor: Actor, slug: string, learned: boolean): Promise<void> {
   if (!game.user.isGM) return;
@@ -207,26 +308,59 @@ export async function setLearned(actor: Actor, slug: string, learned: boolean): 
     return;
   }
   await actor.setFlag(MODULE_ID as never, LEARNED_FLAG as never, learnedBy(actor).filter((s) => s !== slug) as never);
+  await setMastery(actor, false);
   const remove = itemsOf(actor)
-    .filter((i) => i.sourceId?.endsWith(AWAKENED_ID) || i.getFlag(MODULE_ID, BOOK_FLAG) === slug)
+    .filter((i) => i.getFlag(MODULE_ID, BOOK_FLAG) === slug)
     .map((i) => i.id);
   if (remove.length) await actor.deleteEmbeddedDocuments('Item', remove);
+}
+
+/** The Codex won't let a failed reader put it down: post one harder Learn check for the same spell. */
+async function compel(actor: Actor, slug: string): Promise<string | undefined> {
+  const spell = SPELLS[slug];
+  const dc = learnDC(slug, failsOf(actor, slug));
+  const name = game.i18n.localize(`${MODULE_ID}.learn.action`);
+  const checks = spell.skills.map((skill) => learnCheck(slug, skill, dc, name, game.i18n.localize(CONFIG.PF2E.skills[skill].label)));
+  const message = await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: [
+      `<h3>${game.i18n.format(`${MODULE_ID}.codex.learnLabel`, { spell: spell.name })}</h3>`,
+      `<p>${game.i18n.format(`${MODULE_ID}.learn.retry`, { step: String(RETRY_STEP) })}</p>`,
+      `<p>${checks.join(' ')}</p>`,
+    ].join(''),
+  });
+  return message?.id ?? undefined;
+}
+
+async function exhaust(actor: Actor, slug: string): Promise<string | undefined> {
+  const message = await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${game.i18n.format(`${MODULE_ID}.learn.spent`, { actor: actor.name ?? '', spell: SPELLS[slug].name })}</p>`,
+  });
+  return message?.id ?? undefined;
 }
 
 async function apply(actor: Actor, learn: LearnRoll): Promise<void> {
   await markStudied();
   const second = learn.reroll ? await undo(actor) : await takeSecond();
-  const mastered = isMastered(learnedBy(actor));
+  const finished = learnedAll(learnedBy(actor));
   const { regard: extra, items } = learn.outcome === 'criticalFailure' ? await glimpse(actor) : { regard: 0, items: [] };
   const learnedNow =
     learn.outcome === 'success' || learn.outcome === 'criticalSuccess' ? await recordLearned(actor, learn.slug) : { items: [] };
-  // Study after mastery feeds the gaze nothing: the Codex already holds its reader.
-  const cost = mastered ? 0 : studyCost(LEARN_COST[learn.rank][learn.outcome], second) + extra;
-  applied.set(actor.id!, { regard: cost, items: [...items, ...learnedNow.items], learned: learnedNow.learned, second });
+  // A reader with nothing left to learn feeds the gaze nothing by studying.
+  const cost = finished ? 0 : studyCost(LEARN_COST[learn.rank][learn.outcome], second) + extra;
+  const failed = learn.outcome === 'failure' || learn.outcome === 'criticalFailure';
+  const tried =
+    failed && learn.slug in SPELLS && !learnedBy(actor).includes(learn.slug) && failsOf(actor, learn.slug) < MAX_FAILS
+      ? learn.slug
+      : undefined;
+  const fails = tried ? await addFail(actor, tried, 1) : 0;
+  const retry = tried ? await (fails < MAX_FAILS ? compel(actor, tried) : exhaust(actor, tried)) : undefined;
+  applied.set(actor.id!, { regard: cost, items: [...items, ...learnedNow.items], learned: learnedNow.learned, tried, retry, second });
   await addRegard(cost);
   const change = second?.change ?? 0;
   const note =
-    change && !mastered
+    change && !finished
       ? ` ${game.i18n.format(`${MODULE_ID}.learn.second`, { reader: second!.reader, change: change > 0 ? `+${change}` : String(change) })}`
       : '';
   await ChatMessage.create({
@@ -235,6 +369,7 @@ async function apply(actor: Actor, learn: LearnRoll): Promise<void> {
       spell: learn.spell,
       rank: String(learn.rank),
       outcome: game.i18n.localize(`${MODULE_ID}.learn.outcomes.${learn.outcome}`),
+      gp: materialCost(learn.rank, learn.outcome).toLocaleString(game.i18n.lang),
       cost: String(cost),
       regard: String(getRegard()),
     })}${note}`,

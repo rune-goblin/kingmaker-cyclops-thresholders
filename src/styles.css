@@ -411,3 +411,92 @@ table.kct-table .kct-degree + .kct-degree {
     font-size: 1.9rem;
   }
 }
+
+kct-regard-eye {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  margin: 0 auto 0.75rem;
+}
+
+.kct-guide kct-regard-eye img.kct-mast-icon {
+  margin: 0;
+}
+
+.kct-eye-value {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.2rem;
+  min-width: 1.6rem;
+  padding: 0 0.3rem;
+  border: 1px solid rgb(180 142 240 / 0.6);
+  border-radius: 0.8rem;
+  background: #120f18;
+  color: var(--kct-bone, #e4dccd);
+  font: 700 0.95rem/1.5 var(--kct-condensed, sans-serif);
+  text-align: center;
+}
+
+kct-regard-track {
+  display: block;
+  margin: 0.5rem 0 1rem;
+}
+
+.kct-track-label {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.kct-track-row {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+.kct-track-stretch {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.2rem 0.4rem;
+  border-left: 2px solid rgb(217 207 191 / 0.25);
+}
+
+.kct-track-stretch.reached {
+  border-left-color: var(--kct-violet, #b48ef0);
+}
+
+.kct-track-beads {
+  display: flex;
+  gap: 2px;
+}
+
+.kct-track-bead {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: none;
+  border-radius: 50%;
+}
+
+.kct-track-bead.empty {
+  box-sizing: border-box;
+  border: 1px solid rgb(217 207 191 / 0.3);
+  background: rgb(0 0 0 / 0.25);
+}
+
+.kct-track-omen {
+  min-height: 0.9rem;
+  color: var(--kct-faded, #9a90a3);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kct-track-stretch.reached .kct-track-omen {
+  color: var(--kct-violet, #b48ef0);
+}
+
+.kct-track-stretch.current .kct-track-omen {
+  font-weight: 700;
+}

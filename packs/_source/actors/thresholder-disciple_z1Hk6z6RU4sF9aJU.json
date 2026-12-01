@@ -1622,7 +1622,8 @@
         "license": "OGL",
         "remaster": false
       },
-      "creatureType": ""
+      "creatureType": "",
+      "alliance": "opposition"
     },
     "resources": {},
     "_migration": {

@@ -1,6 +1,7 @@
 import { MODULE_ID } from './constants';
 import { isCodex, type ItemView } from './regard';
-import { rollWatcher } from './reading';
+import { readLearnLink } from './learn';
+import { rollLearn, rollWatcher } from './reading';
 import { CodexApp } from './ui/CodexApp';
 
 /** The character reading the book: whoever carries it, else the user's own character or selected token. */
@@ -44,6 +45,55 @@ function codexFromEvent(event: Event | undefined): CodexSource {
   if (app?.item) return app.item;
   const messageId = (target.closest('[data-message-id]') as HTMLElement | null)?.dataset.messageId;
   return messageId ? ((game.messages.get(messageId) as { item?: CodexSource } | undefined)?.item ?? undefined) : undefined;
+}
+
+/** Who rolls a Learn link, in pf2e's order: the owned actor sheet it sits on, the selected tokens or assigned character, then the Codex's holder or the card's speaker. */
+function learnReaders(link: Element): Actor[] {
+  const app = appOf(link);
+  if (app?.actor?.isOwner && !app.item) return [app.actor];
+  const selected = (canvas?.tokens?.controlled ?? []).flatMap((t) => (t.actor?.isOwner ? [t.actor as unknown as Actor] : []));
+  if (selected.length) return selected;
+  if (game.user.character) return [game.user.character];
+  const messageId = (link.closest('[data-message-id]') as HTMLElement | null)?.dataset.messageId;
+  const speaker = messageId ? (game.messages.get(messageId)?.speakerActor as Actor | null | undefined) : undefined;
+  const parent = app?.item?.actor ?? speaker;
+  return parent?.isOwner ? [parent] : [];
+}
+
+function skipDialog(event: MouseEvent): boolean {
+  const skip = !(game.user as unknown as { settings: { showCheckDialogs: boolean } }).settings.showCheckDialogs;
+  return event.shiftKey ? !skip : skip;
+}
+
+/**
+ * Learn links in the Codex description and the retry card print one DC, but each reader rolls against their own.
+ * pf2e handles inline checks on the document's bubble phase; this window capture listener takes Codex links first.
+ */
+export function registerLearnLinks(): void {
+  window.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element) || target.closest('[data-pf2-repost]')) return;
+      const link = target.closest<HTMLElement>('a[data-pf2-check], span[data-pf2-check]');
+      const options = (link?.dataset.pf2RollOptions ?? '').split(',').map((o) => o.trim());
+      const learn = link ? readLearnLink(link.dataset.pf2Check, options) : null;
+      if (!link || !learn) return;
+      event.stopPropagation();
+      event.preventDefault();
+      const readers = learnReaders(link);
+      if (!readers.length) {
+        ui.notifications.warn(game.i18n.localize(`${MODULE_ID}.codex.noReader`));
+        return;
+      }
+      for (const reader of readers) {
+        rollLearn(reader, learn.slug, learn.skill, skipDialog(event)).catch((error: unknown) =>
+          console.error(`${MODULE_ID} | Learn a Spell roll failed`, error),
+        );
+      }
+    },
+    { capture: true },
+  );
 }
 
 /** The Open the Codex macro, run from the hotbar or from the link in the Codex's own description. */

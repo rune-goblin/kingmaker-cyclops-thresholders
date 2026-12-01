@@ -1,5 +1,5 @@
 import { MODULE_ID } from './constants';
-import { OUTCOMES, type Outcome, isMastered, learnedBy } from './learn';
+import { OUTCOMES, type Outcome, isMaster } from './learn';
 
 const FLAG = 'watcher';
 const OPTION = 'codex-watcher';
@@ -36,7 +36,7 @@ export function watcherMark(actor: Actor): WatcherMark | undefined {
 }
 
 export function coverOf(actor: Actor): Cover {
-  return coverState(isMastered(learnedBy(actor)), watcherMark(actor), game.time.worldTime);
+  return coverState(isMaster(actor), watcherMark(actor), game.time.worldTime);
 }
 
 /** The GM lifts the seal or closes the cover again by hand. */

@@ -221,6 +221,65 @@ test.describe('Codex cover', () => {
     await expect(win.locator('.second .pending')).toHaveCount(0);
   });
 
+  test('Magical Shorthand and Spellbook Prodigy adjust Learn a Spell from stale feat copies', async ({ gmPage: page }) => {
+    await page.evaluate(
+      async ({ id, moduleId }) => {
+        const actor = game.actors.get(id);
+        const feats = game.packs.get('pf2e.feats-srd');
+        const stale = async (name: string) => {
+          const doc = await feats.getDocument(feats.index.getName(name)._id);
+          const source = game.items.fromCompendium(doc);
+          source.system.rules = [];
+          return source;
+        };
+        const studied = {
+          name: '__e2e_studied',
+          type: 'effect',
+          system: {
+            rules: [{ key: 'FlatModifier', selector: 'arcana', type: 'item', value: 30, predicate: ['action:learn-a-spell'] }],
+          },
+        };
+        await actor.createEmbeddedDocuments('Item', [await stale('Spellbook Prodigy'), await stale('Magical Shorthand'), studied]);
+        await actor.setFlag(moduleId, 'watcher', { outcome: 'success', at: game.time.worldTime });
+        game.modules.get(moduleId).api.openCodex();
+      },
+      { id: actorId, moduleId: MODULE_ID },
+    );
+    const win = page.locator(`#kct-codex-${actorId}`);
+    const learn = async (spell: number, face: number) => {
+      const before = await page.evaluate(() => game.messages.map((m: { id: string }) => m.id));
+      await page.evaluate((face) => {
+        const g = globalThis as any;
+        g.__e2eUniform ??= g.CONFIG.Dice.randomUniform;
+        g.CONFIG.Dice.randomUniform = () => 1 - (face - 0.5) / 20;
+      }, face);
+      await win.locator('.spells li').nth(spell).locator('button.skill').first().click();
+      const roll = page.getByRole('button', { name: /^Roll \(/ });
+      if (await roll.waitFor({ timeout: 3_000 }).then(() => true, () => false)) await roll.click();
+      return page
+        .waitForFunction(
+          (before) =>
+            game.messages.find((m: any) => !before.includes(m.id) && m.flags?.pf2e?.context?.options?.includes('codex-learn'))
+              ?.flags.pf2e.context.outcome,
+          before,
+        )
+        .then((h) => h.jsonValue());
+    };
+
+    try {
+      // +30 only with the Learn a Spell option, so 12 makes 42: a bare success that Shorthand lifts.
+      expect(await learn(0, 12)).toBe('criticalSuccess');
+      // A natural 1 makes 31: a critical failure that Prodigy lifts to a failure.
+      expect(await learn(1, 1)).toBe('failure');
+    } finally {
+      await page.evaluate(() => {
+        const g = globalThis as any;
+        if (g.__e2eUniform) g.CONFIG.Dice.randomUniform = g.__e2eUniform;
+        delete g.__e2eUniform;
+      });
+    }
+  });
+
   test('the GM marks a spell learned into the arcane spellbook and unlearns it', async ({ gmPage: page }) => {
     const entryId = await page.evaluate(
       async ({ id, moduleId }) => {

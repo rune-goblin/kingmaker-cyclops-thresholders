@@ -1,11 +1,12 @@
 <script lang="ts">
   import { MODULE_ID } from '../constants';
-  import { LEARN_DC, SPELLS, type LearnSkill, type Rank, isMastered, learnedBy, setLearned } from '../learn';
+  import { LEARN_DC, SPELLS, type LearnSkill, type Rank, MAX_FAILS, failsOf, isMaster, learnDC, learnedAll, learnedBy, setLearned, setMastery } from '../learn';
   import { MAX_REGARD, OMENS, SETTING, getRegard, holdsCodex, omenIndex } from '../regard';
   import { RITE_DC, RITE_SETTING, postRite, riteWaitNow, riteWaitText } from '../rite';
   import { SECOND_DC, SECOND_SETTING, pendingSecond, postSecond, secondNote } from '../second';
   import { type Power, leanThroughTheDoor, openPage, openPageSpell, readerRank, readersPassage, usedPowers } from '../powers';
-  import { rollLearn, rollRite, rollWatcher, statistic } from '../reading';
+  import { rollColophon, rollLearn, rollRite, rollWatcher, statistic } from '../reading';
+  import { COLOPHON_DC, COLOPHON_SETTING, WAYS, type Way, colophonArt, readToday, revealedWays, setWay } from '../colophon';
   import { untrack } from 'svelte';
   import { type Layout, coverOf, setCover } from '../cover';
   import CrystalEye from './CrystalEye.svelte';
@@ -29,7 +30,7 @@
       if (mine(doc)) tick++;
     };
     const onSetting = (setting: { key?: string }) => {
-      const watched = [SETTING, SECOND_SETTING, RITE_SETTING].map((key) => `${MODULE_ID}.${key}`);
+      const watched = [SETTING, SECOND_SETTING, RITE_SETTING, COLOPHON_SETTING].map((key) => `${MODULE_ID}.${key}`);
       if (setting.key && watched.includes(setting.key)) tick++;
     };
     const hooks: [string, (...args: never[]) => void][] = [
@@ -52,7 +53,9 @@
     const regard = getRegard();
     return {
       learned,
-      mastered: isMastered(learned),
+      fails: Object.fromEntries(Object.keys(SPELLS).map((slug) => [slug, failsOf(actor, slug)])),
+      mastered: isMaster(actor),
+      finished: learnedAll(learned),
       regard,
       omen: game.i18n.localize(`${MODULE_ID}.regard.omens.${OMENS[omenIndex(regard)].key}.name`),
       holds: holdsCodex(actor),
@@ -62,6 +65,8 @@
       cover: coverOf(actor),
       second: pendingSecond(),
       riteWait: riteWaitNow(),
+      ways: revealedWays(),
+      colophonRead: readToday(actor),
     };
   });
 
@@ -118,6 +123,16 @@
     doc?.sheet?.render(true);
   }
 
+  // A miniature not yet painted leaves its entry as text alone.
+  let unpainted = $state<Way[]>([]);
+
+  function showMiniature(way: Way): void {
+    const { ImagePopout } = foundry.applications.apps as unknown as {
+      ImagePopout: new (options: Record<string, unknown>) => { render(force: boolean): unknown };
+    };
+    new ImagePopout({ src: colophonArt(way), window: { title: t(`colophon.ways.${way}.name`) } }).render(true);
+  }
+
   const canUse = (power: Power) => view.mastered && view.holds && actor.isOwner && !view.used.includes(power) && !busy;
 </script>
 
@@ -148,6 +163,11 @@
       {#if isGM && !view.mastered}
         <button type="button" class="gm-close" disabled={busy} onclick={() => run(() => setCover(actor, false))}>
           {t('cover.gmClose')}
+        </button>
+      {/if}
+      {#if isGM}
+        <button type="button" class="gm-close" disabled={busy} onclick={() => run(() => setMastery(actor, !view.mastered))}>
+          {t(view.mastered ? 'gmRevokeMastery' : 'gmGrantMastery')}
         </button>
       {/if}
     </div>
@@ -194,7 +214,10 @@
                     type="button"
                     class="skill"
                     disabled={busy || !actor.isOwner}
-                    data-tooltip={t('learnTip', { skill: skillName(skill), dc: String(LEARN_DC[rank]) })}
+                    class:spent={view.fails[slug] >= MAX_FAILS}
+                    data-tooltip={view.fails[slug] >= MAX_FAILS
+                      ? t('learnWait')
+                      : t('learnTip', { skill: skillName(skill), dc: String(learnDC(slug, view.fails[slug])) })}
                     onclick={() => run(() => rollLearn(actor, slug, skill))}
                   >
                     {skillName(skill)} <b>{skillMod(skill)}</b>
@@ -210,7 +233,7 @@
   </div>
 
   <div class="page right">
-  {#if !view.mastered}
+  {#if !view.finished}
     <section class="second">
       <div class="section-head">
         <h2>{t('second.name')}</h2>
@@ -249,6 +272,62 @@
         {t('rite.post')}
       </button>
     </div>
+  </section>
+
+  <section class="colophon">
+    <div class="section-head">
+      <h2>{t('colophon.name')}</h2>
+      <span class="dc">{t('dc', { dc: String(COLOPHON_DC) })}</span>
+    </div>
+    <p>{t('colophon.text')}</p>
+    <ul class="ways">
+      {#each WAYS as way (way)}
+        {@const shown = view.ways.includes(way)}
+        <li class:shown>
+          {#if isGM}
+            <button
+              type="button"
+              class="sigil"
+              aria-label={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
+              data-tooltip={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
+              disabled={busy}
+              onclick={() => run(() => setWay(way, !shown))}
+            >
+              <img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" />
+            </button>
+          {:else}
+            <span class="sigil" aria-hidden="true"><img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" /></span>
+          {/if}
+          {#if shown}
+            <div class="revealed">
+              {#if !unpainted.includes(way)}
+                <button type="button" class="miniature" aria-label={t(`colophon.ways.${way}.name`)} onclick={() => showMiniature(way)}>
+                  <img src={colophonArt(way)} alt="" onerror={() => (unpainted = [...unpainted, way])} />
+                </button>
+              {/if}
+              <div>
+                <h3>{t(`colophon.ways.${way}.name`)}</h3>
+                <p>{t(`colophon.ways.${way}.text`)}</p>
+              </div>
+            </div>
+          {:else}
+            <div class="sealed-page">
+              <p class="unsettled">{t('colophon.sealed')}</p>
+              <button
+                type="button"
+                class="skill"
+                disabled={busy || !actor.isOwner || view.colophonRead}
+                data-tooltip={t('colophon.rollTip', { dc: String(COLOPHON_DC) })}
+                onclick={() => run(() => rollColophon(actor, way))}
+              >
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                {view.colophonRead ? t('usedToday') : t('colophon.read')} <b>{skillMod('arcana')}</b>
+              </button>
+            </div>
+          {/if}
+        </li>
+      {/each}
+    </ul>
   </section>
 
   <section class="powers">
@@ -611,7 +690,7 @@
     color: var(--teal);
   }
 
-  .skill:hover:not(:disabled),
+  .skill:hover:not(:disabled, .spent),
   .act:hover:not(:disabled) {
     border-color: var(--violet);
     background: rgb(180 142 240 / 0.12);
@@ -620,21 +699,79 @@
 
   /* Muted by colour, not opacity, so disabled labels keep WCAG AA contrast. */
   .skill:disabled,
+  .skill.spent,
   .act:disabled {
     border-style: dashed;
     color: var(--faded);
     cursor: default;
   }
 
-  .skill:disabled b {
+  .skill:disabled b,
+  .skill.spent b {
     color: var(--faded);
   }
 
   .second p:not(.pending),
   .rite p:not(.pending),
+  .colophon p,
   .power p,
   .sealed {
     color: var(--faded);
+  }
+
+  /* Colophon */
+  .ways li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .revealed {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .miniature {
+    flex: none;
+    width: 64px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--rule);
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .miniature img {
+    display: block;
+    width: 100%;
+    border: none;
+  }
+
+  .ways h3 {
+    margin-bottom: 0.1rem;
+  }
+
+  .ways p {
+    margin: 0;
+  }
+
+  .unsettled {
+    font-style: italic;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+  }
+
+  .sealed-page {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
   }
 
   /* Powers */

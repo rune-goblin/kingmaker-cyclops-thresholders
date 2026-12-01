@@ -40,4 +40,18 @@ describe('compendium links', () => {
     }
     expect([...new Set(broken)]).toEqual([]);
   });
+
+  // Without data-pack, Foundry's dragstart treats the link as a world document and calls toDragData()
+  // on the bare compendium index entry, so the drag carries no data.
+  it('name their pack on every hand-built draggable link', () => {
+    const missing: string[] = [];
+    for (const { raw } of sources()) {
+      const html = raw.replaceAll('\\"', '"');
+      for (const [anchor] of html.matchAll(/<a\s[^>]*data-link[^>]*>/g)) {
+        const uuid = anchor.match(/data-uuid="Compendium\.([\w-]+)\.([\w-]+)\./);
+        if (uuid && !anchor.includes(`data-pack="${uuid[1]}.${uuid[2]}"`)) missing.push(anchor);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
 });

@@ -1,0 +1,60 @@
+{
+  "_id": "tmpFrctrInside01",
+  "_key": "!items!tmpFrctrInside01",
+  "name": "Effect: Temporal Fracture",
+  "type": "effect",
+  "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>You stand in a @UUID[Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn]{Temporal Fracture}. If you end your turn here, you attempt a basic Will save against the caster's spell DC.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": null,
+      "sustained": false,
+      "unit": "unlimited",
+      "value": -1
+    },
+    "level": {
+      "value": 9
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [],
+    "slug": "effect-temporal-fracture",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

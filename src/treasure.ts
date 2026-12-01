@@ -41,7 +41,7 @@ export async function addTreasure(): Promise<number> {
 
 const CODEX_UUID = `Compendium.${ITEM_PACK}.Item.${CODEX_ID}`;
 // Fields the module owns. Everything else, such as quantity or who carries it, belongs to the world.
-const CODEX_FIELDS = ['img', 'system.description', 'system.level', 'system.price'] as const;
+const CODEX_FIELDS = ['img', 'system.description', 'system.level', 'system.price', 'system.rules'] as const;
 
 interface ItemLike {
   id: string | null;

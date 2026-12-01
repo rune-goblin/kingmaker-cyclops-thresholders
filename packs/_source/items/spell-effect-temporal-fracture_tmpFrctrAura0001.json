@@ -1,0 +1,87 @@
+{
+  "_id": "tmpFrctrAura0001",
+  "_key": "!items!tmpFrctrAura0001",
+  "name": "Spell Effect: Temporal Fracture",
+  "type": "effect",
+  "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>Time fractures around you in a 60-foot emanation. Each creature you choose that ends its turn in it attempts a basic Will save against your spell DC: @UUID[Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn]{Temporal Fracture}.</p><p>The emanation marks enemies inside it; each one gets its save card at the end of its turn.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": "turn-start",
+      "sustained": true,
+      "unit": "minutes",
+      "value": 1
+    },
+    "level": {
+      "value": 9
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "temporal-fracture",
+        "radius": 60,
+        "traits": [
+          "aura",
+          "unholy",
+          "void"
+        ],
+        "effects": [
+          {
+            "uuid": "Compendium.kingmaker-cyclops-thresholders.items.Item.tmpFrctrInside01",
+            "affects": "enemies"
+          }
+        ],
+        "appearance": {
+          "border": {
+            "color": "#8a5cf6",
+            "alpha": 0.75
+          },
+          "highlight": {
+            "color": "#8a5cf6",
+            "alpha": 0.2
+          }
+        }
+      }
+    ],
+    "slug": "spell-effect-temporal-fracture",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

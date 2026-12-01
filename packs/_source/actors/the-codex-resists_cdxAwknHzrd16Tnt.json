@@ -77,7 +77,7 @@
     },
     "creatureType": "",
     "details": {
-      "description": "<p>When the gate opens, the tentacles that bind the Codex of the Coterminous Gate thicken and uncoil. The book stays a book, but it means to survive: the tentacles lash at anyone who tries to burn it.</p>",
+      "description": "<p>When the Waycarver steps through the rift, the tentacles that bind the Codex of the Coterminous Gate thicken and uncoil. The book stays a book, but it means to survive: the tentacles lash at anyone who tries to burn it.</p>",
       "disable": "<p>Burn the Pages @Check[arcana,occultism,religion|dc:42|name:Burn the Pages|overrideTraits:concentrate,manipulate] six times; a critical success counts as two. Each attempt takes two actions (concentrate, manipulate) and requires holding the Codex and an open flame. On a critical failure the tentacles lash back and the burner suffers a Glimpse from the Codex.</p>",
       "isComplex": true,
       "level": {
@@ -88,8 +88,8 @@
         "remaster": true,
         "title": "Kingmaker: Cyclops Thresholders"
       },
-      "reset": "<p>If the gate closes before the Codex burns, the tentacles shrink back around the cover and the hazard resets. Its Hit Points and disable progress return.</p>",
-      "routine": "<p>(2 actions) The Codex makes two tentacle Strikes. It strikes whoever holds it or tried to Burn the Pages since its last turn, and otherwise the nearest creature that isn't a herald. It never attacks the heralds of Yog-Sothoth.</p>"
+      "reset": "<p>If the Waycarver is driven off before the Codex burns, the tentacles shrink back around the cover and the hazard resets. The Codex never resists a reader who has mastered it. Its Hit Points and disable progress return.</p>",
+      "routine": "<p>(2 actions) The Codex makes two tentacle Strikes. It strikes whoever holds it or tried to Burn the Pages since its last turn, and otherwise the nearest creature that isn't a herald or the Waycarver. It never attacks the heralds or the Waycarver.</p>"
     },
     "saves": {
       "fortitude": {
@@ -235,7 +235,7 @@
         },
         "category": null,
         "description": {
-          "value": "<p><strong>Trigger</strong> The gate opens and the @UUID[Compendium.kingmaker-cyclops-thresholders.actors.Actor.ktwGioTilMQNi8CB]{Iridescent Herald} arrives.</p><hr /><p><strong>Effect</strong> The tentacles uncoil from the cover and the Codex rolls initiative.</p>"
+          "value": "<p><strong>Trigger</strong> A rift opens and the @UUID[Compendium.kingmaker-cyclops-thresholders.actors.Actor.ktwGioTilMQNi8CB]{Waycarver} steps through, and the Codex's reader hasn't mastered it.</p><hr /><p><strong>Effect</strong> The tentacles uncoil from the cover and the Codex rolls initiative.</p>"
         },
         "publication": {
           "license": "ORC",

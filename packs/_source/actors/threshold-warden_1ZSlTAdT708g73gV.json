@@ -78,7 +78,8 @@
         "license": "ORC",
         "remaster": true,
         "title": "Kingmaker: Cyclops Thresholders"
-      }
+      },
+      "alliance": "opposition"
     },
     "initiative": {
       "statistic": "perception"

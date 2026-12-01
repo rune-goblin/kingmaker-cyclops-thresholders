@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { type Holder, type Omen, clampRegard, omenIndex, planRegard, risenEncounters } from './regard';
+import { type Holder, type Omen, MAX_REGARD, canBurn, clampRegard, omenIndex, planRegard, risenEncounters } from './regard';
 
-const glance: Omen = { name: 'The Glance', img: 'glance.webp', text: '<p>Clocks run wrong.</p>', counter: 'Regard: The Glance', counterImg: 'regard-07.webp' };
+const glance: Omen = { name: 'The Glance', img: 'glance.webp', text: '<p>Clocks run wrong.</p>', gm: '<p>Guide</p>', counter: 'Regard: The Glance', counterText: '<p>Beads</p>', counterImg: 'regard-07.webp' };
 
 function holder(id: string, over: Partial<Holder> = {}): Holder {
   return { id, member: true, carries: false, studied: false, omens: [], counters: [], ...over };
 }
 
 const current = {
-  omens: [{ id: 'o1', name: glance.name, img: glance.img, text: glance.text }],
-  counters: [{ id: 'c1', name: glance.counter, img: glance.counterImg, value: 7 }],
+  omens: [{ id: 'o1', name: glance.name, img: glance.img, text: glance.text, gm: glance.gm }],
+  counters: [{ id: 'c1', name: glance.counter, img: glance.counterImg, value: 7, text: glance.counterText, gm: glance.gm }],
 };
 
 describe('omenIndex', () => {
@@ -71,8 +71,22 @@ describe('planRegard', () => {
     const plans = planRegard([holder('a', { carries: true, ...quiet })], 8, glance);
 
     expect(plans[0].update).toEqual([
-      { _id: 'o1', name: 'The Glance', img: 'glance.webp', 'system.description.value': '<p>Clocks run wrong.</p>' },
-      { _id: 'c1', name: 'Regard: The Glance', img: 'regard-07.webp', 'system.badge.value': 8, 'system.unidentified': false },
+      {
+        _id: 'o1',
+        name: 'The Glance',
+        img: 'glance.webp',
+        'system.description.value': '<p>Clocks run wrong.</p>',
+        'system.description.gm': '<p>Guide</p>',
+      },
+      {
+        _id: 'c1',
+        name: 'Regard: The Glance',
+        img: 'regard-07.webp',
+        'system.description.value': '<p>Beads</p>',
+        'system.description.gm': '<p>Guide</p>',
+        'system.badge.value': 8,
+        'system.unidentified': false,
+      },
     ]);
   });
 
@@ -81,8 +95,30 @@ describe('planRegard', () => {
     const plans = planRegard([holder('a', { carries: true, ...hidden })], 7, glance);
 
     expect(plans[0].update).toEqual([
-      { _id: 'c1', name: glance.counter, img: glance.counterImg, 'system.badge.value': 7, 'system.unidentified': false },
+      {
+        _id: 'c1',
+        name: glance.counter,
+        img: glance.counterImg,
+        'system.description.value': glance.counterText,
+        'system.description.gm': glance.gm,
+        'system.badge.value': 7,
+        'system.unidentified': false,
+      },
     ]);
+  });
+
+  it('rewrites a counter whose player text is out of date', () => {
+    const stale = { omens: current.omens, counters: [{ ...current.counters[0], text: "<p>Players can't see this effect.</p>" }] };
+    const plans = planRegard([holder('a', { carries: true, ...stale })], 7, glance);
+
+    expect(plans[0].update).toEqual([expect.objectContaining({ _id: 'c1', 'system.description.value': glance.counterText })]);
+  });
+
+  it('adds the guide link to effects made before they carried it', () => {
+    const bare = { omens: [{ ...current.omens[0], gm: '' }], counters: [{ ...current.counters[0], gm: '' }] };
+    const plans = planRegard([holder('a', { carries: true, ...bare })], 7, glance);
+
+    expect(plans[0].update.map((u) => u['system.description.gm'])).toEqual([glance.gm, glance.gm]);
   });
 
   it('deletes duplicate effects left by a race', () => {
@@ -100,7 +136,7 @@ describe('planRegard after study', () => {
     ]);
   });
 
-  it('lifts every effect once the gate closes, even if a copy survives', () => {
+  it('lifts every effect once the Codex burns, even if a copy survives', () => {
     expect(planRegard([holder('a', { carries: true, ...current })], 0, glance, 'closed')).toEqual([
       { actor: 'a', create: [], update: [], delete: ['o1', 'c1'] },
     ]);
@@ -113,11 +149,22 @@ describe('risenEncounters', () => {
   });
 
   it('brings every encounter a single jump crosses', () => {
-    expect(risenEncounters(8, 20).map((o) => o.key)).toEqual(['heralds', 'arrival']);
+    expect(risenEncounters(8, 20).map((o) => o.key)).toEqual(['heralds', 'rift']);
   });
 
   it('brings nothing when Regard falls or crosses an omen without an encounter', () => {
     expect(risenEncounters(12, 8)).toEqual([]);
     expect(risenEncounters(4, 6)).toEqual([]);
+  });
+});
+
+describe('canBurn', () => {
+  it('burns only in the open rift', () => {
+    expect(canBurn(MAX_REGARD, 'studied')).toBe(true);
+    expect(canBurn(MAX_REGARD - 1, 'studied')).toBe(false);
+  });
+
+  it('has nothing left to burn once the Codex is gone', () => {
+    expect(canBurn(MAX_REGARD, 'closed')).toBe(false);
   });
 });

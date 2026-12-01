@@ -1,5 +1,5 @@
 import { MODULE_ID } from './constants';
-import { type ItemView, addRegard, getGate, getRegard, holdsCodex, isCodex, partyActors } from './regard';
+import { type ItemView, REGARD_HOOK, addRegard, getGate, getRegard, holdsCodex, isCodex, partyActors } from './regard';
 
 const SETTING = 'codexAway';
 const DAY_MS = 86_400_000;
@@ -14,24 +14,47 @@ export interface Away {
   item: Record<string, unknown>;
 }
 
+/** A Codex the party let go of while it was silent. It sleeps until the murmur starts again. */
+export interface Dormant {
+  holder: string;
+  item: Record<string, unknown>;
+}
+
+interface BondState {
+  away?: Away[];
+  dormant?: Dormant | null;
+}
+
+/** The murmur starting again wakes a sleeping Codex. */
+export function wakes(before: number, after: number, dormant: boolean): boolean {
+  return dormant && before === 0 && after > 0;
+}
+
 /** The Codex comes back once the world clock reaches the next day, or as soon as the party rests for the night. */
 export function dueBack(away: Away[], today: number, rested: boolean): { due: Away[]; waiting: Away[] } {
   const isDue = (a: Away) => rested || today > a.day;
   return { due: away.filter(isDue), waiting: away.filter((a) => !isDue(a)) };
 }
 
-function today(): number {
+export function today(): number {
   const clock = (game as unknown as { pf2e?: { worldClock?: { worldTime: { toMillis(): number } } } }).pf2e?.worldClock;
   return Math.floor((clock ? clock.worldTime.toMillis() : game.time.worldTime * 1000) / DAY_MS);
 }
 
+function getState(): BondState {
+  return (game.settings.get(MODULE_ID as never, SETTING as never) as BondState | undefined) ?? {};
+}
+
 function getAway(): Away[] {
-  const value = game.settings.get(MODULE_ID as never, SETTING as never) as { away?: Away[] } | undefined;
-  return value?.away ?? [];
+  return getState().away ?? [];
+}
+
+async function setState(state: BondState): Promise<void> {
+  await game.settings.set(MODULE_ID as never, SETTING as never, { ...getState(), ...state } as never);
 }
 
 async function setAway(away: Away[]): Promise<void> {
-  await game.settings.set(MODULE_ID as never, SETTING as never, { away } as never);
+  await setState({ away });
 }
 
 function isActiveGM(): boolean {
@@ -69,6 +92,22 @@ async function leave(holder: Actor, item: Record<string, unknown>): Promise<void
   await ChatMessage.create({ content: t('cost', { actor, regard: String(getRegard()) }), whisper: gmIds() });
 }
 
+// A party that studied the Codex stays tied to it through the spells it learned, so the book only sleeps.
+async function sleep(holder: Actor, item: Record<string, unknown>): Promise<void> {
+  if (partyHoldsCodex() || getGate() !== 'studied') return;
+  await setState({ dormant: { holder: holder.id!, item } });
+}
+
+async function wake(): Promise<void> {
+  const dormant = getState().dormant;
+  if (!dormant) return;
+  await setState({ dormant: null });
+  if (getGate() === 'closed' || partyHoldsCodex()) return;
+  await setAway([...getAway(), { ...dormant, day: today() }]);
+  const holder = game.actors.get(dormant.holder);
+  await ChatMessage.create({ content: t('stirs', { actor: holder?.name ?? '' }), whisper: gmIds() });
+}
+
 /** Every actor outside the party, including unlinked tokens, that could be holding the Codex. */
 function outsiders(): Actor[] {
   const actors: Actor[] = game.actors.filter((a) => !isPartyActor(a));
@@ -88,7 +127,7 @@ function returnTo(id: string): Actor | undefined {
 async function bringBack(rested: boolean): Promise<void> {
   const away = getAway();
   if (!away.length) return;
-  if (getGate() === 'closed') return setAway([]);
+  if (getGate() === 'closed') return setState({ away: [], dormant: null });
   const { due, waiting } = dueBack(away, today(), rested);
   const back = due.at(-1);
   if (!back) return;
@@ -113,12 +152,13 @@ async function bringBack(rested: boolean): Promise<void> {
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 function onDeleteItem(item: ItemView & { parent?: unknown; toObject(): Record<string, unknown> }): void {
-  if (!isActiveGM() || !isCodex(item) || getRegard() === 0) return;
+  if (!isActiveGM() || !isCodex(item)) return;
   const holder = item.parent;
   if (!(holder instanceof Actor) || !isPartyActor(holder)) return;
   const source = item.toObject();
+  const part = getRegard() === 0 ? sleep : leave;
   clearTimeout(timer);
-  timer = setTimeout(() => queue(() => leave(holder, source)), SETTLE_MS);
+  timer = setTimeout(() => queue(() => part(holder, source)), SETTLE_MS);
 }
 
 export function registerBond(): void {
@@ -136,6 +176,9 @@ export function registerBond(): void {
   });
 
   Hooks.on('deleteItem', onDeleteItem as never);
+  Hooks.on(REGARD_HOOK as never, ((before: number, after: number) => {
+    if (wakes(before, after, !!getState().dormant)) queue(wake);
+  }) as never);
   Hooks.on('updateWorldTime', (() => {
     if (isActiveGM()) queue(() => bringBack(false));
   }) as never);

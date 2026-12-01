@@ -4665,7 +4665,8 @@
         "license": "OGL",
         "remaster": false,
         "title": "Pathfinder Kingmaker"
-      }
+      },
+      "alliance": "opposition"
     },
     "initiative": {
       "statistic": "perception"

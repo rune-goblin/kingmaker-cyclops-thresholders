@@ -1,7 +1,7 @@
 {
   "_id": "ktwGioTilMQNi8CB",
   "img": "modules/kingmaker-cyclops-thresholders/assets/portraits/iridescent-herald.webp",
-  "name": "Iridescent Herald",
+  "name": "Waycarver",
   "type": "npc",
   "_stats": {
     "coreVersion": "14.361",
@@ -69,7 +69,7 @@
       }
     },
     "details": {
-      "blurb": "Herald of Yog-Sothoth",
+      "blurb": "Envoy of Yog-Sothoth",
       "languages": {
         "details": "telepathy 300 feet",
         "value": [
@@ -80,12 +80,13 @@
         "value": 20
       },
       "privateNotes": "",
-      "publicNotes": "<p>Yog-Sothoth shows itself to the mortal world as a congeries of iridescent globes, endlessly overlapping, each a window onto another place and time. The Iridescent Herald is the smallest part of that presence that can pass through Foras's half-finished door: a drifting cluster of glowing spheres some thirty feet across, with tendrils of shadow trailing from the gaps between them. It comes to the reader whose study drew it, and it speaks only in telepathic chords.</p><p>The Herald manifests when the party's Regard reaches 20. Driving it off pushes the gaze back but doesn't close the door.</p>",
+      "publicNotes": "<p>Yog-Sothoth shows itself to the mortal world as a congeries of iridescent globes, endlessly overlapping, each a window onto another place and time. The Waycarver is the smallest part of that presence that can carve a rift through Foras's half-finished door: a drifting cluster of glowing spheres some thirty feet across, with tendrils of shadow trailing from the gaps between them. It comes to the reader whose study drew it, and it speaks only in telepathic chords.</p><p>The Waycarver steps through a rift when the party's Regard reaches 20 or a reader learns all six spells. The fight ends only in its death or the Codex burning. Slaying it seals the rift and pushes the gaze back, but the door remains. A reader who has mastered the Codex faces no fight: a Waycarver appears before them in council, then departs into the world on its own designs.</p>",
       "publication": {
         "license": "ORC",
         "remaster": true,
         "title": "Kingmaker: Cyclops Thresholders"
-      }
+      },
+      "alliance": "opposition"
     },
     "initiative": {
       "statistic": "perception"
@@ -165,7 +166,7 @@
       "contrast": 0,
       "color": null
     },
-    "name": "Iridescent Herald",
+    "name": "Waycarver",
     "actorLink": false,
     "appendNumber": false,
     "prependAdjective": false,
@@ -375,7 +376,7 @@
         },
         "category": "defensive",
         "description": {
-          "value": "<p>The Herald sees in every direction from every globe at once. It can't be flanked.</p>"
+          "value": "<p>The Waycarver sees in every direction from every globe at once. It can't be flanked.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -417,7 +418,7 @@
         },
         "category": "defensive",
         "description": {
-          "value": "<p>A creature that spoke a stranger's name in a Glimpse from the Codex of the Coterminous Gate takes a –2 circumstance penalty to saving throws against the Herald's abilities and spells.</p>"
+          "value": "<p>A creature that spoke a stranger's name in a Glimpse from the Codex of the Coterminous Gate takes a –2 circumstance penalty to saving throws against the Waycarver's abilities and spells.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -459,7 +460,7 @@
         },
         "category": "offensive",
         "description": {
-          "value": "<p>30 feet. A creature that ends its turn in the aura and can see the Herald attempts a @Check[will|dc:43|traits:mental,occult,visual] save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and temporarily immune for 1 minute.</p><p><strong>Success</strong> The creature is unaffected.</p><p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round.</p><p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2} and @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{Confused} for 1 round.</p>"
+          "value": "<p>30 feet. A creature that ends its turn in the aura and can see the Waycarver attempts a @Check[will|dc:43|traits:mental,occult,visual] save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and temporarily immune for 1 minute.</p><p><strong>Success</strong> The creature is unaffected.</p><p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round.</p><p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2} and @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{Confused} for 1 round.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -506,7 +507,7 @@
         },
         "category": "defensive",
         "description": {
-          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Trigger</strong> A creature targets the Herald with a Strike or spell attack roll.</p><hr /><p><strong>Effect</strong> The Herald was never quite there. The attacker must succeed at a DC 11 flat check, or the attack targets nothing and misses.</p>"
+          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Trigger</strong> A creature targets the Waycarver with a Strike or spell attack roll.</p><hr /><p><strong>Effect</strong> The Waycarver was never quite there. The attacker must succeed at a DC 11 flat check, or the attack targets nothing and misses.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -550,7 +551,7 @@
         },
         "category": "offensive",
         "description": {
-          "value": "<p>The Herald shows a creature within 60 feet every moment of its life at once. The creature attempts a @Check[will|dc:43|traits:mental,occult] save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 minute.</p><p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} for 1 minute.</p>"
+          "value": "<p>The Waycarver shows a creature within 60 feet every moment of its life at once. The creature attempts a @Check[will|dc:43|traits:mental,occult] save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 minute.</p><p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} for 1 minute.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -584,7 +585,7 @@
     {
       "_id": "Pb95jGibwdQMBxl5",
       "img": "systems/pf2e/icons/actions/TwoActions.webp",
-      "name": "The Gate Ajar",
+      "name": "Carve the Way",
       "sort": 900000,
       "system": {
         "actionType": {
@@ -595,7 +596,7 @@
         },
         "category": "offensive",
         "description": {
-          "value": "<p>The Herald opens the door Foras left half-finished. Up to three creatures within 60 feet each attempt a @Check[will|dc:43|traits:occult,teleportation] save. The Herald can't use The Gate Ajar again for 1d4 rounds.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> The Herald teleports the creature to an unoccupied space of its choice within 60 feet.</p><p><strong>Failure</strong> As success, and the creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Critical Failure</strong> The creature falls through the gate and leaves time. It vanishes until the start of its next turn, then returns to the space it left, or the nearest unoccupied space, @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2} for 1 minute.</p>"
+          "value": "<p>The Waycarver carves a passage through the door Foras left half-finished. Up to three creatures within 60 feet each attempt a @Check[will|dc:43|traits:occult,teleportation] save. The Waycarver can't use Carve the Way again for 1d4 rounds.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> The Waycarver teleports the creature to an unoccupied space of its choice within 60 feet.</p><p><strong>Failure</strong> As success, and the creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Critical Failure</strong> The creature falls through the rift and leaves time. It vanishes until the start of its next turn, then returns to the space it left, or the nearest unoccupied space, @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2} for 1 minute.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -640,7 +641,7 @@
         },
         "category": "defensive",
         "description": {
-          "value": "<p>When the Herald drops to 0 Hit Points, it doesn't die. Its globes fold inward, and it withdraws beyond the spheres. The party's Regard falls to 15.</p>"
+          "value": "<p>When the Waycarver drops to 0 Hit Points, it doesn't die. Its globes fold inward, and it withdraws beyond the spheres. The party's Regard falls to 15.</p>"
         },
         "publication": {
           "license": "ORC",

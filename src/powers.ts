@@ -1,5 +1,5 @@
 import { MODULE_ID } from './constants';
-import { SPELLS, isMastered, learnedBy } from './learn';
+import { SPELLS, isMaster } from './learn';
 import { addRegard, getRegard } from './regard';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
@@ -58,7 +58,7 @@ export function usedPowers(actor: Actor): Power[] {
 }
 
 export function isAwakened(actor: Actor): boolean {
-  return isMastered(learnedBy(actor));
+  return isMaster(actor);
 }
 
 function openPageEntry(actor: Actor): ItemDoc | undefined {

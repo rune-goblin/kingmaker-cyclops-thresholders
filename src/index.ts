@@ -12,8 +12,13 @@ import { registerLearn } from './learn';
 import { registerRite } from './rite';
 import { registerSecond } from './second';
 import { registerPowers } from './powers';
-import { openCodexFrom, registerCodexSheet, runWatcher } from './codex';
+import { openCodexFrom, registerCodexSheet, registerLearnLinks, runWatcher } from './codex';
 import { refreshCodex } from './treasure';
+import { registerFracture } from './fracture';
+import { registerThinning } from './thinning';
+import { getLoosed, registerRift } from './rift';
+import { registerColophon } from './colophon';
+import { registerRegardTrack } from './regard-track';
 
 interface ModuleApi {
   version: string;
@@ -27,6 +32,7 @@ interface ModuleApi {
   burnCodex: () => Promise<void>;
   openCodex: (event?: Event) => void;
   watcher: () => Promise<void>;
+  loosed: typeof getLoosed;
 }
 
 const CHOICES: Record<string, string[] | undefined> = {
@@ -146,6 +152,12 @@ registerRite((actor) => coverOf(actor) === 'open');
 registerSecond((actor) => coverOf(actor) === 'open');
 registerPowers();
 registerCodexSheet();
+registerLearnLinks();
+registerFracture();
+registerThinning();
+registerRift();
+registerColophon();
+registerRegardTrack();
 
 Hooks.once('ready', () => {
   const module = game.modules.get(MODULE_ID);
@@ -162,6 +174,7 @@ Hooks.once('ready', () => {
     burnCodex: runBurn,
     openCodex: openCodexFrom,
     watcher: runWatcher,
+    loosed: getLoosed,
   };
   // `api` is the Foundry convention for a public API, but isn't a typed field on Module.
   if (module) (module as { api?: ModuleApi }).api = api;

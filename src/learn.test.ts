@@ -1,6 +1,26 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GLIMPSES } from './glimpse';
-import { LEARN_COST, SPELLS, isMastered, learnOptions, readLearnRoll, spellbookFor } from './learn';
+import {
+  LEARN_ACTION,
+  LEARN_COST,
+  LEARN_DC,
+  SPELLS,
+  failsAt,
+  learnCheck,
+  learnDC,
+  learnedAll,
+  learnOptions,
+  materialCost,
+  readLearnLink,
+  readLearnRoll,
+  spellbookFor,
+} from './learn';
+
+const CODEX = JSON.parse(
+  readFileSync(join(__dirname, '..', 'packs', '_source', 'items', 'codex-of-the-coterminous-gate_BZb2xDI3sp59Vi6w.json'), 'utf8'),
+);
 
 const options = (rank: number, spell = 'gate') => ['skill-check', 'codex-learn', `codex-learn-rank-${rank}`, `codex-learn-spell-${spell}`];
 
@@ -38,6 +58,43 @@ describe('LEARN_COST', () => {
   });
 });
 
+describe('materialCost', () => {
+  it('expends half the materials on a critical success or critical failure, all on a success, none on a failure', () => {
+    const outcomes = ['criticalSuccess', 'success', 'failure', 'criticalFailure'] as const;
+    expect(outcomes.map((o) => materialCost(9, o))).toEqual([750, 1500, 0, 750]);
+    expect(materialCost(10, 'success')).toBe(7000);
+  });
+});
+
+describe('learnDC', () => {
+  it('rises by 2 for the one retry after a failure', () => {
+    expect([learnDC('phantasmagoria', 0), learnDC('phantasmagoria', 1)]).toEqual([42, 44]);
+    expect([learnDC('gate', 0), learnDC('gate', 1)]).toEqual([47, 49]);
+  });
+});
+
+describe('failsAt', () => {
+  it('counts failures at the reader\'s current level', () => {
+    expect(failsAt({ fails: 2, level: 18 }, 18)).toBe(2);
+  });
+
+  it('clears them once the reader gains a level', () => {
+    expect(failsAt({ fails: 2, level: 18 }, 19)).toBe(0);
+    expect(failsAt(undefined, 18)).toBe(0);
+  });
+});
+
+describe('readLearnLink', () => {
+  it('reads the spell and skill of a Codex Learn link', () => {
+    expect(readLearnLink('occultism', learnOptions('gate'))).toEqual({ slug: 'gate', skill: 'occultism' });
+  });
+
+  it('ignores a skill the spell does not allow and links from anywhere else', () => {
+    expect(readLearnLink('religion', learnOptions('power-word-kill'))).toBeNull();
+    expect(readLearnLink('arcana', ['skill-check'])).toBeNull();
+  });
+});
+
 describe('GLIMPSES', () => {
   it('follows the Codex d6 order, with Returned Gaze adding 2 Regard', () => {
     expect(GLIMPSES.map((g) => g.key)).toEqual([
@@ -52,12 +109,12 @@ describe('GLIMPSES', () => {
   });
 });
 
-describe('isMastered', () => {
+describe('learnedAll', () => {
   it('needs all six Codex spells', () => {
     const all = Object.keys(SPELLS);
     expect(all).toHaveLength(6);
-    expect(isMastered(all)).toBe(true);
-    expect(isMastered(all.slice(1))).toBe(false);
+    expect(learnedAll(all)).toBe(true);
+    expect(learnedAll(all.slice(1))).toBe(false);
   });
 });
 
@@ -65,6 +122,43 @@ describe('learnOptions', () => {
   it('produces options that readLearnRoll reads back', () => {
     const options = learnOptions('freeze-time');
     expect(readLearnRoll({ options, outcome: 'success' })).toMatchObject({ rank: 10, spell: 'Freeze Time' });
+  });
+
+  it('marks the roll as Learn a Spell so pf2e applies its bonuses and feats', () => {
+    expect(learnOptions('gate')).toContain(LEARN_ACTION);
+  });
+});
+
+describe('Codex Learn checks', () => {
+  it('mark every check in the description as Learn a Spell', () => {
+    const checks = [...CODEX.system.description.value.matchAll(/@Check\[[^\]]*codex-learn[^\]]*\]/g)].map((m) => m[0]);
+    expect(checks.length).toBeGreaterThan(0);
+    for (const check of checks) expect(check).toContain(`options:${LEARN_ACTION},`);
+  });
+
+  it('match the retry card\'s check at the untried DC', () => {
+    const label = (skill: string) => skill[0].toUpperCase() + skill.slice(1);
+    for (const [slug, spell] of Object.entries(SPELLS)) {
+      for (const skill of spell.skills) {
+        expect(CODEX.system.description.value).toContain(learnCheck(slug, skill, LEARN_DC[spell.rank], 'Learn a Spell', label(skill)));
+      }
+    }
+  });
+
+  it('apply Magical Shorthand and Spellbook Prodigy even from a stale feat copy or an unheld Codex', () => {
+    const rules = CODEX.system.rules.filter((r: { key: string }) => r.key === 'AdjustDegreeOfSuccess');
+    const byFeat = Object.fromEntries(
+      rules.map((r: { predicate: string[]; adjustment: object; requiresEquipped: boolean; selector: string }) => {
+        expect(r.predicate).toContain('codex-learn');
+        expect(r.requiresEquipped).toBe(false);
+        expect(r.selector).toBe('skill-check');
+        return [r.predicate.find((o) => o.startsWith('feat:')), r.adjustment];
+      }),
+    );
+    expect(byFeat).toEqual({
+      'feat:magical-shorthand': { success: 'one-degree-better' },
+      'feat:spellbook-prodigy': { criticalFailure: 'one-degree-better' },
+    });
   });
 });
 

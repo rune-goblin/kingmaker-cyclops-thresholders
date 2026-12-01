@@ -9,14 +9,31 @@
 // chokes) and swap it into place only once it's complete. If the swap can't happen because
 // Foundry actually holds the pack open (a real file lock), the existing build is left intact and
 // we return false — the caller warns and the author closes Foundry to refresh.
-import { rmSync, mkdirSync, renameSync } from 'node:fs';
+import { existsSync, rmSync, mkdirSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
+
+// macOS and Linux let rmSync delete a pack Foundry holds open, and Foundry keeps serving the old
+// files from its open handles. Opening the DB is the only portable lock test; the probe runs in a
+// child process because classic-level opens asynchronously and this build is synchronous.
+const PROBE = `const { ClassicLevel } = require('classic-level');
+new ClassicLevel(process.argv[1]).open().then(() => process.exit(0), () => process.exit(1));`;
+
+function isHeldOpen(dir: string): boolean {
+  if (!existsSync(dir)) return false;
+  try {
+    execFileSync(process.execPath, ['-e', PROBE, dir], { stdio: 'ignore' });
+    return false;
+  } catch {
+    return true;
+  }
+}
 
 export function packCompendium(name: string, inDir: string, packsDir: string): boolean {
   const staging = join(packsDir, '.pack-staging'); // gitignored (packs/* except _source/)
   const tmpOut = join(staging, name);
   const dest = join(packsDir, name);
+  if (isHeldOpen(dest)) return false;
   rmSync(staging, { recursive: true, force: true });
   mkdirSync(staging, { recursive: true });
   try {

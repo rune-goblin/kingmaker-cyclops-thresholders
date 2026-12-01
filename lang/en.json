@@ -32,16 +32,18 @@
       "setting": "Regard of the Gate",
       "counter": "Regard: {omen}",
       "reached": "Regard {regard}: {omen}.",
-      "encounter": "{omen}: drag these onto a scene.",
       "guide": "GM guide: Regard and Omens",
+      "playerGuide": "Regard and its omens",
+      "track": "Regard {regard} of {max}: {omen}",
+      "counterText": "<p>The party's Regard, 0 to 20: one bead in the crystal eye per point. The GM left-clicks the badge to add Regard and right-clicks to remove it.</p><p>The reader bears Beyond the Spheres, which changes at each omen.</p>",
       "omens": {
         "quiet": {
-          "name": "Beyond the Spheres",
-          "text": "<p>The Codex of the Coterminous Gate has chosen you as its reader. On quiet nights it feels heavier.</p>"
+          "name": "The Murmur",
+          "text": "<p>The Codex of the Coterminous Gate has chosen you as its reader. It weighs more than its pages explain, and in quiet moments a murmur rises from between them, too faint to make out.</p>"
         },
         "glance": {
           "name": "The Glance",
-          "text": "<p>Clocks run wrong around you. You dream of spheres turning in a starless sky and wake certain that something saw you.</p>"
+          "text": "<p>Clocks run backwards around you. You dream of spheres turning in a starless sky and wake certain that something saw you.</p>"
         },
         "heralds": {
           "name": "The Heralds",
@@ -49,27 +51,33 @@
         },
         "thinning": {
           "name": "The Thinning",
-          "text": "<p>The world thins like a page held to a lamp. Any mortal creature, you included, that teleports into, out of or within 1 mile of the Codex attempts a DC 11 flat check. On a failure, the teleport fails and its action and spell are spent. Each failure draws the spheres' notice.</p>"
+          "text": "<p>The world thins like a page held to a lamp. Any creature, you included, that uses a teleportation effect to travel into, out of or within 1 mile of the Codex attempts a DC 11 flat check. On a failure, the effect fails, and any action or spell used on it is spent. Each failure draws the spheres' notice. Once a reader masters the Codex, your party ignores the Thinning.</p>"
         },
-        "arrival": {
-          "name": "The Arrival",
-          "text": "<p>The spheres are here.</p>"
+        "rift": {
+          "name": "The Rift",
+          "text": "<p>A rift opens in the air, and through it the spheres turn close enough to touch.</p>"
         }
       },
       "gate": "Gate of the Codex",
       "bond": {
         "left": "{actor} lets go of the Codex. Far overhead, a door creaks.",
         "cost": "{actor} parted with the Codex: Regard +1, now {regard}. It returns to them the next day or at the party's next rest.",
-        "returned": "The Codex lies among {actor}'s things again."
+        "returned": "The Codex lies among {actor}'s things again.",
+        "stirs": "The murmur starts again, and somewhere the Codex stirs. It returns to {actor} the next day or at the party's next rest."
       },
       "burn": {
         "title": "Burn the Codex",
-        "content": "Burn the Codex for good? The gate shuts, Regard falls to 0, every omen ends and every copy of the Codex is gone. This is permanent.",
-        "chat": "The Codex burns away. A door slams far overhead, the gate shuts, and the spheres are gone."
+        "content": "Burn the Codex in the open rift? The rift seals and drags the Waycarver back with it, Regard falls to 0, every omen ends and every copy of the Codex is gone. This is permanent.",
+        "shut": "The Codex burns only in the open rift, at 20 Regard.",
+        "chat": "The Codex burns away. A door slams far overhead, the rift seals, and the spheres are gone."
       }
     },
     "learn": {
-      "result": "{actor} tried to learn {spell} ({rank}th rank): {outcome}. Regard +{cost}, now {regard}.",
+      "result": "{actor} tried to learn {spell} ({rank}th rank): {outcome}. Materials {gp} gp. Regard +{cost}, now {regard}.",
+      "action": "Learn a Spell",
+      "retry": "The words compel you. You feel you're close. Roll again, +{step} difficulty.",
+      "spent": "The words slip away. {actor} can try to learn {spell} again after gaining a level.",
+      "blocked": "{actor} must gain a level before trying to learn {spell} again.",
       "reroll": "{actor} rerolled, undoing the first result's Regard and Glimpse.",
       "second": "{reader}'s reading: {change} Regard.",
       "noSpellbook": "{actor} learned {spell} but lacks a prepared spellbook of its traditions. Add it by hand.",
@@ -78,6 +86,10 @@
         "success": "success, learned",
         "failure": "failure",
         "criticalFailure": "critical failure and a Glimpse"
+      },
+      "feats": {
+        "magicalShorthand": "Magical Shorthand",
+        "spellbookProdigy": "Spellbook Prodigy"
       },
       "glimpse": {
         "title": "Glimpse: {name}",
@@ -112,7 +124,8 @@
           "cost": "Regard +2."
         }
       },
-      "awakened": "The Codex awakens to {actor}. Every page lies open to them."
+      "awakened": "The Codex awakens to {actor}. Every page lies open to them.",
+      "claimed": "{actor} reads the last page. The rift tears open, and a Waycarver steps through to test them."
     },
     "codex": {
       "open": "Open the Codex",
@@ -129,6 +142,7 @@
       "learned": "Learned",
       "learnLabel": "Learn a Spell: {spell}",
       "learnTip": "Learn a Spell: {skill}, DC {dc}",
+      "learnWait": "Learn again after gaining a level",
       "openStep": {
         "name": "1. Open the book",
         "text": "{watcher}: Will DC {dc}. On a failure the Codex stays shut to you until your next daily preparations.",
@@ -175,7 +189,7 @@
         "aidText": "Another party member can {aid} the rite with {check}, adding a circumstance bonus or penalty."
       },
       "awakenedPowers": "Awakened Powers",
-      "sealed": "These pages open once the reader learns every spell.",
+      "sealed": "These pages open to the reader who learns every spell and defeats the Waycarver.",
       "notHeld": "Hold the Codex to use its powers.",
       "daily": "Once per day",
       "usedToday": "Spent until your next daily preparations",
@@ -195,13 +209,44 @@
       },
       "passage": {
         "name": "The Reader's Passage",
-        "text": "Your teleportation spells have double range and land exactly where you intend, and you ignore the Thinning. Record your first teleport each day.",
-        "button": "Record a Teleport",
-        "done": "Teleport recorded today",
+        "text": "Your teleportation spells have double range and land exactly where you intend. Record your first teleportation effect each day.",
+        "button": "Record Teleportation",
+        "done": "Teleportation recorded today",
         "chat": "The spheres carry {actor} through. The spheres take notice."
       },
       "cost": "{actor} used {power}: Regard +{cost}, now {regard}.",
       "markLearned": "GM: mark this spell learned",
+      "colophon": {
+        "name": "The Colophon",
+        "text": "The last leaves of the Codex record how the book was made, and how it can be unmade. Their script shifts under the eye. Each reader may read one page per day.",
+        "roll": "Read the Colophon",
+        "read": "Read",
+        "rollTip": "Arcana DC {dc}. Success: the page settles into words. Critical success: it also wards you for 24 hours. Critical failure: the spheres notice the prying, and Regard rises by 1.",
+        "sealed": "The ink here will not settle.",
+        "gmShow": "GM: reveal this way",
+        "gmHide": "GM: hide this way",
+        "revealed": "{actor} reads the Colophon, and the ink settles into words: {way}.",
+        "warded": "{actor} reads the Colophon, and the ink settles into words: {way}. The spheres it names turn between {actor} and harm.",
+        "nothing": "{actor} reads the Colophon, but the ink keeps shifting.",
+        "pried": "{actor} pries at the Colophon. The ink stares back.",
+        "cost": "{actor} pried at the Colophon: Regard +1, now {regard}.",
+        "ways": {
+          "mastery": {
+            "name": "Mastery",
+            "text": "Learn every spell the Codex holds, and a Waycarver comes through the rift to test you. Slay it, and the Codex is yours."
+          },
+          "burning": {
+            "name": "Burning",
+            "text": "The Codex burns only in the open rift. Burn it there, and the rift takes the Waycarver back with it, slain or not."
+          },
+          "silence": {
+            "name": "Silence",
+            "text": "Quiet the murmur to nothing, and the Codex lets you set it down. Wake the murmur again, and it finds its way back."
+          }
+        }
+      },
+      "gmGrantMastery": "GM: grant mastery",
+      "gmRevokeMastery": "GM: revoke mastery",
       "unmarkLearned": "GM: mark this spell unlearned",
       "cover": {
         "reach": "The tentacles reach for you.",
@@ -228,6 +273,32 @@
         "failure": "failure",
         "criticalFailure": "critical failure"
       }
+    },
+    "fracture": {
+      "title": "Temporal Fracture",
+      "ends": "{target} ends its turn in the fracture.",
+      "failure": "<strong>Failure</strong> {slowed} for 1 round.",
+      "criticalFailure": "<strong>Critical Failure</strong> Double damage and {slowed} for 1 round.",
+      "slowed": "Slowed {value}",
+      "echo": "{actor} cast Temporal Fracture: Regard +1, now {regard}."
+    },
+    "rift": {
+      "fight": "{omen}: they come for the Codex. Drag these onto a scene.",
+      "council": "{omen}: they pause in council before {master}, then depart to work their own designs on the world. Drag these onto a scene for the council.",
+      "seal": "The Waycarver is slain",
+      "sealed": "The rift seals with the Codex intact, and Regard falls to {regard}.",
+      "depart": "They depart into the world",
+      "departed": "{omen}: they depart into the world. Horrors loose in the world: {count}.",
+      "unrest": "Kingdom Unrest +1, now {unrest}.",
+      "unrestByHand": "Add 1 Unrest to the kingdom.",
+      "closed": "The rift closes behind the Waycarver, and Regard falls to {regard}."
+    },
+    "thinning": {
+      "title": "The Thinning",
+      "card": "If this teleportation travels into, out of or within 1 mile of the Codex, attempt a {check}. On a failure, the effect fails, and the spell is spent.",
+      "cost": "{actor} failed the Thinning's flat check: Regard +1, now {regard}.",
+      "paidToday": "{actor} failed the Thinning's flat check. The party already paid its Regard for the Thinning today.",
+      "refund": "{actor}'s reroll passed the Thinning: Regard −1, now {regard}."
     }
   }
 }

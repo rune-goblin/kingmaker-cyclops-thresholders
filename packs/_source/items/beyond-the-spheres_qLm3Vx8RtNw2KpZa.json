@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>The Codex of the Coterminous Gate has chosen you as its reader. On quiet nights it feels heavier.</p>",
+      "value": "<p>The Codex of the Coterminous Gate has chosen you as its reader. It weighs more than its pages explain, and in quiet moments a murmur rises from between them, too faint to make out.</p><p>@UUID[Compendium.kingmaker-cyclops-thresholders.journal.JournalEntry.1XCWSB4TCgbvQu3R.JournalEntryPage.cdxRegardPage001]{Regard and its omens}</p>",
       "gm": ""
     },
     "duration": {
