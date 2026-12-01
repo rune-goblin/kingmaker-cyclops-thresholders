@@ -223,6 +223,7 @@
         "read": "Read",
         "rollTip": "Arcana DC {dc}. Success: the page settles into words. Critical success: it also wards you for 24 hours. Critical failure: the spheres notice the prying, and Regard rises by 1.",
         "sealed": "The ink here will not settle.",
+      "close": "Close the page",
         "gmShow": "GM: reveal this way",
         "gmHide": "GM: hide this way",
         "revealed": "{actor} reads the Colophon, and the ink settles into words: {way}.",

@@ -64,9 +64,9 @@ Head-and-torso crop of Foras from portrait 7: swept-back black hair and trimmed 
 
 ---
 
-# The Colophon: three miniatures
+# The Colophon: three miniatures and their sealed pages
 
-Three images illustrate the Colophon's ways out of the Codex. The Codex window shows each one as a miniature beside its revealed entry and opens it full size on a click. Until a file exists, its entry shows text alone. Save each file at the path shown.
+Three images illustrate the Colophon's ways out of the Codex. The Codex window lays them out in three columns, each with its entry below. A page of crawling ink covers each way until a reader reveals it. The reveal plays full screen: the page appears under its ink, the ink fades, and the entry settles beneath it. A click on a revealed miniature opens that full-screen page again. Until a file exists, bare vellum stands in its place. Save each file at the path shown.
 
 ## Shared style
 
@@ -91,3 +91,11 @@ The rift stands open at the top of the page as a great arch whose interlace has 
 - **File:** `assets/images/colophon/colophon-silence.webp`
 
 The Codex lies closed on a plain stone ledge at the bottom of the page, set down and alone. Its grey hide cover is bound with a cord, and no light comes from it. Above it, a robed figure walks away toward the top of the page, a finger raised to their lips. Between the figure and the book, a column of faint spirals fades upward, each spiral paler than the last, until the top of the column is bare vellum. The border is the quietest of the three: thin interlace, few beasts, and wide margins of empty vellum. In one corner, a single small spiral is still drawn on the book's cover, hinting that the murmur can wake.
+
+## 4. Sealed pages
+
+- **Files:** `assets/images/colophon/colophon-sealed-mastery.webp`, `colophon-sealed-burning.webp`, `colophon-sealed-silence.webp`
+
+Three renders of one prompt, so each way hides under a different page. Fit each to 1024×1280 so its dotted frame lines up with the miniature beneath.
+
+A page of the Codex marked by restless iron-gall ink that seems to crawl without depicting any creature. Sparse fragments of impossible writing (short rows of invented runic signs, angular wedges and cuneiform-like impressions) mix with abstract blots, near-symmetrical Rorschach shapes, looping lines, broken half-letters, tiny spirals and half-glimpsed diagrams: interrupted circles, branching construction lines and unfinished notations. The marks sit in small clusters with broad quiet gaps of pale vellum between them, and faint offset echoes and tapering smears imply motion. Nothing resolves into words, worms, insects or anatomy. A few strokes carry red lead and verdigris. The border is a thin plain frame of red-lead dots, with no gold leaf, figures, orbs or book. The window warps each page with a slow displacement filter so the ink seems to crawl.

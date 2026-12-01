@@ -6,11 +6,13 @@
   import { SECOND_DC, SECOND_SETTING, pendingSecond, postSecond, secondNote } from '../second';
   import { type Power, leanThroughTheDoor, openPage, openPageSpell, readerRank, readersPassage, usedPowers } from '../powers';
   import { rollColophon, rollLearn, rollRite, rollWatcher, statistic } from '../reading';
-  import { COLOPHON_DC, COLOPHON_SETTING, WAYS, type Way, colophonArt, readToday, revealedWays, setWay } from '../colophon';
+  import { COLOPHON_DC, COLOPHON_SETTING, WAYS, type Way, colophonArt, colophonSealedArt, readToday, revealedWays, setWay } from '../colophon';
   import { untrack } from 'svelte';
+  import { fade } from 'svelte/transition';
   import { type Layout, coverOf, setCover } from '../cover';
   import CrystalEye from './CrystalEye.svelte';
   import CodexCover from './CodexCover.svelte';
+  import { showColophonHero } from './colophonHero';
 
   let { actor, onLayout }: { actor: Actor; onLayout?: (layout: Layout) => void } = $props();
 
@@ -123,15 +125,18 @@
     doc?.sheet?.render(true);
   }
 
-  // A miniature not yet painted leaves its entry as text alone.
+  // Art not yet exported leaves bare vellum in its place.
   let unpainted = $state<Way[]>([]);
+  let inkMissing = $state<Way[]>([]);
 
-  function showMiniature(way: Way): void {
-    const { ImagePopout } = foundry.applications.apps as unknown as {
-      ImagePopout: new (options: Record<string, unknown>) => { render(force: boolean): unknown };
-    };
-    new ImagePopout({ src: colophonArt(way), window: { title: t(`colophon.ways.${way}.name`) } }).render(true);
-  }
+  // A way revealed while the book is open plays its reveal full screen; ways already revealed on opening don't.
+  let seenWays: Way[] | null = null;
+  $effect(() => {
+    const ways = view.ways;
+    const fresh = seenWays ? ways.filter((way) => !seenWays!.includes(way)) : [];
+    seenWays = ways;
+    if (fresh.length) showColophonHero(fresh[0], true);
+  });
 
   const canUse = (power: Power) => view.mastered && view.holds && actor.isOwner && !view.used.includes(power) && !busy;
 </script>
@@ -280,38 +285,47 @@
       <span class="dc">{t('dc', { dc: String(COLOPHON_DC) })}</span>
     </div>
     <p>{t('colophon.text')}</p>
+    <svg class="ink-filter" aria-hidden="true" focusable="false">
+      <filter id="kct-ink-crawl">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7">
+          <animate attributeName="baseFrequency" dur="9s" values="0.035;0.05;0.03;0.035" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" scale="7" />
+      </filter>
+    </svg>
     <ul class="ways">
       {#each WAYS as way (way)}
         {@const shown = view.ways.includes(way)}
         <li class:shown>
-          {#if isGM}
-            <button
-              type="button"
-              class="sigil"
-              aria-label={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
-              data-tooltip={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
-              disabled={busy}
-              onclick={() => run(() => setWay(way, !shown))}
-            >
-              <img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" />
-            </button>
-          {:else}
-            <span class="sigil" aria-hidden="true"><img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" /></span>
-          {/if}
+          <div class="plate">
+            {#if shown && !unpainted.includes(way)}
+              <button type="button" class="miniature" aria-label={t(`colophon.ways.${way}.name`)} onclick={() => showColophonHero(way, false)}>
+                <img src={colophonArt(way)} alt="" onerror={() => (unpainted = [...unpainted, way])} />
+              </button>
+            {/if}
+            {#if !inkMissing.includes(way)}
+              <img class="ink" src={colophonSealedArt(way)} alt="" aria-hidden="true" onerror={() => (inkMissing = [...inkMissing, way])} />
+            {/if}
+            {#if isGM}
+              <button
+                type="button"
+                class="sigil"
+                aria-label={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
+                data-tooltip={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
+                disabled={busy}
+                onclick={() => run(() => setWay(way, !shown))}
+              >
+                <img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" />
+              </button>
+            {/if}
+          </div>
           {#if shown}
-            <div class="revealed">
-              {#if !unpainted.includes(way)}
-                <button type="button" class="miniature" aria-label={t(`colophon.ways.${way}.name`)} onclick={() => showMiniature(way)}>
-                  <img src={colophonArt(way)} alt="" onerror={() => (unpainted = [...unpainted, way])} />
-                </button>
-              {/if}
-              <div>
-                <h3>{t(`colophon.ways.${way}.name`)}</h3>
-                <p>{t(`colophon.ways.${way}.text`)}</p>
-              </div>
+            <div class="caption" in:fade={{ duration: reduced ? 0 : 900, delay: reduced ? 0 : 500 }}>
+              <h3>{t(`colophon.ways.${way}.name`)}</h3>
+              <p>{t(`colophon.ways.${way}.text`)}</p>
             </div>
           {:else}
-            <div class="sealed-page">
+            <div class="caption">
               <p class="unsettled">{t('colophon.sealed')}</p>
               <button
                 type="button"
@@ -720,36 +734,96 @@
   }
 
   /* Colophon */
-  .ways li {
-    display: grid;
-    grid-template-columns: 30px 1fr;
-    gap: 0.6rem;
-    align-items: center;
-    padding: 0.35rem 0;
-    border-bottom: 1px dashed var(--rule);
+  .ink-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
   }
 
-  .revealed {
-    display: flex;
-    gap: 0.6rem;
-    align-items: flex-start;
+  .colophon {
+    container-type: inline-size;
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+
+  .ways li {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0.45rem;
+  }
+
+  /* Too narrow for three legible columns: stack the pages, each kept to a readable size. */
+  @container (max-width: 420px) {
+    .ways {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 1rem;
+    }
+
+    .ways li {
+      width: min(100%, 240px);
+    }
+  }
+
+  .plate {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: rgb(226 208 172 / 0.18);
   }
 
   .miniature {
-    flex: none;
-    width: 64px;
-    height: auto;
+    display: block;
+    width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--rule);
+    border: none;
     background: none;
     cursor: zoom-in;
   }
 
-  .miniature img {
+  .miniature img,
+  .plate .ink {
     display: block;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     border: none;
+  }
+
+  .plate .ink {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    filter: url(#kct-ink-crawl);
+    transition: opacity 1.4s ease-in;
+  }
+
+  .shown .plate .ink {
+    opacity: 0;
+  }
+
+  .plate .sigil {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    z-index: 1;
+  }
+
+  .caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-start;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--rule);
   }
 
   .ways h3 {
@@ -766,12 +840,11 @@
     opacity: 0.7;
   }
 
-  .sealed-page {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-    justify-content: space-between;
+  @media (prefers-reduced-motion: reduce) {
+    .plate .ink {
+      filter: none;
+      transition: none;
+    }
   }
 
   /* Powers */

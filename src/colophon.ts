@@ -18,6 +18,11 @@ export function colophonArt(way: Way): string {
   return `modules/${MODULE_ID}/assets/images/colophon/colophon-${way}.webp`;
 }
 
+/** Each way's page of crawling ink, which covers it until it is revealed. */
+export function colophonSealedArt(way: Way): string {
+  return `modules/${MODULE_ID}/assets/images/colophon/colophon-sealed-${way}.webp`;
+}
+
 /** The roll options a reading of one page carries, which the GM hook reads back. */
 export function colophonOptions(way: Way): string[] {
   return [OPTION, `${OPTION}-way-${way}`];
