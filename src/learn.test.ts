@@ -16,6 +16,7 @@ import {
   readLearnLink,
   readLearnRoll,
   spellbookFor,
+  waitAt,
 } from './learn';
 
 const CODEX = JSON.parse(
@@ -74,13 +75,26 @@ describe('learnDC', () => {
 });
 
 describe('failsAt', () => {
-  it('counts failures at the reader\'s current level', () => {
-    expect(failsAt({ fails: 2, level: 18 }, 18)).toBe(2);
+  const WEEK = 7 * 86_400;
+
+  it('counts failures within a week at the reader\'s current level', () => {
+    expect(failsAt({ fails: 2, level: 18, at: 1000 }, 18, 1000 + WEEK - 1)).toBe(2);
   });
 
-  it('clears them once the reader gains a level', () => {
-    expect(failsAt({ fails: 2, level: 18 }, 19)).toBe(0);
-    expect(failsAt(undefined, 18)).toBe(0);
+  it('clears them after a week of world time or a new level', () => {
+    expect(failsAt({ fails: 2, level: 18, at: 1000 }, 18, 1000 + WEEK)).toBe(0);
+    expect(failsAt({ fails: 2, level: 18, at: 1000 }, 19, 1000)).toBe(0);
+    expect(failsAt(undefined, 18, 1000)).toBe(0);
+  });
+});
+
+describe('waitAt', () => {
+  it('counts down the week after the retry also fails', () => {
+    expect(waitAt({ fails: 2, level: 18, at: 1000 }, 18, 1000 + 86_400)).toBe(6 * 86_400);
+  });
+
+  it('asks no wait while the one retry is still open', () => {
+    expect(waitAt({ fails: 1, level: 18, at: 1000 }, 18, 1000)).toBe(0);
   });
 });
 

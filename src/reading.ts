@@ -1,6 +1,6 @@
 import { MODULE_ID, WATCHER_DC } from './constants';
-import { MAX_FAILS, SPELLS, type LearnSkill, failsOf, learnDC, learnOptions } from './learn';
-import { RITE_DC, RITE_OPTIONS } from './rite';
+import { SPELLS, type LearnSkill, failsOf, learnDC, learnOptions, waitOf } from './learn';
+import { RITE_DC, RITE_OPTIONS, riteWaitText } from './rite';
 import { COLOPHON_DC, type Way, colophonOptions } from './colophon';
 import { isAwakened } from './powers';
 import { WATCHER_OPTIONS } from './cover';
@@ -14,14 +14,17 @@ export function statistic(actor: Actor, slug: string): Rollable | null {
   return (actor as unknown as { getStatistic(slug: string): Rollable | null }).getStatistic(slug);
 }
 
-/** Roll Learn a Spell at the reader's own DC: higher on their one retry, refused once that fails too. */
+/** Roll Learn a Spell at the reader's own DC: higher on their one retry, refused for a week once that fails too. */
 export async function rollLearn(actor: Actor, slug: string, skill: LearnSkill, skipDialog?: boolean): Promise<void> {
   const spell = SPELLS[slug];
-  const fails = failsOf(actor, slug);
-  if (fails >= MAX_FAILS) {
-    ui.notifications.warn(game.i18n.format(`${MODULE_ID}.learn.blocked`, { actor: actor.name ?? '', spell: spell.name }));
+  const wait = waitOf(actor, slug);
+  if (wait > 0) {
+    ui.notifications.warn(
+      game.i18n.format(`${MODULE_ID}.learn.blocked`, { actor: actor.name ?? '', spell: spell.name, wait: riteWaitText(wait) }),
+    );
     return;
   }
+  const fails = failsOf(actor, slug);
   await statistic(actor, skill)?.roll({
     ...(skipDialog === undefined ? {} : { skipDialog }),
     dc: { value: learnDC(slug, fails) },

@@ -36,19 +36,30 @@ export function materialCost(rank: Rank, outcome: Outcome): number {
   return LEARN_PRICE[rank] * MATERIALS[outcome];
 }
 
-/** A failed reader gets one retry at a higher DC; failing that too, they wait until they gain a level. */
+/**
+ * A failed reader may retry at once at a higher DC (Obsessive Reading), spending another hour per rank and ending
+ * fatigued; failing that too, they wait a week. The writhing ink is harder to follow, but never lets go for long.
+ */
 export const RETRY_STEP = 2;
 export const MAX_FAILS = 2;
+export const RETRY_WAIT = 7 * 86_400;
 
-/** A reader's failures at one spell, and the level they failed at. */
+/** A reader's failures at one spell, with the level they were and the world time when they last failed. */
 export interface Tries {
   fails: number;
   level: number;
+  at?: number;
 }
 
-/** Failures that still count: gaining a level clears them, as Learn a Spell allows a fresh try. */
-export function failsAt(tries: Tries | undefined, level: number): number {
-  return tries && tries.level >= level ? tries.fails : 0;
+/** Failures that still count: a week of world time or a new level clears them. */
+export function failsAt(tries: Tries | undefined, level: number, now: number): number {
+  if (!tries || level > tries.level || now >= (tries.at ?? 0) + RETRY_WAIT) return 0;
+  return tries.fails;
+}
+
+/** Seconds of world time until a reader who failed twice may try the spell again; 0 when they may now. */
+export function waitAt(tries: Tries | undefined, level: number, now: number): number {
+  return failsAt(tries, level, now) >= MAX_FAILS ? (tries!.at ?? 0) + RETRY_WAIT - now : 0;
 }
 
 /** Every spell in the Codex; a reader who learns them all calls the Waycarver, and masters the Codex by defeating it. */
@@ -197,12 +208,17 @@ function triesBy(actor: Actor): Record<string, Tries> {
 }
 
 export function failsOf(actor: Actor, slug: string): number {
-  return failsAt(triesBy(actor)[slug], levelOf(actor));
+  return failsAt(triesBy(actor)[slug], levelOf(actor), game.time.worldTime);
+}
+
+export function waitOf(actor: Actor, slug: string): number {
+  return waitAt(triesBy(actor)[slug], levelOf(actor), game.time.worldTime);
 }
 
 async function addFail(actor: Actor, slug: string, change: number): Promise<number> {
   const fails = Math.max(0, failsOf(actor, slug) + change);
-  await actor.setFlag(MODULE_ID as never, TRIES_FLAG as never, { ...triesBy(actor), [slug]: { fails, level: levelOf(actor) } } as never);
+  const tries: Tries = { fails, level: levelOf(actor), at: game.time.worldTime };
+  await actor.setFlag(MODULE_ID as never, TRIES_FLAG as never, { ...triesBy(actor), [slug]: tries } as never);
   return fails;
 }
 
@@ -327,6 +343,7 @@ async function compel(actor: Actor, slug: string): Promise<string | undefined> {
       `<h3>${game.i18n.format(`${MODULE_ID}.codex.learnLabel`, { spell: spell.name })}</h3>`,
       `<p>${game.i18n.format(`${MODULE_ID}.learn.retry`, { step: String(RETRY_STEP) })}</p>`,
       `<p>${checks.join(' ')}</p>`,
+      `<p><em>${game.i18n.format(`${MODULE_ID}.learn.retryCost`, { hours: String(spell.rank) })}</em></p>`,
     ].join(''),
   });
   return message?.id ?? undefined;
@@ -347,6 +364,9 @@ async function apply(actor: Actor, learn: LearnRoll): Promise<void> {
   const { regard: extra, items } = learn.outcome === 'criticalFailure' ? await glimpse(actor) : { regard: 0, items: [] };
   const learnedNow =
     learn.outcome === 'success' || learn.outcome === 'criticalSuccess' ? await recordLearned(actor, learn.slug) : { items: [] };
+  const obsessive = learn.slug in SPELLS && failsOf(actor, learn.slug) === 1;
+  // Fatigued has no value, so a hero-point reroll of the same retry leaves it as it is.
+  if (obsessive) await (actor as unknown as { increaseCondition(slug: string): Promise<unknown> }).increaseCondition('fatigued');
   // A reader with nothing left to learn feeds the gaze nothing by studying.
   const cost = finished ? 0 : studyCost(LEARN_COST[learn.rank][learn.outcome], second) + extra;
   const failed = learn.outcome === 'failure' || learn.outcome === 'criticalFailure';
@@ -359,10 +379,15 @@ async function apply(actor: Actor, learn: LearnRoll): Promise<void> {
   applied.set(actor.id!, { regard: cost, items: [...items, ...learnedNow.items], learned: learnedNow.learned, tried, retry, second });
   await addRegard(cost);
   const change = second?.change ?? 0;
-  const note =
+  const note = [
     change && !finished
-      ? ` ${game.i18n.format(`${MODULE_ID}.learn.second`, { reader: second!.reader, change: change > 0 ? `+${change}` : String(change) })}`
-      : '';
+      ? game.i18n.format(`${MODULE_ID}.learn.second`, { reader: second!.reader, change: change > 0 ? `+${change}` : String(change) })
+      : '',
+    obsessive ? game.i18n.format(`${MODULE_ID}.learn.obsessive`, { actor: actor.name ?? '' }) : '',
+  ]
+    .filter(Boolean)
+    .map((text) => ` ${text}`)
+    .join('');
   await ChatMessage.create({
     content: `${game.i18n.format(`${MODULE_ID}.learn.result`, {
       actor: actor.name ?? '',

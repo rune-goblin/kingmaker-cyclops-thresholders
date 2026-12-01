@@ -1,6 +1,6 @@
 <script lang="ts">
   import { MODULE_ID } from '../constants';
-  import { LEARN_DC, SPELLS, type LearnSkill, type Rank, MAX_FAILS, failsOf, isMaster, learnDC, learnedAll, learnedBy, setLearned, setMastery } from '../learn';
+  import { LEARN_DC, SPELLS, type LearnSkill, type Rank, failsOf, isMaster, learnDC, learnedAll, learnedBy, setLearned, setMastery, waitOf } from '../learn';
   import { MAX_REGARD, OMENS, SETTING, getRegard, holdsCodex, omenIndex } from '../regard';
   import { RITE_DC, RITE_SETTING, postRite, riteWaitNow, riteWaitText } from '../rite';
   import { SECOND_DC, SECOND_SETTING, pendingSecond, postSecond, secondNote } from '../second';
@@ -56,6 +56,7 @@
     return {
       learned,
       fails: Object.fromEntries(Object.keys(SPELLS).map((slug) => [slug, failsOf(actor, slug)])),
+      waits: Object.fromEntries(Object.keys(SPELLS).map((slug) => [slug, waitOf(actor, slug)])),
       mastered: isMaster(actor),
       finished: learnedAll(learned),
       regard,
@@ -219,9 +220,9 @@
                     type="button"
                     class="skill"
                     disabled={busy || !actor.isOwner}
-                    class:spent={view.fails[slug] >= MAX_FAILS}
-                    data-tooltip={view.fails[slug] >= MAX_FAILS
-                      ? t('learnWait')
+                    class:spent={view.waits[slug] > 0}
+                    data-tooltip={view.waits[slug] > 0
+                      ? t('learnWait', { wait: riteWaitText(view.waits[slug]) })
                       : t('learnTip', { skill: skillName(skill), dc: String(learnDC(slug, view.fails[slug])) })}
                     onclick={() => run(() => rollLearn(actor, slug, skill))}
                   >
