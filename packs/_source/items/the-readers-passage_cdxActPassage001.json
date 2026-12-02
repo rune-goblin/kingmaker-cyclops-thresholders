@@ -31,7 +31,7 @@
     },
     "category": null,
     "description": {
-      "value": "<p>While you possess the Codex, the spheres carry you. Your teleportation spells have double range and land exactly where you intend, as if you knew the destination well. The spheres take notice of your first teleportation spell each day: Regard increases by 1.</p>",
+      "value": "<p>While you possess the Codex, the spheres carry you. Your spells with the teleportation trait have double range, and any that move a creature land exactly where you intend, as if you knew the destination well. The spheres take notice of the first spell with the teleportation trait you cast each day, even one that moves no one: Regard increases by 1.</p>",
       "gm": ""
     },
     "frequency": null,

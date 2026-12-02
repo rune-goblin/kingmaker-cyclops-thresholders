@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SPELLS } from './learn';
 import { POWERS, POWER_SLUG, castableRank, isSpentPage, powerOfSlug } from './powers';
 
 const ITEMS = join(__dirname, '..', 'packs', '_source', 'items');
@@ -54,5 +55,12 @@ describe('awakened power actions', () => {
     expect(bySlug[POWER_SLUG.openPage].frequency).toEqual({ max: 1, per: 'day' });
     expect(bySlug[POWER_SLUG.lean].frequency).toEqual({ max: 1, per: 'day' });
     expect(bySlug[POWER_SLUG.passage].frequency).toBeNull();
+  });
+});
+
+describe('Lean Through the Door', () => {
+  it('boosts only the Codex\'s own spells', () => {
+    const [rule] = item('cdxLeanDoorEfct1').system.rules;
+    expect(rule.predicate).toEqual([{ or: Object.keys(SPELLS).map((slug) => `item:slug:${slug}`) }]);
   });
 });

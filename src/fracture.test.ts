@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CASTER_UUID, DAMAGE, MARKER_UUID, SPELL_SLUG, echoes, fractureCheck, isFractureCast } from './fracture';
+import { CASTER_UUID, DAMAGE, MARKER_UUID, SLOWED_ID, SPELL_SLUG, echoes, effectStart, fractureCheck, isFractureCast, slowedBy } from './fracture';
 
 const ITEMS = join(__dirname, '..', 'packs', '_source', 'items');
 const ACTORS = join(__dirname, '..', 'packs', '_source', 'actors');
@@ -51,6 +51,26 @@ describe('fractureCheck', () => {
   });
 });
 
+describe('slowedBy', () => {
+  it('slows only on a failed save, harder on a critical failure', () => {
+    expect(slowedBy('criticalSuccess')).toBe(0);
+    expect(slowedBy('success')).toBe(0);
+    expect(slowedBy('failure')).toBe(1);
+    expect(slowedBy('criticalFailure')).toBe(2);
+    expect(slowedBy(undefined)).toBe(0);
+  });
+});
+
+describe('effectStart', () => {
+  it('starts the slow in the round the creature ended its turn', () => {
+    expect(effectStart(120, 3, 3, 6)).toBe(120);
+  });
+
+  it('winds back to that round when the player rolls after the round turns over', () => {
+    expect(effectStart(126, 4, 3, 6)).toBe(120);
+  });
+});
+
 describe('Temporal Fracture items', () => {
   it('deals the damage the spell describes', () => {
     const spell = read('the-hours-unbound_3XBb9RtCq9Wihewn.json');
@@ -66,6 +86,12 @@ describe('Temporal Fracture items', () => {
     expect(CASTER_UUID.endsWith(caster._id)).toBe(true);
     expect(aura).toMatchObject({ key: 'Aura', radius: spell.system.area.value, effects: [{ uuid: MARKER_UUID, affects: 'enemies' }] });
     expect(caster.system.duration).toMatchObject({ value: 1, unit: 'minutes', sustained: spell.system.duration.sustained });
+  });
+
+  it('slows a failed save until the end of the creature\'s next turn', () => {
+    const slowed = read(`effect-temporal-fracture-slowed_${SLOWED_ID}.json`);
+    expect(slowed.system.duration).toMatchObject({ value: 1, unit: 'rounds', expiry: 'turn-end' });
+    expect(slowed.system.rules[0]).toMatchObject({ key: 'GrantItem', alterations: [{ property: 'badge-value' }] });
   });
 });
 

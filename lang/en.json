@@ -201,17 +201,18 @@
         "button": "Open the Page",
         "today": "Open to {spell} until you cast it.",
         "noRank": "You need 9th-rank spell slots to open a page.",
+        "choose": "Open the Codex to",
         "chat": "{actor} opens the Codex to {spell}. The spheres take notice."
       },
       "lean": {
         "name": "Lean Through the Door",
-        "text": "If your next action casts the open spell, it gains a +1 status bonus to its DC and spell attack, and each creature that fails its save is also stupefied 1 for 1 round.",
+        "text": "If your next action casts one of the Codex's spells, it gains a +1 status bonus to its DC and spell attack, and each creature that fails its save is also stupefied 1 for 1 round.",
         "button": "Lean Through the Door",
         "chat": "{actor} leans through the door the Codex opens. The spheres take notice."
       },
       "passage": {
         "name": "The Reader's Passage",
-        "text": "While you possess the Codex, your teleportation spells have double range and land exactly where you intend. Your first each day draws the spheres' notice.",
+        "text": "While you possess the Codex, your spells with the teleportation trait have double range, and any that move a creature land exactly where you intend. The first you cast each day draws the spheres' notice, even one that moves no one.",
         "done": "The spheres noticed your passage today.",
         "chat": "The spheres carry {actor} through. The spheres take notice."
       },
@@ -281,9 +282,14 @@
     "fracture": {
       "title": "Temporal Fracture",
       "ends": "{target} ends its turn in the fracture.",
-      "failure": "<strong>Failure</strong> {slowed} for 1 round.",
-      "criticalFailure": "<strong>Critical Failure</strong> Double damage and {slowed} for 1 round.",
+      "save": "Basic Will save against DC {dc}.",
+      "criticalSuccess": "<strong>Critical Success</strong> Unaffected.",
+      "success": "<strong>Success</strong> Half damage.",
+      "failure": "<strong>Failure</strong> Full damage and {slowed} until the end of its next turn.",
+      "criticalFailure": "<strong>Critical Failure</strong> Double damage and {slowed} until the end of its next turn.",
       "slowed": "Slowed {value}",
+      "rollDamage": "Roll 6d6 void damage",
+      "rollSave": "Roll Will save (DC {dc})",
       "echo": "{actor} cast Temporal Fracture: Regard +1, now {regard}."
     },
     "rift": {

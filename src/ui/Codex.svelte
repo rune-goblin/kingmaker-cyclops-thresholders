@@ -91,9 +91,11 @@
 
   $effect(() => onLayout?.(shown));
 
-  const choices = $derived(Object.entries(SPELLS).filter(([, spell]) => spell.rank <= view.rank));
+  // Every spell shows; those above the reader's highest slot stay greyed out.
+  const choices = Object.entries(SPELLS);
   let choice = $state('');
-  const chosen = $derived(choices.some(([slug]) => slug === choice) ? choice : (choices[0]?.[0] ?? ''));
+  const castable = (slug: string) => SPELLS[slug].rank <= view.rank;
+  const chosen = $derived(choice && castable(choice) ? choice : (choices.find(([slug]) => castable(slug))?.[0] ?? ''));
 
   let busy = $state(false);
   async function run(action: () => Promise<void>): Promise<void> {
@@ -299,16 +301,15 @@
         <p>{t('openPage.text')}</p>
         {#if view.opened}
           <p class="opened">{t('openPage.today', { spell: view.opened })}</p>
-        {:else if !choices.length}
-          <p class="warn">{t('openPage.noRank')}</p>
         {:else}
+          {#if !chosen}<p class="warn">{t('openPage.noRank')}</p>{/if}
           <div class="row">
-            <select bind:value={() => chosen, (v) => (choice = v)} disabled={!canUse('openPage')}>
+            <select bind:value={() => chosen, (v) => (choice = v)} disabled={!canUse('openPage') || !chosen}>
               {#each choices as [slug, spell] (slug)}
-                <option value={slug}>{spell.name} ({t('rank', { rank: String(spell.rank) })})</option>
+                <option value={slug} disabled={!castable(slug)}>{spell.name} ({t('rank', { rank: String(spell.rank) })})</option>
               {/each}
             </select>
-            <button type="button" class="act" disabled={!canUse('openPage')} onclick={() => run(() => openPage(actor, chosen))}>
+            <button type="button" class="act" disabled={!canUse('openPage') || !chosen} onclick={() => run(() => openPage(actor, chosen))}>
               {t('openPage.button')}
             </button>
           </div>
@@ -950,16 +951,24 @@
     margin-top: 0.4rem;
   }
 
+  /* The native arrow hugs the edge; a drawn chevron sits as far in from the right as the text does from the left. */
   select {
     flex: 1;
     min-width: 0;
     height: auto;
-    padding: 0.2rem 0.4rem;
+    padding: 0.2rem calc(0.5rem + 0.75rem + 0.4rem) 0.2rem 0.5rem;
     border: 1px solid var(--rule);
     border-radius: 4px;
-    background: var(--ink);
+    background: var(--ink)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e4dccd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat right 0.5rem center / 0.75rem 0.5rem;
     color: var(--bone);
     font-family: inherit;
+    appearance: none;
+  }
+
+  option:disabled {
+    color: var(--faded);
   }
 
   .act {

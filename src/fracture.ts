@@ -1,5 +1,6 @@
 import { MODULE_ID } from './constants';
 import { effectSource } from './glimpse';
+import { statistic } from './reading';
 import { type Gate, addRegard, getGate, getRegard, partyActors } from './regard';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
@@ -9,6 +10,7 @@ export const CASTER_UUID = `Compendium.${ITEM_PACK}.Item.${CASTER_ID}`;
 export const MARKER_UUID = `Compendium.${ITEM_PACK}.Item.tmpFrctrInside01`;
 export const DAMAGE = '6d6[void]';
 const SLOWED = 'Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3';
+export const SLOWED_ID = 'tmpFrctrSlowed01';
 const CAST_OPTION = 'origin:action:slug:cast-a-spell';
 
 interface OriginFlag {
@@ -97,6 +99,54 @@ async function echo(message: ChatMessage): Promise<void> {
   });
 }
 
+type Degree = 'criticalFailure' | 'failure' | 'success' | 'criticalSuccess';
+
+export function slowedBy(outcome: Degree | undefined): number {
+  return outcome === 'criticalFailure' ? 2 : outcome === 'failure' ? 1 : 0;
+}
+
+/** World time of the round the creature ended its turn in, so its slow lasts through its own next turn. */
+export function effectStart(worldTime: number, round: number, endedRound: number, roundTime: number): number {
+  return worldTime - Math.max(0, round - endedRound) * roundTime;
+}
+
+interface CardFlag {
+  target: string;
+  dc: number;
+  round: number;
+  initiative: number | null;
+  spell: string | null;
+  rolled?: boolean;
+  saved?: boolean;
+  slowed?: { outcome: Degree; effect: string | null };
+}
+
+interface FractureFlags {
+  fracture?: CardFlag;
+  fractureDamage?: { card: string };
+  fractureSave?: string;
+}
+
+const TOOLBELT = 'pf2e-toolbelt';
+const OPTIONS = ['damaging-effect', 'area-effect', 'item:trait:aura', 'item:trait:unholy', 'item:trait:void'];
+
+const t = (key: string, data: Record<string, string> = {}) => game.i18n.format(`${MODULE_ID}.fracture.${key}`, data);
+const slowedLink = (value: number) => `@UUID[${SLOWED}]{${t('slowed', { value: String(value) })}}`;
+
+function flagsOf(message: ChatMessage): FractureFlags {
+  return (message.flags as Record<string, FractureFlags | undefined>)[MODULE_ID] ?? {};
+}
+
+function cardOf(message: ChatMessage): CardFlag | undefined {
+  return flagsOf(message).fracture;
+}
+
+/** Toolbelt's Target Helper puts its own save button on the damage card. */
+function toolbeltSaves(): boolean {
+  const toolbelt = (game as { toolbelt?: { getToolSetting?(tool: string, key: string): unknown } }).toolbelt;
+  return !!game.modules.get(TOOLBELT)?.active && !!toolbelt?.getToolSetting?.('targetHelper', 'enabled');
+}
+
 async function postCard(combatant: Combatant, marker: EffectView): Promise<void> {
   const actor = combatant.actor!;
   const caster = marker.flags.pf2e?.aura?.origin ? (fromUuidSync(marker.flags.pf2e.aura.origin) as Actor | null) : null;
@@ -106,20 +156,144 @@ async function postCard(combatant: Combatant, marker: EffectView): Promise<void>
     await marker.delete();
     return;
   }
-  const t = (key: string, data: Record<string, string> = {}) => game.i18n.format(`${MODULE_ID}.fracture.${key}`, data);
-  const slowed = (value: number) => `@UUID[${SLOWED}]{${t('slowed', { value: String(value) })}}`;
   const casterToken = aura.system.context?.origin?.token;
-  const content = [
-    `<p>${t('ends', { target: combatant.name ?? actor.name ?? '' })}</p>`,
-    `<p>${fractureCheck(spellDC(caster, aura))} @Damage[${DAMAGE}|options:area-effect]</p>`,
-    `<p>${t('failure', { slowed: slowed(1) })}<br>${t('criticalFailure', { slowed: slowed(2) })}</p>`,
-  ].join('');
+  const dc = spellDC(caster, aura);
+  const ends = `<p>${t('ends', { target: combatant.name ?? actor.name ?? '' })}</p>`;
+  const outcomes = [t('criticalSuccess'), t('success'), t('failure', { slowed: slowedLink(1) }), t('criticalFailure', { slowed: slowedLink(2) })];
+  // Without a DC the GM resolves the save by hand from inline rolls.
+  const check = dc === null ? `${fractureCheck(null)} @Damage[${DAMAGE}|options:area-effect]` : t('save', { dc: String(dc) });
+  const flag: CardFlag | null =
+    dc === null
+      ? null
+      : {
+          target: combatant.token?.uuid ?? actor.uuid,
+          dc,
+          round: (combatant.flags as { pf2e?: { roundOfLastTurnEnd?: number } }).pf2e?.roundOfLastTurnEnd ?? combatant.combat?.round ?? 0,
+          initiative: combatant.initiative,
+          spell: aura.system.context?.origin?.item ?? null,
+        };
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: caster, token: casterToken ? (fromUuidSync(casterToken) as TokenDocument | null) : null }),
     flavor: `<h4 class="action">${t('title')}</h4>`,
-    content,
+    content: `${ends}<p>${check}</p><p>${outcomes.join('<br>')}</p>`,
     whisper: combatant.hidden || combatant.token?.hidden ? gmIds() : [],
+    ...(flag ? { flags: { [MODULE_ID]: { fracture: flag } } } : {}),
   });
+}
+
+/**
+ * A plain pf2e damage roll. The Toolbelt flags name the creature for its Target Helper, which would otherwise take the
+ * roller's own targets; without Toolbelt they sit unread.
+ */
+async function rollDamage(card: ChatMessage, flag: CardFlag): Promise<void> {
+  const DamageRoll = CONFIG.Dice.rolls.find((r) => r.name === 'DamageRoll');
+  if (!DamageRoll) throw new Error('pf2e DamageRoll missing');
+  const roll = await new DamageRoll(DAMAGE).evaluate();
+  await roll.toMessage({
+    speaker: card.speaker,
+    flavor: `<h4 class="action">${t('title')}</h4>`,
+    whisper: card.whisper,
+    flags: {
+      [MODULE_ID]: { fractureDamage: { card: card.id } },
+      [TOOLBELT]: {
+        targetHelper: {
+          type: 'damage',
+          targets: [flag.target],
+          author: ChatMessage.getSpeakerActor(card.speaker)?.uuid ?? null,
+          item: flag.spell,
+          options: OPTIONS,
+          traits: ['aura', 'unholy', 'void'],
+          saveVariants: { null: { basic: true, dc: flag.dc, statistic: 'will' } },
+        },
+      },
+    },
+  } as never);
+}
+
+/** The creature's owner rolls its save: the GM for a monster, the player for a PC caught in an enemy's fracture. */
+async function rollSave(card: ChatMessage, flag: CardFlag): Promise<void> {
+  const token = fromUuidSync(flag.target) as TokenDocument | null;
+  const target = token?.actor;
+  if (!target) return;
+  const spell = flag.spell ? await fromUuid(flag.spell) : null;
+  await statistic(target, 'will')?.roll({
+    dc: { value: flag.dc },
+    token,
+    item: spell,
+    origin: ChatMessage.getSpeakerActor(card.speaker),
+    extraRollOptions: OPTIONS,
+    callback: async (_roll: unknown, _outcome: unknown, message: ChatMessage) => {
+      await message.update({ [`flags.${MODULE_ID}.fractureSave`]: card.id } as never);
+    },
+  });
+}
+
+type ToolbeltFlags = Record<string, { targetHelper?: { saveVariants?: Record<string, { saves?: Record<string, { success?: Degree }> }> } } | undefined>;
+
+/** The save result a message carries for its card: Toolbelt's record on a damage card, or pf2e's on a save roll. */
+function outcomeOf(message: ChatMessage, card: CardFlag): Degree | undefined {
+  if (flagsOf(message).fractureSave) {
+    return (message.flags as { pf2e?: { context?: { outcome?: Degree | null } } }).pf2e?.context?.outcome ?? undefined;
+  }
+  const token = fromUuidSync(card.target) as TokenDocument | null;
+  return token ? (message.flags as ToolbeltFlags)[TOOLBELT]?.targetHelper?.saveVariants?.null?.saves?.[token.id!]?.success : undefined;
+}
+
+/** Slow the creature by its save; a reroll swaps the slow for the new result. */
+async function settle(card: ChatMessage, outcome: Degree): Promise<void> {
+  const flag = cardOf(card);
+  if (!flag || flag.slowed?.outcome === outcome) return;
+  const target = (fromUuidSync(flag.target) as TokenDocument | null)?.actor;
+  if (!target) return;
+  const old = flag.slowed?.effect ? target.items.get(flag.slowed.effect) : null;
+  if (old) await old.delete();
+  const value = slowedBy(outcome);
+  const effect = value > 0 ? await slow(target, value, flag, ChatMessage.getSpeakerActor(card.speaker)) : null;
+  await card.update({ [`flags.${MODULE_ID}.fracture`]: { saved: true, slowed: { outcome, effect: effect?.id ?? null } } } as never);
+}
+
+async function slow(target: Actor, value: number, flag: CardFlag, caster: Actor | null): Promise<Item | null> {
+  const source = (await effectSource(SLOWED_ID)) as { system: { rules: { alterations: { value: number }[] }[]; context?: unknown } };
+  source.system.rules[0].alterations[0].value = value;
+  source.system.context = {
+    origin: { actor: caster?.uuid ?? null, token: null, item: flag.spell, spellcasting: null, rollOptions: [] },
+    target: null,
+    roll: null,
+  };
+  const [effect] = (await target.createEmbeddedDocuments('Item', [source] as never)) as unknown as Item[];
+  const combat = game.combat;
+  // pf2e starts the clock on the caster's initiative; the slow runs to the end of the target's own next turn.
+  await effect?.update({
+    'system.start': {
+      value: effectStart(game.time.worldTime, combat?.round ?? flag.round, flag.round, CONFIG.time.roundTime),
+      initiative: flag.initiative,
+    },
+  } as never);
+  return effect ?? null;
+}
+
+function cardButton(label: string, onClick: () => Promise<void>): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    onClick().catch((error: unknown) => console.error(`${MODULE_ID} | Temporal Fracture roll failed`, error));
+  });
+  return button;
+}
+
+function addButtons(message: ChatMessage, html: HTMLElement): void {
+  const flag = cardOf(message);
+  if (!flag) return;
+  const content = html.querySelector('.message-content');
+  if (!flag.rolled && (game.user.isGM || ChatMessage.getSpeakerActor(message.speaker)?.isOwner)) {
+    content?.append(cardButton(t('rollDamage'), () => rollDamage(message, flag)));
+  }
+  const target = (fromUuidSync(flag.target) as TokenDocument | null)?.actor;
+  if (!flag.saved && !toolbeltSaves() && target?.isOwner) {
+    content?.append(cardButton(t('rollSave', { dc: String(flag.dc) }), () => rollSave(message, flag)));
+  }
 }
 
 export function registerFracture(): void {
@@ -136,6 +310,29 @@ export function registerFracture(): void {
     if (!game.users.activeGM?.isSelf || !combatant.actor) return;
     const marker = effects(combatant.actor).find((e) => e.sourceId === MARKER_UUID);
     if (!marker) return;
-    postCard(combatant, marker).catch((error: unknown) => console.error(`${MODULE_ID} | Temporal Fracture save failed`, error));
+    postCard(combatant, marker).catch((error: unknown) => console.error(`${MODULE_ID} | Temporal Fracture card failed`, error));
   }) as never);
+
+  // Toolbelt updates its damage card several times per save; one pass per card keeps the slow from doubling.
+  const settling = new Map<string, Promise<void>>();
+  const follow = (message: ChatMessage) => {
+    const { fractureDamage, fractureSave } = flagsOf(message);
+    const cardId = fractureSave ?? fractureDamage?.card;
+    if (!game.users.activeGM?.isSelf || !cardId) return;
+    const next = (settling.get(cardId) ?? Promise.resolve())
+      .then(async () => {
+        const card = game.messages.get(cardId);
+        const flag = card ? cardOf(card) : undefined;
+        if (!card || !flag) return;
+        if (fractureDamage && !flag.rolled) await card.update({ [`flags.${MODULE_ID}.fracture.rolled`]: true } as never);
+        const outcome = outcomeOf(message, flag);
+        if (outcome) await settle(card, outcome);
+      })
+      .catch((error: unknown) => console.error(`${MODULE_ID} | Temporal Fracture save failed`, error));
+    settling.set(cardId, next);
+  };
+  Hooks.on('createChatMessage', follow as never);
+  Hooks.on('updateChatMessage', follow as never);
+
+  Hooks.on('renderChatMessageHTML', addButtons as never);
 }

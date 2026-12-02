@@ -1,0 +1,73 @@
+{
+  "_id": "tmpFrctrSlowed01",
+  "_key": "!items!tmpFrctrSlowed01",
+  "name": "Effect: Temporal Fracture (Slowed)",
+  "type": "effect",
+  "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxEfFctS0Gl1mps",
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "badge": null,
+    "description": {
+      "value": "<p>A @UUID[Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn]{Temporal Fracture} drags you between moments. You are slowed until the end of your next turn.</p>",
+      "gm": ""
+    },
+    "duration": {
+      "expiry": "turn-end",
+      "sustained": false,
+      "unit": "rounds",
+      "value": 1
+    },
+    "level": {
+      "value": 9
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3",
+        "inMemoryOnly": true,
+        "alterations": [
+          {
+            "mode": "override",
+            "property": "badge-value",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "slug": "effect-temporal-fracture-slowed",
+    "start": {
+      "initiative": null,
+      "value": 0
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    },
+    "unidentified": false
+  }
+}

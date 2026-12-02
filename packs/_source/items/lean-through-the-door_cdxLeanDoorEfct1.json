@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>You lean through the door the Codex opens. If your next action casts the open spell, it gains a +1 status bonus to its DC and spell attack modifier, and each creature that fails a save against it is also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round.</p>",
+      "value": "<p>You lean through the door the Codex opens. If your next action casts one of the Codex's spells, it gains a +1 status bonus to its DC and spell attack modifier, and each creature that fails a save against it is also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round.</p>",
       "gm": ""
     },
     "duration": {
@@ -51,7 +51,19 @@
         ],
         "type": "status",
         "value": 1,
-        "label": "Lean Through the Door"
+        "label": "Lean Through the Door",
+        "predicate": [
+          {
+            "or": [
+              "item:slug:dimensional-excision",
+              "item:slug:phantasmagoria",
+              "item:slug:power-word-kill",
+              "item:slug:the-hours-unbound",
+              "item:slug:freeze-time",
+              "item:slug:gate"
+            ]
+          }
+        ]
       }
     ],
     "slug": "effect-lean-through-the-door",

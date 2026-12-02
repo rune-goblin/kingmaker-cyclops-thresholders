@@ -6,6 +6,7 @@ import { isTeleportCast } from './thinning';
 const ITEM_PACK = `${MODULE_ID}.items`;
 const USED_FLAG = 'codexUsed';
 const ENTRY_FLAG = 'openPage';
+const SPENT_FLAG = 'pageSpent';
 const LEAN_ID = 'cdxLeanDoorEfct1';
 const CODEX_IMG = `modules/${MODULE_ID}/assets/icons/codex-of-the-coterminous-gate.webp`;
 
@@ -96,7 +97,10 @@ function openPageEntry(actor: Actor): ItemDoc | undefined {
 export function openPageSpell(actor: Actor): string | null {
   const entry = openPageEntry(actor);
   if (!entry) return null;
-  return itemsOf(actor).find((i) => i.type === 'spell' && i.system.location?.value === entry.id)?.name ?? null;
+  return (
+    itemsOf(actor).find((i) => i.type === 'spell' && i.system.location?.value === entry.id && !i.getFlag(MODULE_ID, SPENT_FLAG))
+      ?.name ?? null
+  );
 }
 
 async function markUsed(actor: Actor, power: Power): Promise<void> {
@@ -153,6 +157,45 @@ export async function openPage(actor: Actor, slug: string): Promise<void> {
   await announce(actor, 'openPage', { spell: spell.name });
 }
 
+/**
+ * The Open Page used from the character sheet: a dialog lists every Codex spell, greying out those above the
+ * reader's highest slot, and the chosen one opens as the window's button would open it.
+ */
+export async function promptOpenPage(actor: Actor): Promise<void> {
+  const t = (key: string, data?: Record<string, string>) =>
+    data ? game.i18n.format(`${MODULE_ID}.codex.${key}`, data) : game.i18n.localize(`${MODULE_ID}.codex.${key}`);
+  const opened = openPageSpell(actor);
+  if (opened) {
+    ui.notifications.info(t('openPage.today', { spell: opened }));
+    return;
+  }
+  const rank = readerRank(actor);
+  const spells = Object.entries(SPELLS);
+  if (!spells.some(([, spell]) => spell.rank <= rank)) {
+    ui.notifications.warn(t('openPage.noRank'));
+    return;
+  }
+  const first = spells.find(([, spell]) => spell.rank <= rank)![0];
+  const options = spells
+    .map(([slug, spell]) => {
+      const attrs = [spell.rank > rank ? 'disabled' : '', slug === first ? 'selected' : ''].filter(Boolean).join(' ');
+      return `<option value="${slug}" ${attrs}>${spell.name} (${t('rank', { rank: String(spell.rank) })})</option>`;
+    })
+    .join('');
+  const slug = await foundry.applications.api.DialogV2.prompt({
+    window: { title: t('openPage.name'), icon: 'fa-solid fa-book-open' },
+    content: `<p>${t('openPage.text')}</p><div class="form-group"><label>${t('openPage.choose')}</label><select name="spell">${options}</select></div>`,
+    ok: {
+      label: t('openPage.button'),
+      icon: 'fa-solid fa-book-open',
+      callback: (_event: Event, button: HTMLButtonElement) =>
+        (button.form?.elements.namedItem('spell') as HTMLSelectElement | null)?.value ?? '',
+    },
+    rejectClose: false,
+  });
+  if (typeof slug === 'string' && slug in SPELLS) await openPage(actor, slug);
+}
+
 interface SpellUse {
   type: string;
   system: { location?: { value?: string | null; uses?: { value?: number } } };
@@ -165,11 +208,11 @@ export function isSpentPage(item: SpellUse, entryId: string | undefined): boolea
   );
 }
 
-async function clearOpenPage(actor: Actor): Promise<void> {
+async function clearOpenPage(actor: Actor, { spentOnly = false } = {}): Promise<void> {
   const entry = openPageEntry(actor);
   if (!entry) return;
   const spells = itemsOf(actor)
-    .filter((i) => i.type === 'spell' && i.system.location?.value === entry.id)
+    .filter((i) => i.type === 'spell' && i.system.location?.value === entry.id && (!spentOnly || i.getFlag(MODULE_ID, SPENT_FLAG)))
     .map((i) => i.id);
   if (spells.length) await actor.deleteEmbeddedDocuments('Item', spells);
 }
@@ -247,17 +290,25 @@ export function registerPowers(): void {
     actor
       .unsetFlag(MODULE_ID as never, USED_FLAG as never)
       .catch((error: unknown) => console.error(`${MODULE_ID} | Codex daily reset failed`, error));
+    clearOpenPage(actor, { spentOnly: true }).catch((error: unknown) =>
+      console.error(`${MODULE_ID} | Clearing the spent page failed`, error),
+    );
     if (isMaster(actor) && POWERS.some((p) => !powerItem(actor, p))) {
       renewAwakening(actor).catch((error: unknown) => console.error(`${MODULE_ID} | Restoring Codex powers failed`, error));
     }
   }) as never);
 
-  // pf2e refills innate uses at every rest, so the spent spell leaves the entry rather than coming back.
-  Hooks.on('updateItem', ((item: SpellUse & { id: string; parent?: unknown }, _changes: unknown, _options: unknown, userId: string) => {
+  // The cast spell's chat card resolves its save and damage from the item, so the spent page stays on the sheet
+  // until the next rest. pf2e refills innate uses before its rest hook runs, so the flag remembers it was spent.
+  Hooks.on('updateItem', ((
+    item: SpellUse & { parent?: unknown; getFlag(scope: string, key: string): unknown; setFlag(scope: string, key: string, value: unknown): Promise<unknown> },
+    _changes: unknown,
+    _options: unknown,
+    userId: string,
+  ) => {
     const actor = item.parent;
     if (userId !== game.user.id || !(actor instanceof Actor) || !isSpentPage(item, openPageEntry(actor)?.id)) return;
-    actor
-      .deleteEmbeddedDocuments('Item', [item.id])
-      .catch((error: unknown) => console.error(`${MODULE_ID} | Closing the open page failed`, error));
+    if (item.getFlag(MODULE_ID, SPENT_FLAG)) return;
+    item.setFlag(MODULE_ID, SPENT_FLAG, true).catch((error: unknown) => console.error(`${MODULE_ID} | Closing the open page failed`, error));
   }) as never);
 }

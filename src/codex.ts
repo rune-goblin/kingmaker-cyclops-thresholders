@@ -1,7 +1,7 @@
 import { MODULE_ID } from './constants';
 import { isCodex, type ItemView } from './regard';
 import { readLearnLink } from './learn';
-import { canUsePower, powerOfSlug, setPowerUses } from './powers';
+import { canUsePower, powerOfSlug, promptOpenPage, setPowerUses } from './powers';
 import { rollLearn, rollWatcher } from './reading';
 import { CodexApp } from './ui/CodexApp';
 
@@ -173,11 +173,15 @@ export function registerOpenPageAction(): void {
     if (item?.type !== 'action' || powerOfSlug(item.slug) !== 'openPage') return;
     const actor = ChatMessage.getSpeakerActor(message.speaker);
     if (!actor) return;
-    // pf2e spent the use before posting, but the page is only open once the reader picks a spell in the window.
-    if (canUsePower(actor, 'openPage')) {
-      setPowerUses(actor, 'openPage', 1).catch((error: unknown) => console.error(`${MODULE_ID} | Open Page refund failed`, error));
+    // A reader who can't use the power sees why in the window.
+    if (!canUsePower(actor, 'openPage')) {
+      CodexApp.open(actor);
+      return;
     }
-    CodexApp.open(actor);
+    // pf2e spent the use before posting, but the page only opens once the reader picks a spell.
+    setPowerUses(actor, 'openPage', 1)
+      .then(() => promptOpenPage(actor))
+      .catch((error: unknown) => console.error(`${MODULE_ID} | Open Page failed`, error));
   }) as never);
 }
 

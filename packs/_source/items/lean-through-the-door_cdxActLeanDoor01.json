@@ -31,7 +31,7 @@
     },
     "category": null,
     "description": {
-      "value": "<p><strong>Frequency</strong> once per day; <strong>Requirements</strong> you possess the Codex</p><hr /><p><strong>Effect</strong> If your next action casts the spell the Codex is open to, the spell gains a +1 status bonus to its DC and spell attack modifier, and each creature that fails a save against it is also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round. The spheres take notice: Regard increases by 1.</p>",
+      "value": "<p><strong>Frequency</strong> once per day; <strong>Requirements</strong> you possess the Codex</p><hr /><p><strong>Effect</strong> If your next action casts one of the Codex's spells, the spell gains a +1 status bonus to its DC and spell attack modifier, and each creature that fails a save against it is also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 round. The spheres take notice: Regard increases by 1.</p>",
       "gm": ""
     },
     "frequency": {
