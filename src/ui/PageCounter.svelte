@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { MODULE_ID } from '../constants';
   import { PAGES, PAGES_SETTING, type PageState, pageState, setPagesDestroyed, setPagesShown } from '../pages';
   import { PageFire } from './pageFire';
@@ -28,7 +29,13 @@
 
   $effect(() => {
     if (!stage || reduced) return;
-    fire = new PageFire(stage);
+    try {
+      fire = new PageFire(stage);
+    } catch (error) {
+      // No WebGL context to spare: the CSS flash still marks each fallen page.
+      console.warn(`${MODULE_ID} | Page fire unavailable`, error);
+      return;
+    }
     return () => {
       fire?.destroy();
       fire = undefined;
@@ -54,8 +61,9 @@
         const burn = { id: nextBurn++, page, flash: `--fx: ${rand(40, 60)}%; --fy: ${rand(48, 64)}%; --time: ${Math.round(rand(600, 800))}ms` };
         burns = [...burns.filter((b) => b.page !== page), burn];
         setTimeout(() => (burns = burns.filter((b) => b.id !== burn.id)), BURN_MS);
-        ignite(page);
       }
+      // A fall can also reveal the counter, so the canvas and its fire mount only after this update.
+      void tick().then(() => fell.forEach(ignite));
     };
     const ids = (['createSetting', 'updateSetting'] as const).map((hook) => [hook, Hooks.on(hook as never, onSetting as never)] as const);
     return () => ids.forEach(([hook, id]) => Hooks.off(hook as never, id as never));

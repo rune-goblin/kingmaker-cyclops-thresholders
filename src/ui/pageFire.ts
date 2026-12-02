@@ -15,7 +15,9 @@ export interface PageBox {
   height: number;
 }
 
+let dot: PixiNS.Texture | undefined;
 function softDot(): PixiNS.Texture {
+  if (dot) return dot;
   const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
@@ -26,41 +28,67 @@ function softDot(): PixiNS.Texture {
   glow.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, size, size);
-  return pixi().Texture.from(canvas);
+  return (dot = pixi().Texture.from(canvas));
 }
+
+// The licking flame sprites are optional; the particle fire stands without them.
+let flames: Promise<PixiNS.Texture[]> | undefined;
+const loadFlames = () =>
+  (flames ??= Promise.allSettled(FLAMES.map((url) => pixi().Assets.load<PixiNS.Texture>(url))).then((results) =>
+    results.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : [])),
+  ));
 
 const ramp = <T>(...stops: [T, number][]) => ({ list: stops.map(([value, time]) => ({ value, time })) });
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** A transparent Pixi stage over the page counter, where each falling page burns with its own particle fire. */
 export class PageFire {
   #app: PixiNS.Application;
-  #dot: PixiNS.Texture;
-  #tongues: PixiNS.Texture[] = [];
   #resize: ResizeObserver;
+  #emitters = new Set<Particles.Emitter>();
+  #timers = new Set<number>();
+  #burning = 0;
+  #destroyed = false;
 
   constructor(view: HTMLCanvasElement) {
-    const PIXI = pixi();
-    this.#app = new PIXI.Application({
+    // The ticker runs only while a page burns, so an idle counter costs no frames.
+    // CSS owns the canvas's display size; autoDensity would pin it in px and stop it tracking the counter.
+    this.#app = new (pixi().Application)({
       view,
       backgroundAlpha: 0,
       antialias: true,
-      autoDensity: true,
+      autoStart: false,
       resolution: window.devicePixelRatio || 1,
       width: view.clientWidth || 1,
       height: view.clientHeight || 1,
     });
-    this.#dot = softDot();
-    this.#resize = new ResizeObserver(() => this.#app.renderer.resize(view.clientWidth || 1, view.clientHeight || 1));
+    this.#app.ticker.add(() => {
+      const delta = this.#app.ticker.elapsedMS / 1000;
+      for (const emitter of this.#emitters) emitter.update(delta);
+    });
+    this.#resize = new ResizeObserver(() => {
+      this.#app.renderer.resize(view.clientWidth || 1, view.clientHeight || 1);
+      if (!this.#burning) this.#app.render();
+    });
     this.#resize.observe(view);
-    // The licking flame sprites are optional; the particle fire stands without them.
-    Promise.allSettled(FLAMES.map((url) => PIXI.Assets.load<PixiNS.Texture>(url))).then((results) => {
-      this.#tongues = results.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
+    void loadFlames();
+  }
+
+  #later(fn: () => void, ms: number): void {
+    const id = window.setTimeout(() => {
+      this.#timers.delete(id);
+      fn();
+    }, ms);
+    this.#timers.add(id);
+  }
+
+  /** Burn the page in this box, measured in the stage's own pixels. Waits for the flame sprites on the first burn. */
+  burn(box: PageBox): void {
+    void loadFlames().then((tongues) => {
+      if (!this.#destroyed) this.#ignite(box, tongues);
     });
   }
 
-  /** Burn the page in this box, measured in the stage's own pixels. */
-  burn(box: PageBox): void {
+  #ignite(box: PageBox, tongues: PixiNS.Texture[]): void {
     const PIXI = pixi();
     const pace = rand(0.85, 1.2);
     const base = { x: box.x + box.width / 2, y: box.y + box.height * rand(0.78, 0.9) };
@@ -68,15 +96,17 @@ export class PageFire {
     const layer = new PIXI.Container();
     this.#app.stage.addChild(layer);
     const emitters: Particles.Emitter[] = [];
+    this.#burning++;
+    this.#app.ticker.start();
     const add = (config: Particles.EmitterConfigV3, delay = 0) => {
       const start = () => {
         if (layer.destroyed) return;
         const emitter = new PIXI.particles.Emitter(layer, { ...config, pos: base });
-        emitter.autoUpdate = true;
         emitters.push(emitter);
-        emitter.playOnce();
+        this.#emitters.add(emitter);
+        emitter.emit = true;
       };
-      if (delay) setTimeout(start, delay * pace);
+      if (delay) this.#later(start, delay * pace);
       else start();
     };
 
@@ -94,12 +124,12 @@ export class PageFire {
         { type: 'rotationStatic', config: { min: 255, max: 285 } },
         { type: 'moveAcceleration', config: { accel: { x: rand(-20, 20), y: -170 }, minStart: 25, maxStart: 70, rotate: false } },
         { type: 'blendMode', config: { blendMode: 'add' } },
-        { type: 'textureSingle', config: { texture: this.#dot } },
+        { type: 'textureSingle', config: { texture: softDot() } },
         { type: 'spawnShape', config: { type: 'rect', data: { x: -spread / 2, y: -4, w: spread, h: 8 } } },
       ],
     });
 
-    if (this.#tongues.length) {
+    if (tongues.length) {
       add(
         {
           lifetime: { min: 0.35 * pace, max: 0.6 * pace },
@@ -113,7 +143,7 @@ export class PageFire {
             { type: 'scale', config: { scale: ramp([0.1, 0], [0.2, 0.4], [0.12, 1]), minMult: 0.75 } },
             { type: 'moveAcceleration', config: { accel: { x: 0, y: -90 }, minStart: 0, maxStart: 0, rotate: false } },
             { type: 'blendMode', config: { blendMode: 'add' } },
-            { type: 'textureRandom', config: { textures: this.#tongues } },
+            { type: 'textureRandom', config: { textures: tongues } },
             { type: 'spawnShape', config: { type: 'rect', data: { x: -spread / 3, y: -box.height * 0.5, w: (spread * 2) / 3, h: 4 } } },
           ],
         },
@@ -136,7 +166,7 @@ export class PageFire {
           { type: 'rotationStatic', config: { min: 205, max: 335 } },
           { type: 'moveAcceleration', config: { accel: { x: rand(-25, 25), y: -35 }, minStart: 50, maxStart: 150, rotate: false } },
           { type: 'blendMode', config: { blendMode: 'add' } },
-          { type: 'textureSingle', config: { texture: this.#dot } },
+          { type: 'textureSingle', config: { texture: softDot() } },
           { type: 'spawnShape', config: { type: 'rect', data: { x: -spread / 2, y: -box.height * 0.3, w: spread, h: box.height * 0.3 } } },
         ],
       },
@@ -157,20 +187,31 @@ export class PageFire {
           { type: 'color', config: { color: ramp(['4a4248', 0], ['221e24', 1]) } },
           { type: 'rotationStatic', config: { min: 250, max: 290 } },
           { type: 'moveSpeed', config: { speed: ramp([34, 0], [12, 1]), minMult: 0.6 } },
-          { type: 'textureSingle', config: { texture: this.#dot } },
+          { type: 'textureSingle', config: { texture: softDot() } },
           { type: 'spawnShape', config: { type: 'rect', data: { x: -spread / 2, y: -box.height * 0.45, w: spread, h: 6 } } },
         ],
       },
       480,
     );
 
-    setTimeout(() => {
-      emitters.forEach((e) => e.destroy());
+    this.#later(() => {
+      for (const emitter of emitters) {
+        this.#emitters.delete(emitter);
+        emitter.destroy();
+      }
       layer.destroy({ children: true });
+      if (--this.#burning) return;
+      this.#app.ticker.stop();
+      this.#app.render();
     }, 3200 * pace);
   }
 
   destroy(): void {
+    this.#destroyed = true;
+    this.#timers.forEach((id) => window.clearTimeout(id));
+    this.#timers.clear();
+    this.#emitters.forEach((emitter) => emitter.destroy());
+    this.#emitters.clear();
     this.#resize.disconnect();
     this.#app.destroy(false, { children: true });
   }
