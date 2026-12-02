@@ -112,6 +112,8 @@ export function effectStart(worldTime: number, round: number, endedRound: number
 
 interface CardFlag {
   target: string;
+  caster?: string;
+  casterToken?: string | null;
   dc: number;
   round: number;
   initiative: number | null;
@@ -132,6 +134,17 @@ const OPTIONS = ['damaging-effect', 'area-effect', 'item:trait:aura', 'item:trai
 
 const t = (key: string, data: Record<string, string> = {}) => game.i18n.format(`${MODULE_ID}.fracture.${key}`, data);
 const slowedLink = (value: number) => `@UUID[${SLOWED}]{${t('slowed', { value: String(value) })}}`;
+
+// The card speaks for the creature caught in the fracture; the caster rides in the flag. Older cards spoke for the caster.
+function casterOf(card: ChatMessage, flag: CardFlag): Actor | null {
+  return flag.caster ? (fromUuidSync(flag.caster) as Actor | null) : ChatMessage.getSpeakerActor(card.speaker);
+}
+
+function casterSpeaker(card: ChatMessage, flag: CardFlag): ChatMessage['speaker'] {
+  if (!flag.caster) return card.speaker;
+  const token = flag.casterToken ? (fromUuidSync(flag.casterToken) as TokenDocument | null) : null;
+  return ChatMessage.getSpeaker({ actor: casterOf(card, flag), token });
+}
 
 function flagsOf(message: ChatMessage): FractureFlags {
   return (message.flags as Record<string, FractureFlags | undefined>)[MODULE_ID] ?? {};
@@ -167,13 +180,15 @@ async function postCard(combatant: Combatant, marker: EffectView): Promise<void>
       ? null
       : {
           target: combatant.token?.uuid ?? actor.uuid,
+          caster: caster.uuid,
+          casterToken: casterToken ?? null,
           dc,
           round: (combatant.flags as { pf2e?: { roundOfLastTurnEnd?: number } }).pf2e?.roundOfLastTurnEnd ?? combatant.combat?.round ?? 0,
           initiative: combatant.initiative,
           spell: aura.system.context?.origin?.item ?? null,
         };
   await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor: caster, token: casterToken ? (fromUuidSync(casterToken) as TokenDocument | null) : null }),
+    speaker: ChatMessage.getSpeaker({ actor, token: combatant.token ?? null }),
     flavor: `<h4 class="action">${t('title')}</h4>`,
     content: `${ends}<p>${check}</p><p>${outcomes.join('<br>')}</p>`,
     whisper: combatant.hidden || combatant.token?.hidden ? gmIds() : [],
@@ -190,7 +205,7 @@ async function rollDamage(card: ChatMessage, flag: CardFlag): Promise<void> {
   if (!DamageRoll) throw new Error('pf2e DamageRoll missing');
   const roll = await new DamageRoll(DAMAGE).evaluate();
   await roll.toMessage({
-    speaker: card.speaker,
+    speaker: casterSpeaker(card, flag),
     flavor: `<h4 class="action">${t('title')}</h4>`,
     whisper: card.whisper,
     flags: {
@@ -199,7 +214,7 @@ async function rollDamage(card: ChatMessage, flag: CardFlag): Promise<void> {
         targetHelper: {
           type: 'damage',
           targets: [flag.target],
-          author: ChatMessage.getSpeakerActor(card.speaker)?.uuid ?? null,
+          author: casterOf(card, flag)?.uuid ?? null,
           item: flag.spell,
           options: OPTIONS,
           traits: ['aura', 'unholy', 'void'],
@@ -220,7 +235,7 @@ async function rollSave(card: ChatMessage, flag: CardFlag): Promise<void> {
     dc: { value: flag.dc },
     token,
     item: spell,
-    origin: ChatMessage.getSpeakerActor(card.speaker),
+    origin: casterOf(card, flag),
     extraRollOptions: OPTIONS,
     callback: async (_roll: unknown, _outcome: unknown, message: ChatMessage) => {
       await message.update({ [`flags.${MODULE_ID}.fractureSave`]: card.id } as never);
@@ -248,7 +263,7 @@ async function settle(card: ChatMessage, outcome: Degree): Promise<void> {
   const old = flag.slowed?.effect ? target.items.get(flag.slowed.effect) : null;
   if (old) await old.delete();
   const value = slowedBy(outcome);
-  const effect = value > 0 ? await slow(target, value, flag, ChatMessage.getSpeakerActor(card.speaker)) : null;
+  const effect = value > 0 ? await slow(target, value, flag, casterOf(card, flag)) : null;
   await card.update({ [`flags.${MODULE_ID}.fracture`]: { saved: true, slowed: { outcome, effect: effect?.id ?? null } } } as never);
 }
 
@@ -287,7 +302,7 @@ function addButtons(message: ChatMessage, html: HTMLElement): void {
   const flag = cardOf(message);
   if (!flag) return;
   const content = html.querySelector('.message-content');
-  if (!flag.rolled && (game.user.isGM || ChatMessage.getSpeakerActor(message.speaker)?.isOwner)) {
+  if (!flag.rolled && (game.user.isGM || casterOf(message, flag)?.isOwner)) {
     content?.append(cardButton(t('rollDamage'), () => rollDamage(message, flag)));
   }
   const target = (fromUuidSync(flag.target) as TokenDocument | null)?.actor;

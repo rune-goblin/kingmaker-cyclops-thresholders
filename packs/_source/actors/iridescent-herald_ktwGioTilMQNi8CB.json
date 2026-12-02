@@ -802,10 +802,10 @@
       "_key": "!actors.items!ktwGioTilMQNi8CB.tZt11lI873vy1eRm"
     },
     {
-      "_id": "2V9ve6s6koIwKSJ5",
-      "img": "systems/pf2e/icons/spells/maze.webp",
-      "name": "Quandary",
-      "sort": 1300000,
+      "_id": "UNXkgY9GzlwpNSpc",
+      "name": "Tear the Veil",
+      "type": "spell",
+      "img": "icons/magic/unholy/orb-beam-pink.webp",
       "system": {
         "location": {
           "value": "BggE6k0uZUojzKz8",
@@ -814,67 +814,74 @@
             "value": 1
           }
         },
-        "area": null,
+        "area": {
+          "type": "burst",
+          "value": 60
+        },
         "cost": {
           "value": ""
         },
         "counteraction": false,
         "damage": {},
-        "defense": null,
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
         "description": {
-          "value": "<p>You transport the target into an extraplanar puzzle room of mysterious origin, locking them there. Once each turn as a single action, the target can attempt an @Check[occultism] check, @Check[perception] check, or @Check[thievery] check against your spell DC to solve the puzzle. Teleportation effects can't carry the target outside the puzzle room unless they can also traverse the planes, such as @UUID[Compendium.pf2e.spells-srd.Item.5bTt2CvYHPvaR7QQ]{Interplanar Teleport}. When the spell ends, the target returns to the space it occupied when it was banished, or to the nearest space if the original is now filled.</p><hr /><p><strong>Critical Success</strong> The target solves the puzzle and escapes.</p>\n<p><strong>Success</strong> The target is on the right path to the solution. If it was already on the right path, it solves the puzzle and escapes.</p>\n<p><strong>Failure</strong> The target makes no progress toward a solution.</p>\n<p><strong>Critical Failure</strong> The target makes no progress and, if it was on the right path, it no longer is.</p>"
+          "value": "<p>You cause the barrier between the Universe and the Void to weaken as waves of void energy pull the living toward the tear to their inevitable doom. The area is difficult terrain to all living creatures. When you Cast this Spell and the first time each round you Sustain it on subsequent rounds, all living creatures in the area must attempt a Fortitude saving throw.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes @Damage[5d12[void]] damage and is pulled 15 feet toward the center.</p>\n<p><strong>Failure</strong> The target takes @Damage[10d12[void]] damage and is pulled 30 feet toward the center.</p>\n<p><strong>Critical Failure</strong> The target takes @Damage[20d12[void]] damage and is pulled 30 feet toward the center.</p>\n<p>There's an additional @Template[type:burst|distance:5] in the center of the area that drains the life away from all who touch it. Whenever a living creature begins its turn in this burst, it becomes @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 1}, or its drained condition increases by 1 to a maximum of @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 4}. A target that is drained 4 and begins its turn in the center burst must attempt a Fortitude save that has the death and incapacitation traits; on a failure, it is reduced to 0 Hit Points, crumbles into ash, and becomes a wraith. The gear of the creature that's transformed in this way falls to the ground in its space.</p>"
         },
         "duration": {
           "sustained": true,
-          "value": ""
+          "value": "1 minute"
         },
         "level": {
-          "value": 8
+          "value": 10
         },
         "publication": {
           "license": "ORC",
           "remaster": true,
-          "title": "Pathfinder Player Core"
+          "title": "Pathfinder Impossible Magic"
         },
         "range": {
-          "value": "30 feet"
+          "value": "300 feet"
         },
         "requirements": "",
         "rules": [],
         "target": {
-          "value": "1 creature"
+          "value": ""
         },
         "time": {
-          "value": "2"
+          "value": "3"
         },
         "traits": {
           "rarity": "common",
           "traditions": [
-            "arcane",
+            "divine",
             "occult"
           ],
           "value": [
             "concentrate",
-            "extradimensional",
             "manipulate",
-            "teleportation"
+            "void"
           ]
         },
-        "slug": "quandary",
+        "slug": "tear-the-veil",
         "_migration": {
           "version": 0.959,
           "previous": null
         }
       },
-      "type": "spell",
       "_stats": {
         "coreVersion": "14.361",
         "systemId": "pf2e",
         "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7"
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.AoRVRNaLpHZyhoSt"
       },
       "effects": [],
-      "_key": "!actors.items!ktwGioTilMQNi8CB.2V9ve6s6koIwKSJ5"
+      "sort": 1300000,
+      "_key": "!actors.items!ktwGioTilMQNi8CB.UNXkgY9GzlwpNSpc"
     },
     {
       "_id": "r6X152akfUsOhooa",
@@ -1196,11 +1203,69 @@
       "_key": "!actors.items!ktwGioTilMQNi8CB.SzS1WeoxYZjkTeBR"
     },
     {
-      "_id": "1N7eWPFlRX0c0KAd",
-      "img": "systems/pf2e/icons/spells/weird.webp",
-      "name": "Weird",
-      "sort": 5000000,
+      "_id": "ge6Vw5e1s2CPpNkm",
+      "_key": "!actors.items!ktwGioTilMQNi8CB.ge6Vw5e1s2CPpNkm",
+      "name": "Temporal Fracture",
+      "type": "spell",
+      "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
       "system": {
+        "area": {
+          "type": "emanation",
+          "value": 30
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": {
+          "save": {
+            "basic": true,
+            "statistic": "will"
+          }
+        },
+        "description": {
+          "value": "<p>Time fractures around you into spinning vortices. Flesh caught in them slips between moments, and each moment drags it a different way until it tears.</p><p>Each creature of your choice that ends its turn in the emanation takes @Damage[6d6[void]] damage with a @Check[will|basic|options:area-effect] save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> The creature takes half damage.</p><p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round.</p><p><strong>Critical Failure</strong> The creature takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 2} for 1 round.</p><hr /><p><strong>Echo</strong> Each cast adds 1 Regard to the Codex of the Coterminous Gate while the Codex exists. After it burns, the spell carries no Regard.</p>"
+        },
+        "duration": {
+          "sustained": true,
+          "value": "1 minute"
+        },
+        "level": {
+          "value": 9
+        },
+        "publication": {
+          "title": "Kingmaker: Cyclops Thresholders",
+          "authors": "",
+          "license": "ORC",
+          "remaster": true
+        },
+        "range": {
+          "value": ""
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "rare",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "aura",
+            "concentrate",
+            "manipulate",
+            "unholy",
+            "void"
+          ]
+        },
+        "slug": "the-hours-unbound",
         "location": {
           "value": "BggE6k0uZUojzKz8",
           "uses": {
@@ -1208,86 +1273,23 @@
             "value": 1
           }
         },
-        "area": null,
-        "cost": {
-          "value": ""
-        },
-        "counteraction": false,
-        "damage": {
-          "0": {
-            "applyMod": false,
-            "category": null,
-            "formula": "16d6",
-            "kinds": [
-              "damage"
-            ],
-            "materials": [],
-            "type": "mental"
-          }
-        },
-        "defense": {
-          "save": {
-            "basic": false,
-            "statistic": "will"
-          }
-        },
-        "description": {
-          "value": "<p>You fill the targets' minds with terrifying images of fearsome creatures, each drawn from the targets' worst fears. Only the targets can see their assailants. Each target takes 16d6 mental damage and must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Failure</strong> The target takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}.</p>\n<p><strong>Critical Failure</strong> The target is so afraid, it might instantly die. It must attempt a Fortitude saving throw. If the target succeeds, it takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}, and it's also @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} until the end of its next turn unless it critically succeeded. If it fails, it is reduced to 0 Hit Points and dies.</p>"
-        },
-        "duration": {
-          "sustained": false,
-          "value": ""
-        },
-        "level": {
-          "value": 9
-        },
-        "publication": {
-          "license": "OGL",
-          "remaster": false,
-          "title": "Pathfinder Core Rulebook"
-        },
-        "range": {
-          "value": "120 feet"
-        },
-        "requirements": "",
-        "rules": [],
-        "target": {
-          "value": "any number of creatures"
-        },
-        "time": {
-          "value": "2"
-        },
-        "traits": {
-          "rarity": "common",
-          "traditions": [
-            "arcane",
-            "occult"
-          ],
-          "value": [
-            "concentrate",
-            "death",
-            "emotion",
-            "fear",
-            "illusion",
-            "manipulate",
-            "mental"
-          ]
-        },
-        "slug": "weird",
         "_migration": {
           "version": 0.959,
           "previous": null
         }
       },
-      "type": "spell",
       "_stats": {
         "coreVersion": "14.361",
         "systemId": "pf2e",
         "systemVersion": "8.6.1",
-        "compendiumSource": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+        "compendiumSource": "Compendium.kingmaker-cyclops-thresholders.items.Item.3XBb9RtCq9Wihewn"
       },
       "effects": [],
-      "_key": "!actors.items!ktwGioTilMQNi8CB.1N7eWPFlRX0c0KAd"
+      "sort": 5000000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
     },
     {
       "_id": "J1L46zh3P9Zb9C2I",
@@ -1372,6 +1374,104 @@
       },
       "effects": [],
       "_key": "!actors.items!ktwGioTilMQNi8CB.J1L46zh3P9Zb9C2I"
+    },
+    {
+      "_id": "5YYaRKJtH8ecOckw",
+      "name": "Devour Life",
+      "type": "spell",
+      "img": "systems/pf2e/icons/spells/devour-life.webp",
+      "system": {
+        "location": {
+          "value": "BggE6k0uZUojzKz8",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "category": null,
+            "formula": "60",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "void"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": true,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You attempt to utterly consume the target's life force. The target takes 60 void damage with a basic Fortitude save. If this damage reduces the target to 0 Hit Points, it dies immediately. You regain Hit Points equal to half the void damage the target takes (after applying resistance and the like). Any excess healing is gained as temporary Hit Points, which you lose after 1 minute.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "damage": {
+            "0": "10"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 8
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder #156: The Apocalypse Prophet"
+        },
+        "range": {
+          "value": "30 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "target": {
+          "value": "1 living creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "uncommon",
+          "traditions": [
+            "divine",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "death",
+            "healing",
+            "manipulate",
+            "void"
+          ]
+        },
+        "slug": "devour-life",
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.PgLvO8UNHSj5f61m"
+      },
+      "effects": [],
+      "sort": 5010001,
+      "_key": "!actors.items!ktwGioTilMQNi8CB.5YYaRKJtH8ecOckw"
     },
     {
       "_id": "TvrhqLksAv4FUzWc",
