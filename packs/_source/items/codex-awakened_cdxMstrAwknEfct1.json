@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>You learned all six spells in the Codex of the Coterminous Gate, and it awakened to you. The Watcher spares you. While you hold the Codex, you can use its awakened powers: the Open Page, Lean Through the Door and the Reader's Passage.</p>",
+      "value": "<p>You learned all six spells in the Codex of the Coterminous Gate, and it awakened to you. The Watcher spares you. While you possess the Codex, you can use its awakened powers: the Open Page, Lean Through the Door and the Reader's Passage.</p>",
       "gm": ""
     },
     "duration": {
@@ -42,7 +42,23 @@
       "remaster": true,
       "title": "Kingmaker: Cyclops Thresholders"
     },
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.kingmaker-cyclops-thresholders.items.Item.cdxActOpenPage01",
+        "allowDuplicate": false
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.kingmaker-cyclops-thresholders.items.Item.cdxActLeanDoor01",
+        "allowDuplicate": false
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.kingmaker-cyclops-thresholders.items.Item.cdxActPassage001",
+        "allowDuplicate": false
+      }
+    ],
     "slug": "effect-codex-awakened",
     "start": {
       "initiative": null,

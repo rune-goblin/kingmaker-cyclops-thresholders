@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { fade } from 'svelte/transition';
 
   let {
@@ -16,17 +16,14 @@
   // The ink holds long enough to be seen crawling before it lets go of the page.
   const HOLD_MS = reduced ? 0 : 1400;
 
-  let lifted = $state(false);
-  let settled = $state(false);
+  let lifted = $state(untrack(() => !reveal));
+  let settled = $state(untrack(() => !reveal));
   let inkMissing = $state(false);
   let closeButton = $state<HTMLButtonElement>();
 
   onMount(() => {
     closeButton?.focus();
-    if (!reveal) {
-      lifted = settled = true;
-      return;
-    }
+    if (!reveal) return;
     const lift = setTimeout(() => (lifted = true), HOLD_MS);
     const settle = setTimeout(() => (settled = true), HOLD_MS + (reduced ? 0 : 1600));
     return () => {
@@ -34,6 +31,11 @@
       clearTimeout(settle);
     };
   });
+
+  // Foundry's styles can stretch the figure or the filter over the backdrop, so test what was hit, not where the listener sits.
+  function onbackdrop(event: MouseEvent): void {
+    if (!(event.target as Element).closest('.plate, h2, figcaption, .close')) onclose();
+  }
 
   function onkeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
@@ -54,14 +56,18 @@
   aria-label={name}
   tabindex="-1"
   transition:fade={{ duration: reduced ? 0 : 300 }}
-  onclick={(event) => event.target === event.currentTarget && onclose()}
+  onclick={onbackdrop}
 >
   <svg class="filter" aria-hidden="true" focusable="false">
-    <filter id="kct-ink-crawl-hero">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11">
-        <animate attributeName="baseFrequency" dur="8s" values="0.02;0.03;0.017;0.02" repeatCount="indefinite" />
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" scale="16" />
+    <!-- The noise holds still and circles, so the ink eddies. The region overhangs the page by more than the
+         circle's radius, so the shifted noise never exposes an empty edge. -->
+    <filter id="kct-ink-crawl-hero" x="-0.6" y="-0.6" width="2.2" height="2.2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="11" result="noise" />
+      <feOffset in="noise" result="eddy">
+        <animate attributeName="dx" values="220;-220;220" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.37 0 0.63 1;0.37 0 0.63 1" dur="84s" repeatCount="indefinite" />
+        <animate attributeName="dy" values="220;-220;220" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.37 0 0.63 1;0.37 0 0.63 1" dur="84s" begin="-21s" repeatCount="indefinite" />
+      </feOffset>
+      <feDisplacementMap in="SourceGraphic" in2="eddy" scale="56" />
     </filter>
   </svg>
 
@@ -70,18 +76,17 @@
   </button>
 
   <figure>
+    <h2 class:hidden={!settled}>{name}</h2>
     <div class="plate">
       <img class="art" src={art} alt={name} />
-      {#if !inkMissing}
-        <img class="ink" class:lifted src={sealedArt} alt="" aria-hidden="true" onerror={() => (inkMissing = true)} />
+      {#if reveal && !inkMissing}
+        <div class="ink" class:lifted aria-hidden="true">
+          <img src={sealedArt} alt="" onerror={() => (inkMissing = true)} />
+          <img class="crawl" src={sealedArt} alt="" />
+        </div>
       {/if}
     </div>
-    {#if settled}
-      <figcaption in:fade={{ duration: reduced ? 0 : 700 }}>
-        <h2>{name}</h2>
-        <p>{text}</p>
-      </figcaption>
-    {/if}
+    <figcaption class:hidden={!settled}>{text}</figcaption>
   </figure>
 </div>
 
@@ -100,6 +105,7 @@
 
   .filter {
     position: absolute;
+    pointer-events: none;
     width: 0;
     height: 0;
   }
@@ -110,13 +116,19 @@
     align-items: center;
     gap: 1rem;
     margin: 0;
+  }
+
+  .plate,
+  h2,
+  figcaption {
     cursor: default;
   }
 
   .plate {
     position: relative;
-    height: min(78vh, calc(94vw * 5 / 4));
+    height: min(70vh, calc(94vw * 5 / 4));
     aspect-ratio: 4 / 5;
+    overflow: hidden;
     box-shadow: 0 12px 48px rgb(0 0 0 / 0.6);
   }
 
@@ -129,38 +141,71 @@
     border: none;
   }
 
-  .ink {
-    filter: url(#kct-ink-crawl-hero);
+  .plate .ink {
+    position: absolute;
+    inset: 0;
     transition: opacity 1.6s ease-in;
+  }
+
+  /* The warped copy fades out toward the edges, clear for half the warp's scale, so a still margin of the page beneath holds the outline. */
+  .ink .crawl {
+    filter: url(#kct-ink-crawl-hero);
+    mask-image:
+      linear-gradient(to right, transparent 32px, #000 calc(32px + 12%), #000 calc(88% - 32px), transparent calc(100% - 32px)),
+      linear-gradient(to bottom, transparent 32px, #000 calc(32px + 10%), #000 calc(90% - 32px), transparent calc(100% - 32px));
+    mask-composite: intersect;
   }
 
   .ink.lifted {
     opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.6s ease-in, visibility 0s linear 1.6s;
   }
 
   .reduced .ink {
-    filter: none;
     transition: none;
   }
 
-  figcaption {
-    max-width: min(36rem, 90vw);
-    color: #efe3c8;
-    text-align: center;
+  .reduced .ink .crawl {
+    display: none;
   }
 
-  figcaption h2 {
-    margin: 0 0 0.3rem;
+  /* Title and caption hold their space while hidden, so the page doesn't jump when they appear. */
+  h2,
+  figcaption {
+    max-width: min(44rem, 90vw);
+    text-align: center;
+    transition: opacity 0.7s ease-out;
+  }
+
+  .hidden {
+    opacity: 0;
+  }
+
+  .reduced h2,
+  .reduced figcaption {
+    transition: none;
+  }
+
+  /* Foundry's display fonts set headings in capitals. */
+  h2 {
+    margin: 0;
     border: none;
     color: #f4d98a;
-    font-family: var(--font-h1, serif);
-    font-size: 1.6rem;
+    font-family: var(--sans-serif-condensed, 'Roboto Condensed', sans-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: none;
+    text-shadow: none;
   }
 
-  figcaption p {
-    margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.45;
+  figcaption {
+    color: #efe3c8;
+    font-family: var(--sans-serif, Roboto, sans-serif);
+    font-size: 1.3rem;
+    font-style: normal;
+    line-height: 1.5;
   }
 
   .close {

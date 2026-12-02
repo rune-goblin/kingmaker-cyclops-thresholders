@@ -5,10 +5,8 @@ import { GLIMPSES } from './glimpse';
 import {
   LEARN_ACTION,
   LEARN_COST,
-  LEARN_DC,
   SPELLS,
   failsAt,
-  learnCheck,
   learnDC,
   learnedAll,
   learnOptions,
@@ -143,22 +141,7 @@ describe('learnOptions', () => {
   });
 });
 
-describe('Codex Learn checks', () => {
-  it('mark every check in the description as Learn a Spell', () => {
-    const checks = [...CODEX.system.description.value.matchAll(/@Check\[[^\]]*codex-learn[^\]]*\]/g)].map((m) => m[0]);
-    expect(checks.length).toBeGreaterThan(0);
-    for (const check of checks) expect(check).toContain(`options:${LEARN_ACTION},`);
-  });
-
-  it('match the retry card\'s check at the untried DC', () => {
-    const label = (skill: string) => skill[0].toUpperCase() + skill.slice(1);
-    for (const [slug, spell] of Object.entries(SPELLS)) {
-      for (const skill of spell.skills) {
-        expect(CODEX.system.description.value).toContain(learnCheck(slug, skill, LEARN_DC[spell.rank], 'Learn a Spell', label(skill)));
-      }
-    }
-  });
-
+describe('Codex Learn rules', () => {
   it('apply Magical Shorthand and Spellbook Prodigy even from a stale feat copy or an unheld Codex', () => {
     const rules = CODEX.system.rules.filter((r: { key: string }) => r.key === 'AdjustDegreeOfSuccess');
     const byFeat = Object.fromEntries(

@@ -1,0 +1,23 @@
+{
+  "_id": "cDxPwrsF0ld3r001",
+  "_key": "!folders!cDxPwrsF0ld3r001",
+  "name": "Codex Powers",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 0,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

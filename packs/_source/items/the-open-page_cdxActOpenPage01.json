@@ -1,0 +1,57 @@
+{
+  "_id": "cdxActOpenPage01",
+  "_key": "!items!cdxActOpenPage01",
+  "name": "The Open Page",
+  "type": "action",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxPwrsF0ld3r001",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": null,
+    "description": {
+      "value": "<p><strong>Frequency</strong> once per day; <strong>Requirements</strong> you possess the Codex and are making your daily preparations</p><hr /><p><strong>Effect</strong> You open the Codex to one of its spells of a rank you can cast. You can cast it once as an innate spell, using your spell attack modifier and spell DC. The page stays open, even across daily preparations, until you cast the spell; only then can you open another. The spheres take notice: Regard increases by 2.</p>",
+      "gm": ""
+    },
+    "frequency": {
+      "max": 1,
+      "per": "day"
+    },
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [],
+    "selfEffect": null,
+    "slug": "codex-the-open-page",
+    "traits": {
+      "value": [
+        "concentrate",
+        "manipulate"
+      ],
+      "rarity": "rare"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_id": "cdxActPassage001",
+  "_key": "!items!cdxActPassage001",
+  "name": "The Reader's Passage",
+  "type": "action",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": "cDxPwrsF0ld3r001",
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "system": {
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": null,
+    "description": {
+      "value": "<p>While you possess the Codex, the spheres carry you. Your teleportation spells have double range and land exactly where you intend, as if you knew the destination well. The spheres take notice of your first teleportation spell each day: Regard increases by 1.</p>",
+      "gm": ""
+    },
+    "frequency": null,
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Kingmaker: Cyclops Thresholders"
+    },
+    "rules": [],
+    "selfEffect": null,
+    "slug": "codex-readers-passage",
+    "traits": {
+      "value": [],
+      "rarity": "rare"
+    }
+  }
+}

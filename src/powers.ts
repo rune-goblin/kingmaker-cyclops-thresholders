@@ -1,6 +1,7 @@
 import { MODULE_ID } from './constants';
-import { SPELLS, isMaster } from './learn';
-import { addRegard, getRegard } from './regard';
+import { SPELLS, isMaster, renewAwakening } from './learn';
+import { addRegard, getRegard, holdsCodex } from './regard';
+import { isTeleportCast } from './thinning';
 
 const ITEM_PACK = `${MODULE_ID}.items`;
 const USED_FLAG = 'codexUsed';
@@ -12,6 +13,17 @@ export const POWERS = ['openPage', 'lean', 'passage'] as const;
 export type Power = (typeof POWERS)[number];
 
 export const POWER_COST: Record<Power, number> = { openPage: 2, lean: 1, passage: 1 };
+
+/** The slugs of the action items the Codex Awakened effect grants, one per power. */
+export const POWER_SLUG: Record<Power, string> = {
+  openPage: 'codex-the-open-page',
+  lean: 'codex-lean-through-the-door',
+  passage: 'codex-readers-passage',
+};
+
+export function powerOfSlug(slug: string | null | undefined): Power | null {
+  return POWERS.find((p) => POWER_SLUG[p] === slug) ?? null;
+}
 
 interface EntryView {
   prepared: string;
@@ -61,6 +73,21 @@ export function isAwakened(actor: Actor): boolean {
   return isMaster(actor);
 }
 
+export function canUsePower(actor: Actor, power: Power): boolean {
+  return isMaster(actor) && holdsCodex(actor) && !usedPowers(actor).includes(power);
+}
+
+function powerItem(actor: Actor, power: Power): (ItemDoc & { update(data: object): Promise<unknown> }) | undefined {
+  return itemsOf(actor).find((i) => i.type === 'action' && i.system.slug === POWER_SLUG[power]) as never;
+}
+
+/** Mirrors the power's daily use onto its action item, so the sheet's frequency pips match the Codex window. */
+export async function setPowerUses(actor: Actor, power: Power, value: 0 | 1): Promise<void> {
+  const item = powerItem(actor, power);
+  const frequency = item?.system.frequency as { value?: number } | null | undefined;
+  if (item && frequency && frequency.value !== value) await item.update({ 'system.frequency.value': value });
+}
+
 function openPageEntry(actor: Actor): ItemDoc | undefined {
   return itemsOf(actor).find((i) => i.type === 'spellcastingEntry' && i.getFlag(MODULE_ID, ENTRY_FLAG));
 }
@@ -75,6 +102,7 @@ export function openPageSpell(actor: Actor): string | null {
 async function markUsed(actor: Actor, power: Power): Promise<void> {
   const used = usedPowers(actor);
   if (!used.includes(power)) await actor.setFlag(MODULE_ID as never, USED_FLAG as never, [...used, power] as never);
+  await setPowerUses(actor, power, 0);
 }
 
 // Players can't change world settings, so a power announces itself in chat and the GM's client adds the Regard.
@@ -159,7 +187,38 @@ function gmIds(): string[] {
   return game.users.filter((u) => u.isGM).map((u) => u.id!);
 }
 
+interface UsedItem {
+  type?: string;
+  slug?: string | null;
+}
+
+function warnSpent(actor: Actor, power: Power): void {
+  const key = !isMaster(actor) ? 'sealed' : !holdsCodex(actor) ? 'notHeld' : 'usedToday';
+  ui.notifications.warn(`${game.i18n.localize(`${MODULE_ID}.codex.${power}.name`)}: ${game.i18n.localize(`${MODULE_ID}.codex.${key}`)}`);
+}
+
 export function registerPowers(): void {
+  // The user who posted the message owns the speaker, so their client applies the power.
+  Hooks.on('createChatMessage', ((message: ChatMessage & { item?: UsedItem | null }, _options: unknown, userId: string) => {
+    if (userId !== game.user.id) return;
+    const actor = ChatMessage.getSpeakerActor(message.speaker);
+    if (!actor) return;
+    const origin = (message.flags as { pf2e?: { origin?: { type?: string; rollOptions?: string[] } } }).pf2e?.origin;
+    if (isTeleportCast(origin)) {
+      if (canUsePower(actor, 'passage')) {
+        readersPassage(actor).catch((error: unknown) => console.error(`${MODULE_ID} | Reader's Passage failed`, error));
+      }
+      return;
+    }
+    const item = message.item;
+    if (item?.type !== 'action' || powerOfSlug(item.slug) !== 'lean') return;
+    if (!canUsePower(actor, 'lean')) {
+      warnSpent(actor, 'lean');
+      return;
+    }
+    leanThroughTheDoor(actor).catch((error: unknown) => console.error(`${MODULE_ID} | Lean Through the Door failed`, error));
+  }) as never);
+
   Hooks.on('createChatMessage', ((message: ChatMessage) => {
     if (!game.users.activeGM?.isSelf) return;
     const power = (message.flags as Record<string, { power?: Power } | undefined>)[MODULE_ID]?.power;
@@ -188,6 +247,9 @@ export function registerPowers(): void {
     actor
       .unsetFlag(MODULE_ID as never, USED_FLAG as never)
       .catch((error: unknown) => console.error(`${MODULE_ID} | Codex daily reset failed`, error));
+    if (isMaster(actor) && POWERS.some((p) => !powerItem(actor, p))) {
+      renewAwakening(actor).catch((error: unknown) => console.error(`${MODULE_ID} | Restoring Codex powers failed`, error));
+    }
   }) as never);
 
   // pf2e refills innate uses at every rest, so the spent spell leaves the entry rather than coming back.

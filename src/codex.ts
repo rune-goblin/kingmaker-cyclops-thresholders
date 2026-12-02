@@ -1,6 +1,7 @@
 import { MODULE_ID } from './constants';
 import { isCodex, type ItemView } from './regard';
 import { readLearnLink } from './learn';
+import { canUsePower, powerOfSlug, setPowerUses } from './powers';
 import { rollLearn, rollWatcher } from './reading';
 import { CodexApp } from './ui/CodexApp';
 
@@ -129,6 +130,55 @@ function codexButton(sheet: SheetLike): HTMLButtonElement {
     openCodex(sheet.item);
   });
   return button;
+}
+
+const OPEN_ATTR = 'data-kct-open-codex';
+
+function codexOpener(): HTMLElement {
+  const figure = document.createElement('figure');
+  figure.className = 'kct-codex-open';
+  const img = document.createElement('img');
+  img.className = 'nopopout';
+  img.src = `modules/${MODULE_ID}/assets/icons/codex-of-the-coterminous-gate.webp`;
+  img.alt = '';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute(OPEN_ATTR, '');
+  const icon = document.createElement('i');
+  icon.className = 'fa-solid fa-book-skull';
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon, ` ${game.i18n.localize(`${MODULE_ID}.codex.open`)}`);
+  figure.append(img, button);
+  return figure;
+}
+
+/** `@CodexOpen` draws the Codex's icon over a button that opens it for the user's character or selected token. */
+export function registerCodexOpener(): void {
+  Hooks.once('init', () => {
+    CONFIG.TextEditor.enrichers.push({ pattern: /@CodexOpen\b/g, enricher: async () => codexOpener() });
+  });
+  // Enriched journal HTML is re-parsed from a string, so a listener on the button itself would not survive.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest(`[${OPEN_ATTR}]`)) return;
+    event.preventDefault();
+    openCodex();
+  });
+}
+
+/** Using the Open Page from the sheet opens the Codex, where the reader picks the page. */
+export function registerOpenPageAction(): void {
+  Hooks.on('createChatMessage', ((message: ChatMessage & { item?: { type?: string; slug?: string | null } | null }, _options: unknown, userId: string) => {
+    if (userId !== game.user.id) return;
+    const item = message.item;
+    if (item?.type !== 'action' || powerOfSlug(item.slug) !== 'openPage') return;
+    const actor = ChatMessage.getSpeakerActor(message.speaker);
+    if (!actor) return;
+    // pf2e spent the use before posting, but the page is only open once the reader picks a spell in the window.
+    if (canUsePower(actor, 'openPage')) {
+      setPowerUses(actor, 'openPage', 1).catch((error: unknown) => console.error(`${MODULE_ID} | Open Page refund failed`, error));
+    }
+    CodexApp.open(actor);
+  }) as never);
 }
 
 export function registerCodexSheet(): void {

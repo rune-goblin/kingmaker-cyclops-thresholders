@@ -192,7 +192,7 @@
       },
       "awakenedPowers": "Awakened Powers",
       "sealed": "These pages open to the reader who learns every spell and defeats the Waycarver.",
-      "notHeld": "Hold the Codex to use its powers.",
+      "notHeld": "Carry the Codex to use its powers.",
       "daily": "Once per day",
       "usedToday": "Spent until your next daily preparations",
       "openPage": {
@@ -211,9 +211,8 @@
       },
       "passage": {
         "name": "The Reader's Passage",
-        "text": "Your teleportation spells have double range and land exactly where you intend. Record your first teleportation effect each day.",
-        "button": "Record Teleportation",
-        "done": "Teleportation recorded today",
+        "text": "While you possess the Codex, your teleportation spells have double range and land exactly where you intend. Your first each day draws the spheres' notice.",
+        "done": "The spheres noticed your passage today.",
         "chat": "The spheres carry {actor} through. The spheres take notice."
       },
       "cost": "{actor} used {power}: Regard +{cost}, now {regard}.",
@@ -223,8 +222,10 @@
         "text": "The last leaves of the Codex record how the book was made, and how it can be unmade. Their script shifts under the eye. Each reader may read one page per day.",
         "roll": "Read the Colophon",
         "read": "Read",
+        "readSpent": "You have read a page today. Read again after your next daily preparations.",
         "rollTip": "Arcana DC {dc}. Success: the page settles into words. Critical success: it also wards you for 24 hours. Critical failure: the spheres notice the prying, and Regard rises by 1.",
         "sealed": "The ink here will not settle.",
+        "indecipherable": "Indecipherable Notes",
       "close": "Close the page",
         "gmShow": "GM: reveal this way",
         "gmHide": "GM: hide this way",

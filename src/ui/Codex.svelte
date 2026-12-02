@@ -4,7 +4,7 @@
   import { MAX_REGARD, OMENS, SETTING, getRegard, holdsCodex, omenIndex } from '../regard';
   import { RITE_DC, RITE_SETTING, postRite, riteWaitNow, riteWaitText } from '../rite';
   import { SECOND_DC, SECOND_SETTING, pendingSecond, postSecond, secondNote } from '../second';
-  import { type Power, leanThroughTheDoor, openPage, openPageSpell, readerRank, readersPassage, usedPowers } from '../powers';
+  import { type Power, leanThroughTheDoor, openPage, openPageSpell, readerRank, usedPowers } from '../powers';
   import { rollColophon, rollLearn, rollRite, rollWatcher, statistic } from '../reading';
   import { COLOPHON_DC, COLOPHON_SETTING, WAYS, type Way, colophonArt, colophonSealedArt, readToday, revealedWays, setWay } from '../colophon';
   import { untrack } from 'svelte';
@@ -280,71 +280,6 @@
     </div>
   </section>
 
-  <section class="colophon">
-    <div class="section-head">
-      <h2>{t('colophon.name')}</h2>
-      <span class="dc">{t('dc', { dc: String(COLOPHON_DC) })}</span>
-    </div>
-    <p>{t('colophon.text')}</p>
-    <svg class="ink-filter" aria-hidden="true" focusable="false">
-      <filter id="kct-ink-crawl">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7">
-          <animate attributeName="baseFrequency" dur="9s" values="0.035;0.05;0.03;0.035" repeatCount="indefinite" />
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" scale="7" />
-      </filter>
-    </svg>
-    <ul class="ways">
-      {#each WAYS as way (way)}
-        {@const shown = view.ways.includes(way)}
-        <li class:shown>
-          <div class="plate">
-            {#if shown && !unpainted.includes(way)}
-              <button type="button" class="miniature" aria-label={t(`colophon.ways.${way}.name`)} onclick={() => showColophonHero(way, false)}>
-                <img src={colophonArt(way)} alt="" onerror={() => (unpainted = [...unpainted, way])} />
-              </button>
-            {/if}
-            {#if !inkMissing.includes(way)}
-              <img class="ink" src={colophonSealedArt(way)} alt="" aria-hidden="true" onerror={() => (inkMissing = [...inkMissing, way])} />
-            {/if}
-            {#if isGM}
-              <button
-                type="button"
-                class="sigil"
-                aria-label={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
-                data-tooltip={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
-                disabled={busy}
-                onclick={() => run(() => setWay(way, !shown))}
-              >
-                <img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" />
-              </button>
-            {/if}
-          </div>
-          {#if shown}
-            <div class="caption" in:fade={{ duration: reduced ? 0 : 900, delay: reduced ? 0 : 500 }}>
-              <h3>{t(`colophon.ways.${way}.name`)}</h3>
-              <p>{t(`colophon.ways.${way}.text`)}</p>
-            </div>
-          {:else}
-            <div class="caption">
-              <p class="unsettled">{t('colophon.sealed')}</p>
-              <button
-                type="button"
-                class="skill"
-                disabled={busy || !actor.isOwner || view.colophonRead}
-                data-tooltip={t('colophon.rollTip', { dc: String(COLOPHON_DC) })}
-                onclick={() => run(() => rollColophon(actor, way))}
-              >
-                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                {view.colophonRead ? t('usedToday') : t('colophon.read')} <b>{skillMod('arcana')}</b>
-              </button>
-            </div>
-          {/if}
-        </li>
-      {/each}
-    </ul>
-  </section>
-
   <section class="powers">
     <div class="section-head">
       <h2>{t('awakenedPowers')}</h2>
@@ -391,11 +326,84 @@
       <article class="power">
         <h3>{t('passage.name')}</h3>
         <p>{t('passage.text')}</p>
-        <button type="button" class="act" disabled={!canUse('passage')} onclick={() => run(() => readersPassage(actor))}>
-          {view.used.includes('passage') ? t('passage.done') : t('passage.button')}
-        </button>
+        {#if view.used.includes('passage')}<p class="opened">{t('passage.done')}</p>{/if}
       </article>
     {/if}
+  </section>
+
+  <section class="colophon">
+    <div class="section-head">
+      <h2>{t('colophon.name')}</h2>
+      <span class="dc">{t('dc', { dc: String(COLOPHON_DC) })}</span>
+    </div>
+    <p>{t('colophon.text')}</p>
+    <svg class="ink-filter" aria-hidden="true" focusable="false">
+      <!-- The noise holds still and circles, so the ink eddies. The region overhangs the page by more than the
+           circle's radius, so the shifted noise never exposes an empty edge. -->
+      <filter id="kct-ink-crawl" x="-0.6" y="-0.6" width="2.2" height="2.2">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="7" result="noise" />
+        <feOffset in="noise" result="eddy">
+          <animate attributeName="dx" values="120;-120;120" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.37 0 0.63 1;0.37 0 0.63 1" dur="72s" repeatCount="indefinite" />
+          <animate attributeName="dy" values="120;-120;120" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.37 0 0.63 1;0.37 0 0.63 1" dur="72s" begin="-18s" repeatCount="indefinite" />
+        </feOffset>
+        <feDisplacementMap in="SourceGraphic" in2="eddy" scale="28" />
+      </filter>
+    </svg>
+    <ul class="ways">
+      {#each WAYS as way (way)}
+        {@const shown = view.ways.includes(way)}
+        <li class:shown>
+          <header>
+            <h3>{shown ? t(`colophon.ways.${way}.name`) : t('colophon.indecipherable')}</h3>
+            {#if isGM}
+              <button
+                type="button"
+                class="sigil"
+                aria-label={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
+                data-tooltip={t(shown ? 'colophon.gmHide' : 'colophon.gmShow')}
+                disabled={busy}
+                onclick={() => run(() => setWay(way, !shown))}
+              >
+                <img src="{EYES}/codex-eye-{shown ? 'open' : 'closed'}.webp" alt="" />
+              </button>
+            {/if}
+          </header>
+          <div class="plate">
+            {#if shown && !unpainted.includes(way)}
+              <button type="button" class="miniature" aria-label={t(`colophon.ways.${way}.name`)} onclick={() => showColophonHero(way, false)}>
+                <img src={colophonArt(way)} alt="" onerror={() => (unpainted = [...unpainted, way])} />
+              </button>
+            {/if}
+            {#if !inkMissing.includes(way)}
+              <div class="ink" aria-hidden="true">
+                <img src={colophonSealedArt(way)} alt="" onerror={() => (inkMissing = [...inkMissing, way])} />
+                <img class="crawl" src={colophonSealedArt(way)} alt="" />
+              </div>
+            {/if}
+          </div>
+          {#if shown}
+            <div class="caption" in:fade={{ duration: reduced ? 0 : 900, delay: reduced ? 0 : 500 }}>
+              <p>{t(`colophon.ways.${way}.text`)}</p>
+            </div>
+          {:else}
+            <div class="caption">
+              <p class="unsettled">{t('colophon.sealed')}</p>
+              <button
+                type="button"
+                class="skill"
+                disabled={busy || !actor.isOwner || view.colophonRead}
+                data-tooltip={t('colophon.rollTip', { dc: String(COLOPHON_DC) })}
+                onclick={() => run(() => rollColophon(actor, way))}
+              >
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                {t('colophon.read')} <b>{skillMod('arcana')}</b>
+              </button>
+              <p class="spent" class:hidden={!view.colophonRead} aria-hidden={!view.colophonRead}>{t('colophon.readSpent')}</p>
+            </div>
+          {/if}
+        </li>
+      {/each}
+    </ul>
   </section>
   </div>
 </div>
@@ -548,7 +556,7 @@
 
   /* Sections */
   section {
-    padding-top: 1.1rem;
+    padding: 1.1rem 0;
   }
 
   .section-head {
@@ -608,7 +616,7 @@
 
   .spells li {
     display: grid;
-    grid-template-columns: 30px minmax(8rem, 1fr) auto;
+    grid-template-columns: 36px minmax(8rem, 1fr) auto;
     gap: 0.6rem;
     align-items: center;
     padding: 0.4rem 0;
@@ -619,7 +627,7 @@
 
   .sigil {
     display: block;
-    width: 30px;
+    width: 36px;
     height: auto;
     margin: 0;
     padding: 0;
@@ -631,7 +639,7 @@
   .sigil img {
     width: 100%;
     border: none;
-    opacity: 0.75;
+    filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6));
   }
 
   button.sigil {
@@ -639,13 +647,11 @@
   }
 
   button.sigil:hover img {
-    opacity: 1;
-    filter: drop-shadow(0 0 4px rgb(180 142 240 / 0.6));
+    filter: drop-shadow(0 0 4px rgb(180 142 240 / 0.7));
   }
 
   .learned .sigil img {
-    opacity: 1;
-    filter: brightness(1.4) saturate(1.5) hue-rotate(-14deg) drop-shadow(0 0 2px rgb(180 142 240 / 0.3));
+    filter: drop-shadow(0 0 3px rgb(180 142 240 / 0.45));
   }
 
   .spell-name {
@@ -747,35 +753,47 @@
 
   .ways {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1rem;
     margin-top: 0.6rem;
   }
 
   .ways li {
     display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 0.45rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 0.5rem;
+    width: min(100%, 440px);
+    min-width: min(100%, 240px);
+    padding: 0.6rem;
+    border: 1px solid var(--rule);
+    background: rgb(255 255 255 / 0.02);
   }
 
-  /* Too narrow for three legible columns: stack the pages, each kept to a readable size. */
-  @container (max-width: 420px) {
+  /* Three cards at their 240px minimum, plus the gaps between them. */
+  @container (min-width: 752px) {
     .ways {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: center;
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
     }
 
     .ways li {
-      width: min(100%, 240px);
+      width: auto;
     }
+  }
+
+  .ways header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 30px;
   }
 
   .plate {
     position: relative;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border: 1px solid var(--rule);
     background: rgb(226 208 172 / 0.18);
   }
 
@@ -791,7 +809,7 @@
   }
 
   .miniature img,
-  .plate .ink {
+  .plate .ink img {
     display: block;
     width: 100%;
     height: 100%;
@@ -803,19 +821,28 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    filter: url(#kct-ink-crawl);
     transition: opacity 1.4s ease-in;
   }
 
-  .shown .plate .ink {
-    opacity: 0;
+  .plate .ink img {
+    position: absolute;
+    inset: 0;
   }
 
-  .plate .sigil {
-    position: absolute;
-    top: 0.3rem;
-    right: 0.3rem;
-    z-index: 1;
+  /* The warped copy fades out toward the edges, clear for half the warp's scale, so a still margin of the page beneath holds the outline. */
+  .ink .crawl {
+    filter: url(#kct-ink-crawl);
+    mask-image:
+      linear-gradient(to right, transparent 16px, #000 calc(16px + 12%), #000 calc(88% - 16px), transparent calc(100% - 16px)),
+      linear-gradient(to bottom, transparent 16px, #000 calc(16px + 10%), #000 calc(90% - 16px), transparent calc(100% - 16px));
+    mask-composite: intersect;
+  }
+
+  /* Hidden once faded, so a revealed page stops paying for the crawl it no longer shows. */
+  .shown .plate .ink {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.4s ease-in, visibility 0s linear 1.4s;
   }
 
   .caption {
@@ -823,12 +850,31 @@
     flex-direction: column;
     gap: 0.35rem;
     align-items: flex-start;
-    padding: 0.45rem 0.55rem;
-    border: 1px solid var(--rule);
   }
 
   .ways h3 {
-    margin-bottom: 0.1rem;
+    margin: 0;
+    border: none;
+    color: var(--bone);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .caption .skill {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
+  /* Holds its line while hidden, so the caption doesn't shift when the day's read is spent. */
+  .caption .spent {
+    color: var(--faded);
+    font-size: 0.8rem;
+  }
+
+  .caption .spent.hidden {
+    visibility: hidden;
   }
 
   .ways p {
@@ -843,8 +889,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     .plate .ink {
-      filter: none;
       transition: none;
+    }
+
+    .ink .crawl {
+      display: none;
     }
   }
 

@@ -184,6 +184,15 @@ export async function crown(actor: Actor): Promise<void> {
   await awaken(actor);
 }
 
+/** A fresh Codex Awakened effect re-grants every power action, linked to it so revoking mastery still removes them. */
+export async function renewAwakening(actor: Actor): Promise<void> {
+  const awakened = itemsOf(actor)
+    .filter((i) => i.sourceId?.endsWith(AWAKENED_ID))
+    .map((i) => i.id);
+  if (awakened.length) await actor.deleteEmbeddedDocuments('Item', awakened);
+  await actor.createEmbeddedDocuments('Item', [await effectSource(AWAKENED_ID)] as never);
+}
+
 /** The GM grants or revokes mastery by hand, for readers who mastered the Codex before the module tracked it. */
 export async function setMastery(actor: Actor, master: boolean): Promise<void> {
   if (!game.user.isGM || master === isMaster(actor)) return;
