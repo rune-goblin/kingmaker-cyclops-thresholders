@@ -19,6 +19,9 @@ import { registerThinning } from './thinning';
 import { getLoosed, registerRift } from './rift';
 import { registerColophon } from './colophon';
 import { registerRegardTrack } from './regard-track';
+import { registerNameAnswer } from './glimpse';
+import { registerPages, togglePages } from './pages';
+import { mountPageCounter } from './ui/pageCounter';
 
 interface ModuleApi {
   version: string;
@@ -32,6 +35,7 @@ interface ModuleApi {
   burnCodex: () => Promise<void>;
   openCodex: (event?: Event) => void;
   watcher: () => Promise<void>;
+  togglePages: () => Promise<void>;
   loosed: typeof getLoosed;
 }
 
@@ -160,6 +164,9 @@ registerThinning();
 registerRift();
 registerColophon();
 registerRegardTrack();
+registerNameAnswer();
+registerPages();
+mountPageCounter();
 
 Hooks.once('ready', () => {
   const module = game.modules.get(MODULE_ID);
@@ -176,6 +183,7 @@ Hooks.once('ready', () => {
     burnCodex: runBurn,
     openCodex: openCodexFrom,
     watcher: runWatcher,
+    togglePages,
     loosed: getLoosed,
   };
   // `api` is the Foundry convention for a public API, but isn't a typed field on Module.

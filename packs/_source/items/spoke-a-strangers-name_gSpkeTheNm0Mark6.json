@@ -25,7 +25,7 @@
   "system": {
     "badge": null,
     "description": {
-      "value": "<p>In a Glimpse from the Codex you spoke a stranger's name, and something answers to it. The Unbound Reader always knows where you are, and you can speak the name aloud to unbalance it. The Waycarver's abilities press harder on you.</p>",
+      "value": "<p>In a Glimpse from the Codex you spoke a stranger's name, and something answers to it. The Unbound Reader always knows where you are, and you can speak the name aloud to unbalance it. The Waycarver's abilities press harder on you. The name holds until something answers to it: the mark ends when your next encounter with a Herald or the Waycarver ends.</p>",
       "gm": ""
     },
     "duration": {
@@ -42,7 +42,18 @@
       "remaster": true,
       "title": "Kingmaker: Cyclops Thresholders"
     },
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": "saving-throw",
+        "type": "circumstance",
+        "value": -2,
+        "predicate": [
+          "origin:codex-waycarver"
+        ],
+        "label": "Spoke a Stranger's Name"
+      }
+    ],
     "slug": "effect-spoke-a-strangers-name",
     "start": {
       "initiative": null,

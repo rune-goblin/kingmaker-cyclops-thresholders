@@ -3,7 +3,7 @@
   "_key": "!actors!cdxAwknHzrd16Tnt",
   "name": "The Codex Resists",
   "type": "hazard",
-  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/portraits/the-codex-resists.webp",
   "_stats": {
     "coreVersion": "14.361",
     "systemId": "pf2e",
@@ -20,9 +20,9 @@
       "hasHealth": true,
       "hp": {
         "details": "only fire damage harms it",
-        "max": 130,
+        "max": 250,
         "temp": 0,
-        "value": 130
+        "value": 250
       },
       "immunities": [
         {
@@ -78,7 +78,7 @@
     "creatureType": "",
     "details": {
       "description": "<p>When the Waycarver steps through the rift, the tentacles that bind the Codex of the Coterminous Gate thicken and uncoil. The book stays a book, but it means to survive: the tentacles lash at anyone who tries to burn it.</p>",
-      "disable": "<p>Burn the Pages @Check[arcana,occultism,religion|dc:42|name:Burn the Pages|overrideTraits:concentrate,manipulate] six times; a critical success counts as two. Each attempt takes two actions (concentrate, manipulate) and requires holding the Codex and an open flame. On a critical failure the tentacles lash back and the burner suffers a Glimpse from the Codex.</p>",
+      "disable": "<p>Destroy the Pages six times; a critical success counts as two. Each attempt takes two actions and requires holding the Codex. Burn them with an open flame and @Check[arcana,occultism,religion|dc:42|name:Destroy the Pages|overrideTraits:concentrate,manipulate|options:codex-destroy-pages]{Arcana, Occultism or Religion} (concentrate, manipulate), or tear them out by strength or a deft blade with @Check[athletics,thievery|dc:47|name:Destroy the Pages|overrideTraits:manipulate|options:codex-destroy-pages]{Athletics or Thievery} (manipulate); in the open rift torn pages don't grow back. On a critical failure the tentacles lash back and the creature suffers a Glimpse from the Codex.</p><p>The @UUID[Compendium.kingmaker-cyclops-thresholders.macros.Macro.kmcycPageCount01]{page counter} shows everyone how many pages are gone. The module counts each check and shows the counter when the Codex rolls initiative.</p>",
       "isComplex": true,
       "level": {
         "value": 19
@@ -89,7 +89,7 @@
         "title": "Kingmaker: Cyclops Thresholders"
       },
       "reset": "<p>If the Waycarver is driven off before the Codex burns, the tentacles shrink back around the cover and the hazard resets. The Codex never resists a reader who has mastered it. Its Hit Points and disable progress return.</p>",
-      "routine": "<p>(2 actions) The Codex makes two tentacle Strikes. It strikes whoever holds it or tried to Burn the Pages since its last turn, and otherwise the nearest creature that isn't a herald or the Waycarver. It never attacks the heralds or the Waycarver.</p>"
+      "routine": "<p>(2 actions) If two or more creatures it can attack are within 15 feet, the Codex uses Flailing Tentacles. Otherwise it makes two tentacle Strikes against whoever holds it or tried to Destroy the Pages since its last turn, or else the nearest creature within reach. It never attacks the heralds or the Waycarver.</p>"
     },
     "saves": {
       "fortitude": {
@@ -136,7 +136,7 @@
     "appendNumber": false,
     "prependAdjective": false,
     "texture": {
-      "src": "modules/kingmaker-cyclops-thresholders/assets/icons/codex-of-the-coterminous-gate.webp",
+      "src": "modules/kingmaker-cyclops-thresholders/assets/tokens/the-codex-resists.webp",
       "scaleX": 1,
       "scaleY": 1,
       "anchorX": 0.5,
@@ -331,7 +331,7 @@
         },
         "category": null,
         "description": {
-          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Trigger</strong> A creature within 15 feet begins to Burn the Pages.</p><hr /><p><strong>Effect</strong> A tentacle lashes at the creature: the Codex makes a tentacle Strike against it. On a hit, the creature's attempt to Burn the Pages is disrupted.</p>"
+          "value": "<p><strong>Frequency</strong> once per round</p><p><strong>Trigger</strong> A creature within 15 feet begins to Destroy the Pages.</p><hr /><p><strong>Effect</strong> A tentacle lashes at the creature: the Codex makes a tentacle Strike against it. On a hit, the creature's attempt is disrupted.</p>"
         },
         "publication": {
           "license": "ORC",
@@ -360,6 +360,48 @@
       "_key": "!actors.items!cdxAwknHzrd16Tnt.sNtchBck0Cdx0016"
     },
     {
+      "_id": "fLlngTntcCdx0017",
+      "img": "systems/pf2e/icons/actions/TwoActions.webp",
+      "name": "Flailing Tentacles",
+      "sort": 350000,
+      "system": {
+        "actionType": {
+          "value": "action"
+        },
+        "actions": {
+          "value": 2
+        },
+        "category": null,
+        "description": {
+          "value": "<p>The tentacles thrash in every direction at once. The Codex makes a tentacle Strike against each creature within 15 feet, except the heralds and the Waycarver. Each attack counts toward its multiple attack penalty, but the penalty doesn't increase until all the attacks are made.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!cdxAwknHzrd16Tnt.fLlngTntcCdx0017"
+    },
+    {
       "_id": "fRBrns0Cdx000016",
       "img": "systems/pf2e/icons/actions/Passive.webp",
       "name": "Only Fire Burns It",
@@ -373,7 +415,7 @@
         },
         "category": null,
         "description": {
-          "value": "<p>Only fire damages the Codex. When its Hit Points reach 0, it burns away, exactly as if the party had Burned the Pages six times.</p>"
+          "value": "<p>Only fire damages the Codex. When its Hit Points reach 0, it burns away, exactly as if the party had Destroyed the Pages six times, and the page counter shows every page gone.</p>"
         },
         "publication": {
           "license": "ORC",

@@ -425,7 +425,13 @@
           "remaster": true,
           "title": "Kingmaker: Cyclops Thresholders"
         },
-        "rules": [],
+        "rules": [
+          {
+            "key": "RollOption",
+            "domain": "all",
+            "option": "self:codex-waycarver"
+          }
+        ],
         "slug": null,
         "traits": {
           "rarity": "common",

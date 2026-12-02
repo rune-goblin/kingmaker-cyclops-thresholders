@@ -72,6 +72,14 @@
         "chat": "The Codex burns away. A door slams far overhead, the rift seals, and the spheres are gone."
       }
     },
+    "pages": {
+      "name": "Destroy the Pages",
+      "count": "{destroyed} of {total} pages destroyed",
+      "finished": "The last page goes. The Codex of the Coterminous Gate is destroyed.",
+      "gmSet": "GM: set {destroyed} pages destroyed",
+      "gmReset": "GM: restore every page",
+      "gmHide": "GM: hide the page counter"
+    },
     "learn": {
       "result": "{actor} tried to learn {spell} ({rank}th rank): {outcome}. Materials {gp} gp. Regard +{cost}, now {regard}.",
       "action": "Learn a Spell",
@@ -118,7 +126,8 @@
         "strangersName": {
           "name": "Stranger's Name",
           "text": "{actor} speaks a stranger's name.",
-          "cost": "Frightened 1 for 24 hours. Something will answer to the name."
+          "cost": "Frightened 1 for 24 hours. Something will answer to the name.",
+          "answered": "The name is answered, and its echo fades. {actors} no longer carry it."
         },
         "returnedGaze": {
           "name": "Returned Gaze",

@@ -37,3 +37,45 @@ export async function glimpse(actor: Actor): Promise<{ regard: number; items: st
     : [];
   return { regard: entry.regard ?? 0, items: created.map((i) => i.id!) };
 }
+
+const NAME_MARK = 'gSpkeTheNm0Mark6';
+/** The Heralds and the Waycarver: the creatures that answer to a stranger's name. */
+const ANSWERERS = ['P4cAGDkQdl3sHx33', '1ZSlTAdT708g73gV', 'DyehX1VeIYFA1byI', 'ktwGioTilMQNi8CB'];
+
+export function answersToName(source: string | null | undefined): boolean {
+  return ANSWERERS.some((id) => source === `Compendium.${MODULE_ID}.actors.Actor.${id}`);
+}
+
+interface SourcedDoc {
+  _stats?: { compendiumSource?: string | null };
+  flags?: { core?: { sourceId?: string } };
+}
+
+function sourceOf(doc: SourcedDoc | null | undefined): string | null {
+  return doc?._stats?.compendiumSource ?? doc?.flags?.core?.sourceId ?? null;
+}
+
+/**
+ * A stranger's name holds until something answers to it: when an encounter with a Herald or the Waycarver ends,
+ * every combatant who carried the name is free of it. A marked character who missed that fight keeps the mark.
+ */
+export function registerNameAnswer(): void {
+  Hooks.on('deleteCombat', ((combat: Combat) => {
+    if (!game.users.activeGM?.isSelf) return;
+    const actors = [...combat.combatants].flatMap((c) => (c.actor ? [c.actor as unknown as Actor] : []));
+    if (!actors.some((actor) => answersToName(sourceOf(actor as unknown as SourcedDoc)))) return;
+    void (async () => {
+      const freed: string[] = [];
+      for (const actor of new Set(actors)) {
+        const marks = [...actor.items].filter((i) => sourceOf(i as unknown as SourcedDoc)?.endsWith(NAME_MARK)).map((i) => i.id!);
+        if (!marks.length) continue;
+        await actor.deleteEmbeddedDocuments('Item', marks);
+        freed.push(actor.name ?? '');
+      }
+      if (!freed.length) return;
+      await ChatMessage.create({
+        content: `<p>${game.i18n.format(`${MODULE_ID}.learn.glimpse.strangersName.answered`, { actors: freed.join(', ') })}</p>`,
+      });
+    })().catch((error: unknown) => console.error(`${MODULE_ID} | Clearing the stranger's name failed`, error));
+  }) as never);
+}
