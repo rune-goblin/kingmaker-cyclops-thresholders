@@ -77,8 +77,8 @@
     },
     "creatureType": "",
     "details": {
-      "description": "<p>When the Waycarver steps through the rift, the tentacles that bind the Codex of the Coterminous Gate thicken and uncoil. The book stays a book, but it means to survive: the tentacles lash at anyone who tries to burn it.</p>",
-      "disable": "<p>Destroy the Pages six times; a critical success counts as two. Each attempt takes two actions and requires holding the Codex. Burn them with an open flame and @Check[arcana,occultism,religion|dc:42|name:Destroy the Pages|overrideTraits:concentrate,manipulate|options:codex-destroy-pages]{Arcana, Occultism or Religion} (concentrate, manipulate), or tear them out by strength or a deft blade with @Check[athletics,thievery|dc:47|name:Destroy the Pages|overrideTraits:manipulate|options:codex-destroy-pages]{Athletics or Thievery} (manipulate); in the open rift torn pages don't grow back. On a critical failure the tentacles lash back and the creature suffers a Glimpse from the Codex.</p><p>The @UUID[Compendium.kingmaker-cyclops-thresholders.macros.Macro.kmcycPageCount01]{page counter} shows everyone how many pages are gone. The module counts each check and shows the counter when the Codex rolls initiative.</p>",
+      "description": "<p>When the Waycarver steps through the rift, the tentacles that bind the Codex of the Coterminous Gate thicken and uncoil. The book stays a book, but it means to survive: the tentacles lash at anyone who tries to destroy it.</p>",
+      "disable": "<p>Destroy the Pages six times; a critical success counts as two. Each attempt takes two actions. Erase them, reading Foras's script back against itself, with @Check[arcana,occultism,religion|dc:42|name:Erase the Pages|overrideTraits:concentrate,manipulate|options:codex-destroy-pages]{Arcana, Occultism or Religion} (concentrate, manipulate); this requires being adjacent to the Codex, held or loose. Or tear them out by strength or a deft blade with @Check[athletics,thievery|dc:47|name:Tear the Pages|overrideTraits:manipulate|options:codex-destroy-pages]{Athletics or Thievery} (manipulate); this requires holding the Codex. In the open rift, lost pages don't come back. On a critical failure the tentacles lash back and the creature suffers a Glimpse from the Codex.</p><p>The @UUID[Compendium.kingmaker-cyclops-thresholders.macros.Macro.kmcycPageCount01]{page counter} shows everyone how many pages are gone. The module counts each check and shows the counter when the Codex rolls initiative.</p>",
       "isComplex": true,
       "level": {
         "value": 19
@@ -89,7 +89,7 @@
         "title": "Kingmaker: Cyclops Thresholders"
       },
       "reset": "<p>If the Waycarver is driven off before the Codex burns, the tentacles shrink back around the cover and the hazard resets. The Codex never resists a reader who has mastered it. Its Hit Points and disable progress return.</p>",
-      "routine": "<p>(2 actions) If two or more creatures it can attack are within 15 feet, the Codex uses Flailing Tentacles. Otherwise it makes two tentacle Strikes against whoever holds it or tried to Destroy the Pages since its last turn, or else the nearest creature within reach. It never attacks the heralds or the Waycarver.</p>"
+      "routine": "<p>(2 actions) If a creature holds the Codex, it uses Break Free. Otherwise it uses Flailing Tentacles. It never attacks the heralds or the Waycarver, and it lies still in their hands.</p>"
     },
     "saves": {
       "fortitude": {
@@ -400,6 +400,48 @@
       },
       "effects": [],
       "_key": "!actors.items!cdxAwknHzrd16Tnt.fLlngTntcCdx0017"
+    },
+    {
+      "_id": "wRnchFr0Cdx00018",
+      "img": "systems/pf2e/icons/actions/TwoActions.webp",
+      "name": "Break Free",
+      "sort": 375000,
+      "system": {
+        "actionType": {
+          "value": "action"
+        },
+        "actions": {
+          "value": 2
+        },
+        "category": null,
+        "description": {
+          "value": "<p>Whoever holds the Codex when it awakens counts as grappling it. Anyone else must @UUID[Compendium.pf2e.actionspf2e.Item.PMbdMWc2QroouFGD]{Grapple} it (Fortitude DC 42) to take hold of it. The Codex twists to break free, and its holder attempts @Check[athletics|against:fortitude|rollerRole:target|name:Break Free] to keep their grip.</p><hr /><p><strong>Success</strong> The holder keeps their grip.</p><p><strong>Failure</strong> The Codex drops into a space adjacent to its holder and scurries 10 feet toward the Waycarver.</p><p><strong>Critical Failure</strong> As failure, but the Codex scurries 20 feet.</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Kingmaker: Cyclops Thresholders"
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "pf2e",
+        "systemVersion": "8.6.1",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!cdxAwknHzrd16Tnt.wRnchFr0Cdx00018"
     },
     {
       "_id": "fRBrns0Cdx000016",

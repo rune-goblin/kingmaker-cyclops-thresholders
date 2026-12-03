@@ -40,7 +40,7 @@
       "guide": "GM guide: Regard and Omens",
       "playerGuide": "Regard and its omens",
       "track": "Regard {regard} of {max}: {omen}",
-      "counterText": "<p>The party's Regard, 0 to 20: one bead in the crystal eye per point. The GM left-clicks the badge to add Regard and right-clicks to remove it.</p><p>The reader bears Beyond the Spheres, which changes at each omen.</p>",
+      "counterText": "<p>A party member reads the Codex of the Coterminous Gate. Servants of the Old Ones look on.</p>",
       "omens": {
         "stirring": {
           "name": "There's something...",
