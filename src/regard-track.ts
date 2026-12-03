@@ -27,7 +27,7 @@ export function trackStretches(regard: number): TrackStretch[] {
       reached: regard >= omen.at,
       current: i === current,
     };
-  });
+  }).filter((s) => s.beads.length > 0);
 }
 
 function omenName(key: string): string {

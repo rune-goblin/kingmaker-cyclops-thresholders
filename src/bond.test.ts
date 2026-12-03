@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Away, dueBack, wakes } from './bond';
+import { type Away, dueBack, reclaims, stashCosts, wakes } from './bond';
 
 const left = (holder: string, day: number): Away => ({ holder, day, item: { name: 'Codex' } });
 
@@ -42,5 +42,34 @@ describe('wakes', () => {
 
   it('has nothing to wake when no Codex sleeps', () => {
     expect(wakes(0, 1, false)).toBe(false);
+  });
+});
+
+describe('reclaims', () => {
+  it('sends the Codex back to its reader when it lands in the party stash', () => {
+    expect(reclaims(false, true)).toBe(true);
+  });
+
+  it('lets another party member take it', () => {
+    expect(reclaims(true, true)).toBe(false);
+  });
+
+  it('leaves a Codex that went nowhere near the stash to the usual bond', () => {
+    expect(reclaims(false, false)).toBe(false);
+  });
+});
+
+describe('stashCosts', () => {
+  it('costs Regard the first time each day a murmuring Codex is stashed', () => {
+    expect(stashCosts(3, undefined, 10)).toBe(true);
+    expect(stashCosts(3, 9, 10)).toBe(true);
+  });
+
+  it('costs nothing for further tries the same day', () => {
+    expect(stashCosts(3, 10, 10)).toBe(false);
+  });
+
+  it('costs nothing while the Codex sleeps at Regard 0', () => {
+    expect(stashCosts(0, undefined, 10)).toBe(false);
   });
 });

@@ -6,7 +6,7 @@ describe('trackStretches', () => {
     const stretches = trackStretches(0);
 
     expect(stretches.map((s) => [s.key, s.at, s.beads.length])).toEqual([
-      ['quiet', 0, 4],
+      ['quiet', 1, 4],
       ['glance', 5, 5],
       ['heralds', 10, 5],
       ['thinning', 15, 5],
@@ -39,6 +39,11 @@ describe('trackStretches', () => {
         .filter((s) => s.current)
         .map((s) => s.key),
     ).toEqual(['rift']);
+  });
+
+  it('leaves the bead-less zero state off the track', () => {
+    expect(trackStretches(0).map((s) => s.key)).not.toContain('stirring');
+    expect(trackStretches(0).filter((s) => s.current)).toEqual([]);
   });
 
   it('lights only the Murmur before the Glance', () => {

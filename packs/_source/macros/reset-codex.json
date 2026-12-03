@@ -1,0 +1,13 @@
+{
+  "_id": "kmcycResetCodex1",
+  "_key": "!macros!kmcycResetCodex1",
+  "name": "Reset Codex Data",
+  "type": "script",
+  "img": "icons/magic/time/arrows-circling-pink.webp",
+  "scope": "global",
+  "command": "game.modules.get('kingmaker-cyclops-thresholders')?.api?.resetCodex();",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

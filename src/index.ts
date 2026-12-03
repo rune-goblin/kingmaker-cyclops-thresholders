@@ -15,6 +15,7 @@ import { registerPowers } from './powers';
 import { openCodexFrom, registerCodexOpener, registerCodexSheet, registerLearnLinks, registerOpenPageAction, runWatcher } from './codex';
 import { refreshCodex } from './treasure';
 import { registerFracture } from './fracture';
+import { resetCodex } from './reset';
 import { registerThinning } from './thinning';
 import { getLoosed, registerRift } from './rift';
 import { registerColophon } from './colophon';
@@ -33,6 +34,7 @@ interface ModuleApi {
   markHelixRooms: () => Promise<void>;
   regard: { get: () => number; set: (value: number) => Promise<void>; add: (amount: number) => Promise<void> };
   burnCodex: () => Promise<void>;
+  resetCodex: () => Promise<void>;
   openCodex: (event?: Event) => void;
   watcher: () => Promise<void>;
   togglePages: () => Promise<void>;
@@ -181,6 +183,7 @@ Hooks.once('ready', () => {
     markHelixRooms: runHelix,
     regard: { get: getRegard, set: setRegard, add: addRegard },
     burnCodex: runBurn,
+    resetCodex,
     openCodex: openCodexFrom,
     watcher: runWatcher,
     togglePages,

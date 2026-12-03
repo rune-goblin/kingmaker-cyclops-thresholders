@@ -23,6 +23,8 @@ export interface Dormant {
 interface BondState {
   away?: Away[];
   dormant?: Dormant | null;
+  /** The day a try to stash the Codex last cost Regard. */
+  stashed?: number;
 }
 
 /** The murmur starting again wakes a sleeping Codex. */
@@ -108,6 +110,40 @@ async function wake(): Promise<void> {
   await ChatMessage.create({ content: t('stirs', { actor: holder?.name ?? '' }), whisper: gmIds() });
 }
 
+/** The party stash is no place to be rid of the Codex: unless another member took it, it goes back to its reader. */
+export function reclaims(memberHolds: boolean, stashHolds: boolean): boolean {
+  return stashHolds && !memberHolds;
+}
+
+/** Trying to set aside a murmuring Codex costs Regard, at most once a day so stray drags don't pile up. */
+export function stashCosts(regard: number, lastDay: number | undefined, day: number): boolean {
+  return regard > 0 && lastDay !== day;
+}
+
+async function reclaim(holder: Actor, source: Record<string, unknown>): Promise<boolean> {
+  const party = partyActors();
+  const stash = party.find((p) => !p.member)?.actor;
+  const copies = stash ? ([...stash.items] as unknown as (ItemView & { toObject(): Record<string, unknown> })[]).filter(isCodex) : [];
+  const memberHolds = party.some((p) => p.member && holdsCodex(p.actor));
+  if (!stash || !reclaims(memberHolds, copies.length > 0)) return false;
+  const data = copies[0].toObject();
+  const item = { ...data, _id: source._id, system: { ...(data.system as object), containerId: null } };
+  // Back with its old id first, so the stash's delete finds the reader holding it and leaves the bond alone.
+  await holder.createEmbeddedDocuments('Item', [item] as never, { keepId: true } as never);
+  await stash.deleteEmbeddedDocuments('Item', copies.map((c) => c.id));
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor: holder }),
+    content: `<p>${t('reclaimed', { actor: holder.name ?? '' })}</p>`,
+  });
+  const day = today();
+  if (stashCosts(getRegard(), getState().stashed, day)) {
+    await setState({ stashed: day });
+    await addRegard(1);
+    await ChatMessage.create({ content: t('stashCost', { actor: holder.name ?? '', regard: String(getRegard()) }), whisper: gmIds() });
+  }
+  return true;
+}
+
 /** Every actor outside the party, including unlinked tokens, that could be holding the Codex. */
 function outsiders(): Actor[] {
   const actors: Actor[] = game.actors.filter((a) => !isPartyActor(a));
@@ -150,15 +186,33 @@ async function bringBack(rested: boolean): Promise<void> {
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;
+let muted = 0;
+
+/** Run a task whose Codex deletions the bond should ignore, such as a GM reset. */
+export async function withoutBond(task: () => Promise<void>): Promise<void> {
+  muted++;
+  try {
+    await task();
+  } finally {
+    muted--;
+  }
+}
 
 function onDeleteItem(item: ItemView & { parent?: unknown; toObject(): Record<string, unknown> }): void {
-  if (!isActiveGM() || !isCodex(item)) return;
+  if (muted || !isActiveGM() || !isCodex(item)) return;
   const holder = item.parent;
   if (!(holder instanceof Actor) || !isPartyActor(holder)) return;
   const source = item.toObject();
   const part = getRegard() === 0 ? sleep : leave;
   clearTimeout(timer);
-  timer = setTimeout(() => queue(() => part(holder, source)), SETTLE_MS);
+  timer = setTimeout(
+    () =>
+      queue(async () => {
+        if (holder.type !== 'party' && (await reclaim(holder, source))) return;
+        await part(holder, source);
+      }),
+    SETTLE_MS,
+  );
 }
 
 export function registerBond(): void {

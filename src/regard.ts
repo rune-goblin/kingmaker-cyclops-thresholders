@@ -33,8 +33,9 @@ export const OMENS: readonly {
   img: string;
   encounter?: readonly string[];
 }[] = [
+  { at: 0, key: 'stirring', img: `${ASSETS}/icons/regard/regard-00.webp` },
   {
-    at: 0,
+    at: 1,
     key: 'quiet',
     img: 'icons/magic/perception/eye-tendrils-web-purple.webp',
   },
@@ -98,7 +99,8 @@ export interface Holder {
   carries: boolean;
   /** Learned at least one of the Codex's spells. */
   studied: boolean;
-  omens: (Effect & { text: string; gm: string })[];
+  /** `icon`: the omen still shows on the token, beside the counter that already does. */
+  omens: (Effect & { text: string; gm: string; icon?: boolean })[];
   /** Hidden: a counter from before players could see the Regard. */
   counters: (Effect & {
     value: number;
@@ -145,7 +147,8 @@ export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: 
       firstOmen.name !== omen.name ||
       firstOmen.img !== omen.img ||
       firstOmen.text !== omen.text ||
-      firstOmen.gm !== omen.gm
+      firstOmen.gm !== omen.gm ||
+      firstOmen.icon
     ) {
       plan.update.push({
         _id: firstOmen.id,
@@ -153,6 +156,7 @@ export function planRegard(holders: Holder[], regard: number, omen: Omen, gate: 
         img: omen.img,
         'system.description.value': omen.text,
         'system.description.gm': omen.gm,
+        'system.tokenIcon.show': false,
       });
     }
 
@@ -193,6 +197,7 @@ export interface ItemView {
     badge?: { value?: number } | null;
     description?: { value?: string; gm?: string };
     unidentified?: boolean;
+    tokenIcon?: { show?: boolean };
   };
 }
 
@@ -268,6 +273,7 @@ function holderOf(actor: Actor, member: boolean): Holder {
         ...effect(i),
         text: i.system.description?.value ?? '',
         gm: i.system.description?.gm ?? '',
+        icon: !!i.system.tokenIcon?.show,
       })),
     counters: items
       .filter((i) => slugOf(i) === COUNTER_SLUG)
@@ -346,6 +352,24 @@ function isActiveGM(): boolean {
   return !!game.users.activeGM?.isSelf;
 }
 
+/** Sync at once, after any sync already under way, so a caller can read the effects it leaves. */
+function syncNow(): Promise<void> {
+  clearTimeout(timer);
+  running = running.then(sync).catch((error: unknown) => console.error(`${MODULE_ID} | Regard sync failed`, error));
+  return running;
+}
+
+/** Links to the omen each reader now bears, so the GM opens the effect itself; the bare name when nobody bears it. */
+function omenLinks(name: string): string {
+  const borne = partyActors()
+    .filter((p) => p.member)
+    .flatMap(({ actor }) =>
+      ([...actor.items] as unknown as (ItemView & { uuid: string })[]).filter((i) => slugOf(i) === OMEN_SLUG).map((i) => ({ actor, item: i })),
+    );
+  if (!borne.length) return name;
+  return borne.map(({ actor, item }) => `@UUID[${item.uuid}]{${borne.length > 1 ? `${name}: ${actor.name}` : name}}`).join(', ');
+}
+
 export interface RegardOptions {
   /** The one encounter omen this change brings, skipping any others it passes. */
   only?: string;
@@ -358,8 +382,9 @@ export async function setRegard(value: number, options: RegardOptions = {}): Pro
   await game.settings.set(MODULE_ID as never, SETTING as never, after as never);
   if (omenIndex(after) !== omenIndex(before)) {
     const omen = omenFor(after);
+    if (isActiveGM()) await syncNow();
     await ChatMessage.create({
-      content: [`<p>${game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omen.name })}</p>`, guideLink()].join(''),
+      content: [`<p>${game.i18n.format(`${MODULE_ID}.regard.reached`, { regard: String(after), omen: omenLinks(omen.name) })}</p>`, guideLink()].join(''),
       whisper: game.users.filter((u) => u.isGM).map((u) => u.id!),
     });
   }
@@ -413,7 +438,16 @@ function onItemChange(item: ItemView & { parent?: unknown }): void {
   if (isCodex(item) || isTracker(item)) scheduleSync();
 }
 
+/** The effects panel lists every effect; the counter already shows the omen's eye there, so the omen stays on the sheet. */
+function hideOmenInPanel(_app: unknown, html: HTMLElement): void {
+  for (const el of html.querySelectorAll<HTMLElement>('.effect-item[data-item-uuid]')) {
+    const item = fromUuidSync(el.dataset.itemUuid!) as ItemView | null;
+    if (item && slugOf(item) === OMEN_SLUG) el.remove();
+  }
+}
+
 export function registerRegard(): void {
+  Hooks.on('renderEffectsPanel', hideOmenInPanel as never);
   Hooks.once('init', () => {
     game.settings.register(MODULE_ID as never, SETTING as never, {
       name: `${MODULE_ID}.regard.setting`,

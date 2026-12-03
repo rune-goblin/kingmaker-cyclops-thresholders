@@ -1,6 +1,11 @@
 {
   "kingmaker-cyclops-thresholders": {
     "gmOnly": "Only the GM can run this macro.",
+    "reset": {
+      "title": "Reset Codex Data",
+      "content": "Wipe every trace of the Codex from the world? Regard returns to 0, the gate reseals, every copy of the book and everything it gave the party is removed, including learned spells, powers, omens and Glimpses, and a fresh Codex goes back on Foras's worktable. This cannot be undone.",
+      "chat": "The Codex data is reset. A fresh Codex waits on Foras's worktable, or drag one from the compendium."
+    },
     "replaced": "Replaced {replaced} actor(s), refreshed {refreshed}, and updated {spells} spell(s) and {tokens} token(s).",
     "restored": "Restored {spells} pf2e spell(s) on {actors} cyclops actor(s) and {tokens} token(s).",
     "noneFound": "None of the chosen Kingmaker actors are in this world. Import the adventure first.",
@@ -37,6 +42,10 @@
       "track": "Regard {regard} of {max}: {omen}",
       "counterText": "<p>The party's Regard, 0 to 20: one bead in the crystal eye per point. The GM left-clicks the badge to add Regard and right-clicks to remove it.</p><p>The reader bears Beyond the Spheres, which changes at each omen.</p>",
       "omens": {
+        "stirring": {
+          "name": "There's something...",
+          "text": "<p>There's something...</p>"
+        },
         "quiet": {
           "name": "The Murmur",
           "text": "<p>The Codex of the Coterminous Gate has chosen you as its reader. It weighs more than its pages explain, and in quiet moments a murmur rises from between them, too faint to make out.</p>"
@@ -63,6 +72,8 @@
         "left": "{actor} lets go of the Codex. Far overhead, a door creaks.",
         "cost": "{actor} parted with the Codex: Regard +1, now {regard}. It returns to them the next day or at the party's next rest.",
         "returned": "The Codex lies among {actor}'s things again.",
+        "reclaimed": "The Codex cannot be set aside. {actor} finds it among their things again.",
+        "stashCost": "{actor} tried to set the Codex aside: Regard +1, now {regard}. Further tries cost nothing until tomorrow.",
         "stirs": "The murmur starts again, and somewhere the Codex stirs. It returns to {actor} the next day or at the party's next rest."
       },
       "burn": {

@@ -14,7 +14,7 @@ const current = {
 
 describe('omenIndex', () => {
   it('names the omen from its threshold up to the next', () => {
-    expect([0, 4, 5, 9, 10, 15, 19, 20].map(omenIndex)).toEqual([0, 0, 1, 1, 2, 3, 3, 4]);
+    expect([0, 1, 4, 5, 9, 10, 15, 19, 20].map(omenIndex)).toEqual([0, 1, 1, 2, 2, 3, 4, 4, 5]);
   });
 });
 
@@ -77,6 +77,7 @@ describe('planRegard', () => {
         img: 'glance.webp',
         'system.description.value': '<p>Clocks run wrong.</p>',
         'system.description.gm': '<p>Guide</p>',
+        'system.tokenIcon.show': false,
       },
       {
         _id: 'c1',
@@ -166,5 +167,13 @@ describe('canBurn', () => {
 
   it('has nothing left to burn once the Codex is gone', () => {
     expect(canBurn(MAX_REGARD, 'closed')).toBe(false);
+  });
+});
+
+describe('planRegard token icons', () => {
+  it('hides the omen on the token, where the counter already shows', () => {
+    const shown = { omens: [{ ...current.omens[0], icon: true }], counters: current.counters };
+    const [plan] = planRegard([holder('a', { carries: true, ...shown })], 7, glance);
+    expect(plan.update).toEqual([expect.objectContaining({ _id: 'o1', 'system.tokenIcon.show': false })]);
   });
 });
