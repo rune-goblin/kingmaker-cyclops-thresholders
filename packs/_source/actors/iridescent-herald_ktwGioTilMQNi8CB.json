@@ -1213,7 +1213,7 @@
       "_key": "!actors.items!ktwGioTilMQNi8CB.ge6Vw5e1s2CPpNkm",
       "name": "Temporal Fracture",
       "type": "spell",
-      "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+      "img": "modules/kingmaker-cyclops-thresholders/assets/icons/temporal-fracture.webp",
       "system": {
         "area": {
           "type": "emanation",

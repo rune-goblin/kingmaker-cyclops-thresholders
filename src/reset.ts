@@ -19,7 +19,7 @@ export const RESET_SETTINGS = [
 ] as const;
 
 /** Every actor flag the Codex leaves on a reader. */
-export const RESET_FLAGS = [LEARNED_FLAG, MASTER_FLAG, TRIES_FLAG, 'codexUsed', 'colophonRead', 'watcher'] as const;
+export const RESET_FLAGS = [LEARNED_FLAG, MASTER_FLAG, TRIES_FLAG, 'codexUsed', 'colophonRead', 'leanCasts', 'watcher'] as const;
 
 export interface ResetItem {
   id: string;

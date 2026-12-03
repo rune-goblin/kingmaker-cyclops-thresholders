@@ -88,7 +88,7 @@
         "remaster": true,
         "title": "Kingmaker: Cyclops Thresholders"
       },
-      "reset": "<p>If the Waycarver is driven off before the Codex burns, the tentacles shrink back around the cover and the hazard resets. The Codex never resists a reader who has mastered it. Its Hit Points and disable progress return.</p>",
+      "reset": "<p>If the Waycarver is slain before the Codex burns, the rift seals, the tentacles shrink back around the cover, and the hazard resets. The Codex returns to full Hit Points, its lost pages grow back, and nothing can damage it until a rift opens again. The Codex never resists a reader who has mastered it.</p>",
       "routine": "<p>(2 actions) If a creature holds the Codex, it uses Break Free. Otherwise it uses Flailing Tentacles. It never attacks the heralds or the Waycarver, and it lies still in their hands.</p>"
     },
     "saves": {

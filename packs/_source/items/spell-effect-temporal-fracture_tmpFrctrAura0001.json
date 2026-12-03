@@ -3,7 +3,7 @@
   "_key": "!items!tmpFrctrAura0001",
   "name": "Spell Effect: Temporal Fracture",
   "type": "effect",
-  "img": "icons/magic/time/hourglass-tilted-glowing-gold.webp",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/temporal-fracture.webp",
   "_stats": {
     "coreVersion": "14.361",
     "systemId": "pf2e",

@@ -1,4 +1,5 @@
 import { MODULE_ID } from './constants';
+import { LEAN_ID } from './lean';
 import { SPELLS, isMaster, renewAwakening } from './learn';
 import { addRegard, getRegard, holdsCodex } from './regard';
 import { isTeleportCast } from './thinning';
@@ -7,7 +8,6 @@ const ITEM_PACK = `${MODULE_ID}.items`;
 const USED_FLAG = 'codexUsed';
 const ENTRY_FLAG = 'openPage';
 const SPENT_FLAG = 'pageSpent';
-const LEAN_ID = 'cdxLeanDoorEfct1';
 const CODEX_IMG = `modules/${MODULE_ID}/assets/icons/codex-of-the-coterminous-gate.webp`;
 
 export const POWERS = ['openPage', 'lean', 'passage'] as const;

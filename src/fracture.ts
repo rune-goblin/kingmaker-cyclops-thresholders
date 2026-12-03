@@ -1,3 +1,4 @@
+import { castDC } from './cast';
 import { MODULE_ID } from './constants';
 import { effectSource } from './glimpse';
 import { statistic } from './reading';
@@ -23,7 +24,7 @@ interface EffectView {
   id: string;
   type: string;
   sourceId: string | null;
-  flags: { pf2e?: { aura?: { origin?: string } } };
+  flags: { pf2e?: { aura?: { origin?: string } } } & Record<string, { dc?: number | null } | undefined>;
   system: { context?: { origin?: { item?: string | null; token?: string | null } } | null };
   delete(): Promise<unknown>;
 }
@@ -59,8 +60,10 @@ function auraOf(caster: Actor): EffectView | undefined {
   return effects(caster).find((e) => e.sourceId === CASTER_UUID);
 }
 
-/** The DC of the copy that was cast, else of any copy the caster knows. */
+/** The DC the cast's card fixed, else that of the copy that was cast, else of any copy the caster knows. */
 function spellDC(caster: Actor, aura: EffectView): number | null {
+  const fixed = aura.flags[MODULE_ID]?.dc;
+  if (typeof fixed === 'number') return fixed;
   const cast = aura.system.context?.origin?.item;
   const fromCast = cast ? (fromUuidSync(cast) as SpellView | null) : null;
   const known = ([...caster.items] as unknown as SpellView[]).find((i) => i.type === 'spell' && i.slug === SPELL_SLUG);
@@ -77,7 +80,8 @@ async function raiseAura(message: ChatMessage, origin: OriginFlag): Promise<void
   // Recasting restarts the duration.
   const old = auraOf(caster);
   if (old) await old.delete();
-  const source = (await effectSource(CASTER_ID)) as { system: Record<string, unknown> };
+  const source = (await effectSource(CASTER_ID)) as { system: Record<string, unknown>; flags?: Record<string, unknown> };
+  source.flags = { ...source.flags, [MODULE_ID]: { dc: castDC(message.content) } };
   const token = message.speaker.token && message.speaker.scene ? `Scene.${message.speaker.scene}.Token.${message.speaker.token}` : null;
   source.system.context = {
     origin: { actor: caster.uuid, token, item: origin.uuid ?? null, spellcasting: null, rollOptions: [] },
@@ -276,15 +280,25 @@ async function slow(target: Actor, value: number, flag: CardFlag, caster: Actor 
     roll: null,
   };
   const [effect] = (await target.createEmbeddedDocuments('Item', [source] as never)) as unknown as Item[];
-  const combat = game.combat;
   // pf2e starts the clock on the caster's initiative; the slow runs to the end of the target's own next turn.
-  await effect?.update({
-    'system.start': {
-      value: effectStart(game.time.worldTime, combat?.round ?? flag.round, flag.round, CONFIG.time.roundTime),
-      initiative: flag.initiative,
-    },
-  } as never);
+  await effect?.update({ 'system.start': startOf(flag) } as never);
   return effect ?? null;
+}
+
+function startOf(flag: CardFlag): { value: number; initiative: number | null } {
+  return {
+    value: effectStart(game.time.worldTime, game.combat?.round ?? flag.round, flag.round, CONFIG.time.roundTime),
+    initiative: flag.initiative,
+  };
+}
+
+/** The start for an effect a fracture save leaves, lasting through the creature's next turn; null for other messages. */
+export function fractureStart(message: ChatMessage): { value: number; initiative: number | null } | null {
+  const { fractureDamage, fractureSave } = flagsOf(message);
+  const cardId = fractureSave ?? fractureDamage?.card;
+  const card = cardId ? game.messages.get(cardId) : undefined;
+  const flag = card ? cardOf(card) : undefined;
+  return flag ? startOf(flag) : null;
 }
 
 function cardButton(label: string, onClick: () => Promise<void>): HTMLButtonElement {
