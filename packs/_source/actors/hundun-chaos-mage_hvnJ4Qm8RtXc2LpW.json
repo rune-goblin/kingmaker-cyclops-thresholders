@@ -1,0 +1,1473 @@
+{
+  "_id": "hvnJ4Qm8RtXc2LpW",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/portraits/hundun-chaos-mage.webp",
+  "items": [
+    {
+      "_id": "fJd0mVVeFIuCWuEo",
+      "img": "systems/pf2e/icons/default-icons/spellcastingEntry.svg",
+      "name": "Occult Innate Spells",
+      "sort": 100000,
+      "system": {
+        "autoHeightenLevel": {
+          "value": null
+        },
+        "description": {
+          "value": ""
+        },
+        "prepared": {
+          "value": "innate"
+        },
+        "proficiency": {
+          "value": 0
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": ""
+        },
+        "rules": [],
+        "slots": {},
+        "slug": null,
+        "spelldc": {
+          "dc": 40,
+          "mod": 0,
+          "value": 35
+        },
+        "tradition": {
+          "value": "occult"
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spellcastingEntry",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.fJd0mVVeFIuCWuEo",
+      "folder": null
+    },
+    {
+      "_id": "3ZtwPdDfXIdtJ6OE",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik"
+      },
+      "img": "systems/pf2e/icons/spells/disintegrate.webp",
+      "name": "Disintegrate",
+      "sort": 200000,
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "12d10",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "untyped"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": true,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>A black tracer bolt flies toward your target, and upon making contact intensifies into a powerful destructive beam. Make a spell attack against the target. If you hit an object or force construct (such as a wall of force), it's destroyed with no save unless it's an artifact or similarly powerful. A single casting can destroy no more than a 10-foot cube of matter. If you hit a creature, it takes 12d10 damage (no damage type) with a basic Fortitude save. If you critically hit, the target gets a result one degree of success worse than the outcome of its Fortitude save. A creature reduced to 0 HP is blasted to fine powder; its gear remains.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 2d10.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "damage": {
+            "0": "2d10"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 6
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "heightenedLevel": 9,
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "disintegrate",
+        "target": {
+          "value": "1 creature, unattended object, or force construct"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane"
+          ],
+          "value": [
+            "attack",
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.3ZtwPdDfXIdtJ6OE"
+    },
+    {
+      "_id": "yQOgCP0Uah3QR3BC",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.9HpwDN4MYQJnW0LG"
+      },
+      "img": "systems/pf2e/icons/spells/dispel-magic.webp",
+      "name": "Dispel Magic",
+      "sort": 300000,
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": true,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You unravel the magic behind a spell or effect. Attempt a counteract check against the target. If you successfully counteract a magic item, the item becomes a mundane item of its type for 10 minutes. This doesn't change the item's non-magical properties. If the target is an artifact or similar item, you automatically fail.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 2
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "heightenedLevel": 9,
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "dispel-magic",
+        "target": {
+          "value": "1 spell effect or unattended magic item"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.yQOgCP0Uah3QR3BC"
+    },
+    {
+      "_id": "0PH5hCnJKSwOQaXU",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.5bTt2CvYHPvaR7QQ"
+      },
+      "img": "icons/magic/lightning/bolt-strike-explosion-purple.webp",
+      "name": "Interplanar Teleport",
+      "sort": 400000,
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p><strong>Requirements</strong> You have a planar key for the destination plane, used as a locus</p>\n<hr />\n<p>You and your allies traverse the barriers between planes of existence. The targets move to another plane, such as the Plane of Fire, the Netherworld, or the Outer Rifts. You must know the destination plane exists and use a magic planar key created from material from that plane as a locus for the spell. While the planar keys for most prominent planes are uncommon, just like the spell <em>interplanar teleport</em>, more obscure planes and demiplanes often have rare or possibly even unique planar keys.</p>\n<p>The spell is highly imprecise, and you appear 1d20×25 miles from the last place one of the targets (of your choice) was located the last time that target traveled to the plane. If it's the first time traveling to a particular plane for all targets, you appear at a random location on the plane. <em>Interplanar teleport</em> doesn't provide a means of return travel, though casting <em>interplanar teleport</em> again allows you to return to your previous plane unless there are extenuating circumstances.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 7
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "uses": {
+            "max": 99,
+            "value": 99
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "5 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "interplanar-teleport",
+        "target": {
+          "value": "up to 8 willing creatures"
+        },
+        "time": {
+          "value": "10 minutes"
+        },
+        "traits": {
+          "rarity": "uncommon",
+          "traditions": [
+            "arcane",
+            "divine",
+            "occult",
+            "primal"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "teleportation"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.0PH5hCnJKSwOQaXU"
+    },
+    {
+      "_id": "pdZtZuMW2rdfWKrO",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.b5sGjGlBf58f8jn0"
+      },
+      "img": "icons/magic/water/wave-water-teal.webp",
+      "name": "Air Walk",
+      "sort": 500000,
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>The target can walk on air as if it were solid ground. It can ascend and descend in this way at a maximum of a 45-degree angle.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": "5 minutes"
+        },
+        "level": {
+          "value": 4
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Core Rulebook"
+        },
+        "range": {
+          "value": "touch"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "air-walk",
+        "target": {
+          "value": "1 creature"
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "divine",
+            "primal"
+          ],
+          "value": [
+            "air",
+            "concentrate",
+            "manipulate"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.pdZtZuMW2rdfWKrO"
+    },
+    {
+      "_id": "irX5ienm71nSqEkF",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.VlNcjmYyu95vOUe8"
+      },
+      "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
+      "name": "Translocate",
+      "sort": 600000,
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {},
+        "defense": null,
+        "description": {
+          "value": "<p>You instantly transport yourself and any items you're wearing and holding from your current space to an unoccupied space within range you can see. If this would bring another creature with you—even if you're carrying it in an extradimensional container—the spell is lost.</p>\n<hr />\n<p><strong>Heightened (5th)</strong> The range increases to 1 mile. You don't need to be able to see your destination, as long as you have been there in the past and know its relative location and distance from you. You are then temporarily immune for 1 hour.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "level": {
+          "value": 4
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "uses": {
+            "max": 99,
+            "value": 99
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "translocate",
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "arcane",
+            "occult"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "teleportation"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        },
+        "heightening": {
+          "levels": {
+            "5": {
+              "range": {
+                "value": "1 mile"
+              }
+            }
+          },
+          "type": "fixed"
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.irX5ienm71nSqEkF"
+    },
+    {
+      "_id": "okLQcGetsZUcYwm9",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.hVU9msO9yGkxKZ3J"
+      },
+      "img": "icons/magic/light/projectile-beam-yellow.webp",
+      "name": "Divine Wrath",
+      "sort": 700000,
+      "system": {
+        "area": {
+          "type": "burst",
+          "value": 20
+        },
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "4d10",
+            "kinds": [
+              "damage"
+            ],
+            "materials": [],
+            "type": "spirit"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": false,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You channel the fury of divinity against your foes. You deal 4d10 spirit damage to enemies in the area, depending on their Fortitude save.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}.</p>\n<p><strong>Critical Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2}; while it's sickened, it's also @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1}.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d10.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "area": 0,
+          "damage": {
+            "0": "1d10"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 4
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "heightenedLevel": 8,
+          "uses": {
+            "max": 1,
+            "value": 1
+          }
+        },
+        "overlays": {},
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "120 feet"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "divine-wrath",
+        "target": {
+          "value": ""
+        },
+        "time": {
+          "value": "2"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "divine"
+          ],
+          "value": [
+            "concentrate",
+            "manipulate",
+            "sanctified",
+            "spirit"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.okLQcGetsZUcYwm9"
+    },
+    {
+      "_id": "j5r58aenv1gQOgZX",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.spells-srd.Item.wdA52JJnsuQWeyqz"
+      },
+      "img": "systems/pf2e/icons/spells/harm.webp",
+      "name": "Harm",
+      "sort": 900000,
+      "system": {
+        "area": null,
+        "cost": {
+          "value": ""
+        },
+        "counteraction": false,
+        "damage": {
+          "0": {
+            "applyMod": false,
+            "category": null,
+            "formula": "1d8",
+            "kinds": [
+              "damage",
+              "healing"
+            ],
+            "materials": [],
+            "type": "void"
+          }
+        },
+        "defense": {
+          "save": {
+            "basic": true,
+            "statistic": "fortitude"
+          }
+        },
+        "description": {
+          "value": "<p>You channel void energy to harm the living or heal the undead. If the target is a living creature, you deal 1d8 void damage to it, and it gets a basic Fortitude save. If the target is a willing undead creature, you restore that amount of Hit Points. The number of actions you spend when Casting this Spell determines its targets, range, area, and other parameters.</p>\n<p><span class=\"action-glyph\">1</span> The spell has a range of touch.</p>\n<p><span class=\"action-glyph\">2</span> (concentrate) The spell has a range of 30 feet. If you're healing an undead creature, increase the Hit Points restored by 8.</p>\n<p><span class=\"action-glyph\">3</span> (concentrate) You disperse void energy in a @Template[emanation|distance:30]. This targets all living and undead creatures in the area.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The amount of healing or damage increases by 1d8, and the extra healing for the 2-action version increases by 8.</p>"
+        },
+        "duration": {
+          "sustained": false,
+          "value": ""
+        },
+        "heightening": {
+          "damage": {
+            "0": "1d8"
+          },
+          "interval": 1,
+          "type": "interval"
+        },
+        "level": {
+          "value": 1
+        },
+        "location": {
+          "value": "fJd0mVVeFIuCWuEo",
+          "heightenedLevel": 9,
+          "uses": {
+            "max": 3,
+            "value": 3
+          }
+        },
+        "overlays": {
+          "4gyp3qlsv5ywdyjq": {
+            "_id": "4gyp3qlsv5ywdyjq",
+            "name": "Harm (vs. Undead)",
+            "overlayType": "override",
+            "sort": 3,
+            "system": {
+              "damage": {
+                "0": {
+                  "formula": "1d8+8",
+                  "kinds": [
+                    "healing"
+                  ]
+                }
+              },
+              "defense": null,
+              "heightening": {
+                "damage": {
+                  "0": "1d8+8"
+                }
+              },
+              "range": {
+                "value": "30 feet"
+              },
+              "target": {
+                "value": "1 willing undead creature"
+              },
+              "time": {
+                "value": "2"
+              },
+              "traits": {
+                "value": [
+                  "concentrate",
+                  "manipulate",
+                  "void"
+                ]
+              }
+            }
+          },
+          "pq7cxntbz4s8g5ik": {
+            "_id": "pq7cxntbz4s8g5ik",
+            "overlayType": "override",
+            "sort": 1,
+            "system": {
+              "range": {
+                "value": "touch"
+              },
+              "time": {
+                "value": "1"
+              }
+            }
+          },
+          "rvhoa43rqqqp8izn": {
+            "_id": "rvhoa43rqqqp8izn",
+            "overlayType": "override",
+            "sort": 4,
+            "system": {
+              "area": {
+                "type": "emanation",
+                "value": 30
+              },
+              "range": {
+                "value": ""
+              },
+              "target": {
+                "value": "all living and undead creatures"
+              },
+              "time": {
+                "value": "3"
+              },
+              "traits": {
+                "value": [
+                  "concentrate",
+                  "manipulate",
+                  "void"
+                ]
+              }
+            }
+          },
+          "z04svm1cvfcxtplb": {
+            "_id": "z04svm1cvfcxtplb",
+            "name": "Harm (vs. Living)",
+            "overlayType": "override",
+            "sort": 2,
+            "system": {
+              "damage": {
+                "0": {
+                  "kinds": [
+                    "damage"
+                  ]
+                }
+              },
+              "range": {
+                "value": "30 feet"
+              },
+              "target": {
+                "value": "1 living creature"
+              },
+              "time": {
+                "value": "2"
+              },
+              "traits": {
+                "value": [
+                  "concentrate",
+                  "manipulate",
+                  "void"
+                ]
+              }
+            }
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Player Core"
+        },
+        "range": {
+          "value": "varies"
+        },
+        "requirements": "",
+        "rules": [],
+        "slug": "harm",
+        "target": {
+          "value": "1 living creature or 1 willing undead creature"
+        },
+        "time": {
+          "value": "1 to 3"
+        },
+        "traits": {
+          "rarity": "common",
+          "traditions": [
+            "divine"
+          ],
+          "value": [
+            "manipulate",
+            "void"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "spell",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.j5r58aenv1gQOgZX"
+    },
+    {
+      "_id": "Bm63scXZG8oZql5K",
+      "img": "systems/pf2e/icons/default-icons/melee.svg",
+      "name": "Fist",
+      "sort": 1000000,
+      "system": {
+        "attack": {
+          "value": ""
+        },
+        "attackEffects": {
+          "value": []
+        },
+        "bonus": {
+          "total": 33,
+          "value": 33
+        },
+        "damageRolls": {
+          "0": {
+            "damage": "4d8+12",
+            "damageType": "bludgeoning"
+          },
+          "1": {
+            "damage": "1d6",
+            "damageType": "void"
+          }
+        },
+        "description": {
+          "value": ""
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": ""
+        },
+        "range": null,
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "agile",
+            "finesse",
+            "magical",
+            "reach-10",
+            "unarmed"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "melee",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.Bm63scXZG8oZql5K",
+      "folder": null
+    },
+    {
+      "_id": "zdtAExquN9fICX40",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.kdhbPaBMK1d1fpbA"
+      },
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "Telepathy 100 feet",
+      "sort": 1100000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "interaction",
+        "description": {
+          "value": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>"
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Bestiary"
+        },
+        "rules": [],
+        "slug": "telepathy",
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "aura",
+            "magical"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.zdtAExquN9fICX40",
+      "folder": null
+    },
+    {
+      "_id": "zxw1AsQiZy4HbIBa",
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "Motion Sense 100 feet",
+      "sort": 1200000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "interaction",
+        "description": {
+          "value": "<p>A hundun chaos mage can sense nearby motion through vibration and air movement.</p>"
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": ""
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.zxw1AsQiZy4HbIBa",
+      "folder": null
+    },
+    {
+      "_id": "BTVYmpw94v3oWTGl",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.kakyXBG5WA8c6Zfd"
+      },
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "Constant Spells",
+      "sort": 1300000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "interaction",
+        "description": {
+          "value": "<p><strong>4th</strong> Air Walk</p><p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>"
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": "Pathfinder Bestiary"
+        },
+        "rules": [],
+        "slug": "constant-spells",
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.BTVYmpw94v3oWTGl",
+      "folder": null
+    },
+    {
+      "_id": "hVnAtW1llSpe11s9",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.2YRDYVnC1eljaXKK"
+      },
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "At-Will Spells",
+      "sort": 1350000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "interaction",
+        "description": {
+          "value": "<p><strong>7th</strong> Interplanar Teleport; <strong>4th</strong> Translocate</p><p>@Localize[PF2E.NPC.Abilities.Glossary.AtWillSpells]</p>"
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Monster Core"
+        },
+        "rules": [],
+        "slug": "at-will-spells",
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.hVnAtW1llSpe11s9",
+      "folder": null
+    },
+    {
+      "_id": "M3YClTlLyBbnNxv7",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.kquBnQ0kObZztnBc"
+      },
+      "img": "systems/pf2e/icons/actions/Passive.webp",
+      "name": "+1 Status to All Saves vs. Magic",
+      "sort": 1400000,
+      "system": {
+        "actionType": {
+          "value": "passive"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "defensive",
+        "description": {
+          "value": ""
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Pathfinder Monster Core"
+        },
+        "rules": [
+          {
+            "key": "FlatModifier",
+            "predicate": [
+              "item:magical"
+            ],
+            "selector": "saving-throw",
+            "type": "status",
+            "value": 1
+          }
+        ],
+        "slug": "1-status-to-all-saves-vs-magic",
+        "traits": {
+          "value": []
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.M3YClTlLyBbnNxv7",
+      "folder": null
+    },
+    {
+      "_id": "DOYd8fquer3sIStG",
+      "img": "systems/pf2e/icons/actions/Reaction.webp",
+      "name": "Entropic Feedback",
+      "sort": 1500000,
+      "system": {
+        "actionType": {
+          "value": "reaction"
+        },
+        "actions": {
+          "value": null
+        },
+        "category": "defensive",
+        "description": {
+          "value": "<p><strong>Trigger</strong> A creature attempts to target the hundun with a mental effect</p>\n<hr />\n<p><strong>Effect</strong> The triggering creature is subject to the utter chaos of the hundun's mind and must attempt a @Check[will|dc:40|traits:damaging-effect] save.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes @Damage[10d6[mental]] damage.</p>\n<p><strong>Failure</strong> The creature takes @Damage[10d6[mental]] damage, is @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 1}, and is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 minute.</p>\n<p><strong>Critical Failure</strong> As failure, but the creature is @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 2} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2}.</p>"
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": ""
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": []
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.DOYd8fquer3sIStG",
+      "folder": null
+    },
+    {
+      "_id": "U1E1Xka1zLQxC4tT",
+      "img": "systems/pf2e/icons/actions/OneAction.webp",
+      "name": "Activate Attractor",
+      "sort": 1600000,
+      "system": {
+        "actionType": {
+          "value": "action"
+        },
+        "actions": {
+          "value": 1
+        },
+        "category": "offensive",
+        "description": {
+          "value": "<p>The hundun releases its staff-like attractor, which hovers in place. The hundun can use an action, which has the concentrate trait, to move the attractor up to 60 feet, to a maximum of 300 feet from the hundun. It can also use an action, which has the concentrate trait, to recall the attractor, which flies to the hundun and immediately deactivates.</p>\n<p>Creatures within 40 feet of the attractor must attempt a @Check[will|dc:40|name:Attractor] save if they're within the area when the attractor is activated or as soon as they enter the area while it's active. Once a creature has attempted the save, it uses the same result for the rest of that activation of the attractor.</p>\n<p>Any restrictions on a creature's movement apply only if it voluntarily moves away from the attractor. For example, if the attractor moves closer to a creature, the creature doesn't then need to move away.</p>\n<p>Creatures with the unholy trait are immune to the effects of the attractor.</p>\n<p>The attractor can't be harmed by physical attacks but is destroyed by @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{Disintegrate}, a @UUID[Compendium.pf2e.equipment-srd.Item.B4DnQNcGl6nFVKHl]{Sphere of Annihilation}, and other similarly powerful effects.</p>\n<p>The attractor has an AC of 40 and a counteract DC of 37. A hundun can rebuild a destroyed attractor after [[/gmr 1d8 #hours]]{1d8 hours} of uninterrupted meditation. If the hundun is slain, its attractor disappears.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature's movement isn't restricted.</p>\n<p><strong>Success</strong> The creature treats each square in the area as difficult terrain when moving away from the attractor.</p>\n<p><strong>Failure</strong> The creature can't move away from the attractor within the area.</p>"
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": ""
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "mental",
+            "occult"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.U1E1Xka1zLQxC4tT",
+      "folder": null
+    },
+    {
+      "_id": "HLhPjN1be3uh5emL",
+      "img": "systems/pf2e/icons/actions/OneAction.webp",
+      "name": "Flurry of Blows",
+      "sort": 1700000,
+      "system": {
+        "actionType": {
+          "value": "action"
+        },
+        "actions": {
+          "value": 1
+        },
+        "category": "offensive",
+        "description": {
+          "value": "<p>The hundun makes two Strikes with its fist. If both hit the same creature, combine their damage for the purpose of resistances and weaknesses.</p>"
+        },
+        "publication": {
+          "license": "OGL",
+          "remaster": false,
+          "title": ""
+        },
+        "rules": [],
+        "slug": null,
+        "traits": {
+          "rarity": "common",
+          "value": [
+            "flourish"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "action",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2",
+        "compendiumSource": null
+      },
+      "effects": [],
+      "_key": "!actors.items!hvnJ4Qm8RtXc2LpW.HLhPjN1be3uh5emL",
+      "folder": null
+    }
+  ],
+  "name": "Hundun Chaos Mage",
+  "type": "npc",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": null
+  },
+  "system": {
+    "abilities": {
+      "cha": {
+        "mod": 8
+      },
+      "con": {
+        "mod": 7
+      },
+      "dex": {
+        "mod": 6
+      },
+      "int": {
+        "mod": 4
+      },
+      "str": {
+        "mod": 9
+      },
+      "wis": {
+        "mod": 6
+      }
+    },
+    "attributes": {
+      "ac": {
+        "details": "",
+        "value": 41
+      },
+      "allSaves": {
+        "value": "+1 status to all saves vs. magic"
+      },
+      "hp": {
+        "details": "",
+        "max": 300,
+        "temp": 0,
+        "value": 300
+      },
+      "immunities": [
+        {
+          "type": "auditory"
+        },
+        {
+          "type": "cold"
+        },
+        {
+          "type": "mental"
+        },
+        {
+          "type": "poison"
+        },
+        {
+          "type": "visual"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "fire",
+          "value": 20
+        },
+        {
+          "type": "physical",
+          "value": 20
+        }
+      ],
+      "speed": {
+        "otherSpeeds": [
+          {
+            "type": "fly",
+            "value": 50
+          }
+        ],
+        "value": 50,
+        "details": "air walk"
+      },
+      "weaknesses": [
+        {
+          "type": "holy",
+          "value": 20
+        }
+      ]
+    },
+    "details": {
+      "blurb": "Faceless agent of primordial chaos",
+      "languages": {
+        "details": "can't speak any language, telepathy 100 feet",
+        "value": [
+          "aklo",
+          "chthonian",
+          "protean"
+        ]
+      },
+      "level": {
+        "value": 18
+      },
+      "privateNotes": "",
+      "publicNotes": "<p>A gaunt giant stands some twelve feet tall, wrapped in what looks like a monk's hooded robe. The robe is the creature's own skin: wrinkled, mottled crimson and bruise-purple, and veined with black, it hangs in heavy folds from the shoulders to the ground. Under the cowl there is no face, only a smooth hollow darker than any shadow nearby.</p><p>The hundun carries a strange attractor, a staff of dark metal and bone that bends the space around it. Light warps near the staff, and pebbles and dust circle it in slow loops. The hundun walks a hand's breadth above the ground, in silence, and serves the formless void that came before creation.</p>",
+      "publication": {
+        "license": "OGL",
+        "remaster": false,
+        "title": "Pathfinder #162: Ruins of the Radiant Siege"
+      },
+      "alliance": "opposition"
+    },
+    "initiative": {
+      "statistic": "perception"
+    },
+    "perception": {
+      "details": "",
+      "mod": 30,
+      "senses": [
+        {
+          "acuity": "precise",
+          "range": 100,
+          "type": "motion-sense"
+        }
+      ],
+      "vision": false
+    },
+    "resources": {},
+    "saves": {
+      "fortitude": {
+        "saveDetail": "",
+        "value": 27
+      },
+      "reflex": {
+        "saveDetail": "",
+        "value": 30
+      },
+      "will": {
+        "saveDetail": "",
+        "value": 33
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "base": 35
+      },
+      "athletics": {
+        "base": 37
+      },
+      "intimidation": {
+        "base": 38
+      },
+      "occultism": {
+        "base": 34
+      }
+    },
+    "traits": {
+      "rarity": "rare",
+      "size": {
+        "value": "lg"
+      },
+      "value": [
+        "aberration",
+        "unholy"
+      ]
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "prototypeToken": {
+    "displayName": 20,
+    "displayBars": 20,
+    "disposition": -1,
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0,
+      "color": null
+    },
+    "name": "Hundun Chaos Mage",
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "texture": {
+      "src": "modules/kingmaker-cyclops-thresholders/assets/tokens/hundun-chaos-mage.webp",
+      "scaleX": 1,
+      "scaleY": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "width": 2,
+    "height": 2,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      },
+      "negative": false,
+      "priority": 0,
+      "color": null
+    },
+    "detectionModes": {},
+    "flags": {
+      "pf2e": {
+        "linkToActorSize": true,
+        "autoscale": true
+      }
+    },
+    "randomImg": false,
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "depth": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {
+    "core": {}
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700000,
+  "_key": "!actors!hvnJ4Qm8RtXc2LpW"
+}

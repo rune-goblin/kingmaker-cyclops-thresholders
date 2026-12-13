@@ -1,0 +1,89 @@
+{
+  "_id": "hVnStrngAttrct07",
+  "_key": "!items!hVnStrngAttrct07",
+  "name": "Strange Attractor",
+  "type": "spell",
+  "img": "modules/kingmaker-cyclops-thresholders/assets/icons/strange-attractor.webp",
+  "system": {
+    "area": {
+      "type": "burst",
+      "value": 40
+    },
+    "cost": {
+      "value": ""
+    },
+    "counteraction": false,
+    "damage": {},
+    "defense": {
+      "save": {
+        "basic": false,
+        "statistic": "will"
+      }
+    },
+    "description": {
+      "value": "<p>You set a staff of dark metal and bone hanging upright in the air at the center of the area. Space bends around it, and every path in the area curves back toward it. The attractor can't be damaged, and you are immune to its effects.</p><p>A creature must attempt a @Check[will|options:area-effect] save if it's in the area when you Cast the Spell, or as soon as it enters the area while the spell lasts. Once a creature has attempted the save, it uses the same result for that casting of <em>strange attractor</em>. Any restrictions on a creature's movement apply only if it voluntarily moves away from the attractor; if the attractor moves, the creature doesn't need to follow.</p><p>When you @UUID[Compendium.pf2e.actionspf2e.Item.3f5DMFu8fPiqHpRg]{Sustain} the spell, you can move the attractor up to 60 feet to a point within range. The area moves with it.</p><hr /><p><strong>Critical Success</strong> The creature's movement isn't restricted.</p><p><strong>Success</strong> The creature treats each square in the area as difficult terrain when moving away from the attractor.</p><p><strong>Failure</strong> The creature can't move away from the attractor within the area.</p>"
+    },
+    "duration": {
+      "sustained": true,
+      "value": "1 minute"
+    },
+    "level": {
+      "value": 7
+    },
+    "publication": {
+      "title": "Kingmaker: Cyclops Thresholders",
+      "authors": "",
+      "license": "ORC",
+      "remaster": true
+    },
+    "range": {
+      "value": "120 feet"
+    },
+    "requirements": "",
+    "rules": [],
+    "target": {
+      "value": ""
+    },
+    "time": {
+      "value": "2"
+    },
+    "traits": {
+      "rarity": "rare",
+      "traditions": [
+        "arcane",
+        "occult"
+      ],
+      "value": [
+        "concentrate",
+        "manipulate",
+        "mental"
+      ]
+    },
+    "slug": "strange-attractor",
+    "location": {
+      "value": null
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.6.1",
+    "compendiumSource": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
