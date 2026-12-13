@@ -1,0 +1,2118 @@
+{
+  "_id": "univTheater00001",
+  "name": "University Operating Theater",
+  "active": false,
+  "navigation": true,
+  "navOrder": 0,
+  "navName": "",
+  "thumb": "modules/kingmaker-cyclops-thresholders/assets/maps/university-operating-theater/thumb.webp",
+  "width": 5120,
+  "height": 5888,
+  "padding": 0.25,
+  "shiftX": 0,
+  "shiftY": 0,
+  "initial": {
+    "x": 3840,
+    "y": 4480,
+    "scale": 0.15
+  },
+  "initialLevel": "theaterGround000",
+  "grid": {
+    "type": 1,
+    "size": 256,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#000000",
+    "alpha": 0.2,
+    "distance": 5,
+    "units": "ft"
+  },
+  "tokenVision": true,
+  "fog": {
+    "mode": 1,
+    "colors": {
+      "explored": null,
+      "unexplored": null
+    }
+  },
+  "environment": {
+    "darknessLevel": 0,
+    "darknessLock": false,
+    "globalLight": {
+      "enabled": true,
+      "alpha": 0.5,
+      "bright": false,
+      "color": null,
+      "coloration": 1,
+      "luminosity": 0,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "darkness": {
+        "min": 0,
+        "max": 0.74
+      }
+    },
+    "cycle": true,
+    "base": {
+      "hue": 0,
+      "intensity": 0,
+      "luminosity": 0,
+      "saturation": 0,
+      "shadows": 0
+    },
+    "dark": {
+      "hue": 0.7139,
+      "intensity": 0,
+      "luminosity": -0.25,
+      "saturation": 0,
+      "shadows": 0
+    }
+  },
+  "transition": {
+    "type": null,
+    "duration": 1500,
+    "activeOnly": false
+  },
+  "drawings": [],
+  "tokens": [],
+  "notes": [],
+  "sounds": [],
+  "regions": [],
+  "levels": [
+    {
+      "_id": "theaterGround000",
+      "name": "Theater",
+      "elevation": {
+        "bottom": 0,
+        "top": 20
+      },
+      "background": {
+        "color": "#121117",
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/university-operating-theater/operating-theater.webp",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "foreground": {
+        "src": null,
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "fog": {
+        "src": null
+      },
+      "textures": {
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "visibility": {
+        "levels": []
+      },
+      "sort": 0,
+      "flags": {},
+      "_key": "!scenes.levels!univTheater00001.theaterGround000"
+    }
+  ],
+  "lights": [
+    {
+      "_id": "PbtYJlGAuxxsvEJ3",
+      "name": "Surgical rig lamps",
+      "x": 3840,
+      "y": 4736,
+      "elevation": 11,
+      "levels": [
+        "theaterGround000"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 60,
+        "bright": 30,
+        "color": "#ffe2b0",
+        "alpha": 0.1,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!univTheater00001.PbtYJlGAuxxsvEJ3"
+    },
+    {
+      "_id": "5CUvFygK6mHccnNK",
+      "name": "Preparation room",
+      "x": 3840,
+      "y": 2816,
+      "elevation": 8,
+      "levels": [
+        "theaterGround000"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 30,
+        "bright": 15,
+        "color": "#ffd9a0",
+        "alpha": 0.08,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!univTheater00001.5CUvFygK6mHccnNK"
+    },
+    {
+      "_id": "Wu8FI4MSGnESphJ5",
+      "name": "West stair hall",
+      "x": 2432,
+      "y": 2816,
+      "elevation": 8,
+      "levels": [
+        "theaterGround000"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 25,
+        "bright": 10,
+        "color": "#ffd9a0",
+        "alpha": 0.08,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!univTheater00001.Wu8FI4MSGnESphJ5"
+    },
+    {
+      "_id": "sewO9Xj05IEWojDD",
+      "name": "East stair hall",
+      "x": 5248,
+      "y": 2816,
+      "elevation": 8,
+      "levels": [
+        "theaterGround000"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 25,
+        "bright": 10,
+        "color": "#ffd9a0",
+        "alpha": 0.08,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!univTheater00001.sewO9Xj05IEWojDD"
+    }
+  ],
+  "tiles": [
+    {
+      "_id": "theaterSurgicRig",
+      "name": "Surgical rig",
+      "texture": {
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/university-operating-theater/surgical-rig.webp",
+        "tint": "#ffffff",
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "alphaThreshold": 0.75
+      },
+      "width": 2048,
+      "height": 2304,
+      "x": 3840,
+      "y": 4736,
+      "elevation": 12,
+      "levels": [
+        "theaterGround000"
+      ],
+      "sort": 0,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "occlusion": {
+        "modes": [
+          1
+        ],
+        "alpha": 0.35
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      },
+      "flags": {},
+      "_key": "!scenes.tiles!univTheater00001.theaterSurgicRig"
+    }
+  ],
+  "walls": [
+    {
+      "_id": "hm6gh5wotsWuwSS0",
+      "c": [
+        1280,
+        2048,
+        2304,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.hm6gh5wotsWuwSS0"
+    },
+    {
+      "_id": "xM6Sy0tbw9QQYEVq",
+      "c": [
+        2304,
+        2048,
+        2560,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.xM6Sy0tbw9QQYEVq"
+    },
+    {
+      "_id": "D8pe2tKVi8zCUMkO",
+      "c": [
+        2560,
+        2048,
+        3584,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.D8pe2tKVi8zCUMkO"
+    },
+    {
+      "_id": "DggAblNr8nsX1EIE",
+      "c": [
+        3584,
+        2048,
+        4096,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.DggAblNr8nsX1EIE"
+    },
+    {
+      "_id": "hegdL69R8xs4Uspu",
+      "c": [
+        4096,
+        2048,
+        5120,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.hegdL69R8xs4Uspu"
+    },
+    {
+      "_id": "yC6zMGjVwfFwH6Q7",
+      "c": [
+        5120,
+        2048,
+        5376,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.yC6zMGjVwfFwH6Q7"
+    },
+    {
+      "_id": "n8jGlg4LNXsel0Sd",
+      "c": [
+        5376,
+        2048,
+        6400,
+        2048
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.n8jGlg4LNXsel0Sd"
+    },
+    {
+      "_id": "331lTksPm9F9cZYC",
+      "c": [
+        1536,
+        2048,
+        1536,
+        4864
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.331lTksPm9F9cZYC"
+    },
+    {
+      "_id": "EhUftFZCUnd9G2Jh",
+      "c": [
+        6144,
+        2048,
+        6144,
+        4864
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.EhUftFZCUnd9G2Jh"
+    },
+    {
+      "_id": "k6pShED4hBVs3T18",
+      "c": [
+        2816,
+        2048,
+        2816,
+        2560
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.k6pShED4hBVs3T18"
+    },
+    {
+      "_id": "jgEQicWpzOx66taV",
+      "c": [
+        2816,
+        2560,
+        2816,
+        2816
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.jgEQicWpzOx66taV"
+    },
+    {
+      "_id": "iJoyuHfBKbEOc3hS",
+      "c": [
+        2816,
+        2816,
+        2816,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.iJoyuHfBKbEOc3hS"
+    },
+    {
+      "_id": "2oXKDiwpp0GaWO4d",
+      "c": [
+        4864,
+        2048,
+        4864,
+        2560
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.2oXKDiwpp0GaWO4d"
+    },
+    {
+      "_id": "QlU4mQvwdIICsZkS",
+      "c": [
+        4864,
+        2560,
+        4864,
+        2816
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.QlU4mQvwdIICsZkS"
+    },
+    {
+      "_id": "6qoDQLmMBY5iEU7e",
+      "c": [
+        4864,
+        2816,
+        4864,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.6qoDQLmMBY5iEU7e"
+    },
+    {
+      "_id": "e1TI9TW4qxysGole",
+      "c": [
+        2048,
+        3584,
+        3584,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.e1TI9TW4qxysGole"
+    },
+    {
+      "_id": "a0wRP4YGnKMV1xGX",
+      "c": [
+        3584,
+        3584,
+        4096,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.a0wRP4YGnKMV1xGX"
+    },
+    {
+      "_id": "WvUeBNRxZep2xis8",
+      "c": [
+        4096,
+        3584,
+        5632,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.WvUeBNRxZep2xis8"
+    },
+    {
+      "_id": "SlWzeLJGOCVDtQfd",
+      "c": [
+        6144,
+        4864,
+        6124,
+        5165
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.SlWzeLJGOCVDtQfd"
+    },
+    {
+      "_id": "GLDubG3YfHIaaJNT",
+      "c": [
+        6124,
+        5165,
+        6065,
+        5460
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.GLDubG3YfHIaaJNT"
+    },
+    {
+      "_id": "x9OD7uZd8Wgdm6qy",
+      "c": [
+        6065,
+        5460,
+        5969,
+        5746
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.x9OD7uZd8Wgdm6qy"
+    },
+    {
+      "_id": "ipTojyP3mK9IAgPC",
+      "c": [
+        5969,
+        5746,
+        5835,
+        6016
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ipTojyP3mK9IAgPC"
+    },
+    {
+      "_id": "A45eF6EZNFC2pOgA",
+      "c": [
+        5835,
+        6016,
+        5668,
+        6267
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.A45eF6EZNFC2pOgA"
+    },
+    {
+      "_id": "7KTCGyx7jLcVlPuh",
+      "c": [
+        5668,
+        6267,
+        5469,
+        6493
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.7KTCGyx7jLcVlPuh"
+    },
+    {
+      "_id": "4tqFCVDCtoQBBYS6",
+      "c": [
+        5469,
+        6493,
+        5243,
+        6692
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.4tqFCVDCtoQBBYS6"
+    },
+    {
+      "_id": "N6QBU8y0WXoDxdOu",
+      "c": [
+        5243,
+        6692,
+        4992,
+        6859
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.N6QBU8y0WXoDxdOu"
+    },
+    {
+      "_id": "72cPm7C0XVN2UeAw",
+      "c": [
+        4992,
+        6859,
+        4722,
+        6993
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.72cPm7C0XVN2UeAw"
+    },
+    {
+      "_id": "1TneZSggIM8WEk8H",
+      "c": [
+        4722,
+        6993,
+        4436,
+        7089
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.1TneZSggIM8WEk8H"
+    },
+    {
+      "_id": "6z08Opz6POz1XUwk",
+      "c": [
+        4436,
+        7089,
+        4141,
+        7148
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.6z08Opz6POz1XUwk"
+    },
+    {
+      "_id": "MrHCBlFwT1CROvCE",
+      "c": [
+        4141,
+        7148,
+        3840,
+        7168
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.MrHCBlFwT1CROvCE"
+    },
+    {
+      "_id": "ret6sCPhxiIG3oPR",
+      "c": [
+        3840,
+        7168,
+        3539,
+        7148
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ret6sCPhxiIG3oPR"
+    },
+    {
+      "_id": "wTbe0kTiOPyolN6k",
+      "c": [
+        3539,
+        7148,
+        3244,
+        7089
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.wTbe0kTiOPyolN6k"
+    },
+    {
+      "_id": "xWqcTfqBtuEgAhnv",
+      "c": [
+        3244,
+        7089,
+        2958,
+        6993
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.xWqcTfqBtuEgAhnv"
+    },
+    {
+      "_id": "SO7I8civwClpQqUO",
+      "c": [
+        2958,
+        6993,
+        2688,
+        6859
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.SO7I8civwClpQqUO"
+    },
+    {
+      "_id": "ByEWKPvYoRBZAOgQ",
+      "c": [
+        2688,
+        6859,
+        2437,
+        6692
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ByEWKPvYoRBZAOgQ"
+    },
+    {
+      "_id": "HrjL3qxns96T0IFz",
+      "c": [
+        2437,
+        6692,
+        2211,
+        6493
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.HrjL3qxns96T0IFz"
+    },
+    {
+      "_id": "JutAgg066vNwh15O",
+      "c": [
+        2211,
+        6493,
+        2012,
+        6267
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.JutAgg066vNwh15O"
+    },
+    {
+      "_id": "z8atv5QH1aGIbwF7",
+      "c": [
+        2012,
+        6267,
+        1845,
+        6016
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.z8atv5QH1aGIbwF7"
+    },
+    {
+      "_id": "HMaNuQ4LmGpUxZ9a",
+      "c": [
+        1845,
+        6016,
+        1711,
+        5746
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.HMaNuQ4LmGpUxZ9a"
+    },
+    {
+      "_id": "ww6CtwQyB95hRStp",
+      "c": [
+        1711,
+        5746,
+        1615,
+        5460
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ww6CtwQyB95hRStp"
+    },
+    {
+      "_id": "6ecrYSVLdIBInWVS",
+      "c": [
+        1615,
+        5460,
+        1556,
+        5165
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.6ecrYSVLdIBInWVS"
+    },
+    {
+      "_id": "hJdQLsDD1dG7AnJi",
+      "c": [
+        1556,
+        5165,
+        1536,
+        4864
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.hJdQLsDD1dG7AnJi"
+    },
+    {
+      "_id": "TlbKxsOAs8ABOieu",
+      "c": [
+        2798,
+        3584,
+        2798,
+        4864
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.TlbKxsOAs8ABOieu"
+    },
+    {
+      "_id": "HxjKcwQCULPdJINO",
+      "c": [
+        4882,
+        3584,
+        4882,
+        4864
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.HxjKcwQCULPdJINO"
+    },
+    {
+      "_id": "M7bPoCdeU4Be2FDy",
+      "c": [
+        4882,
+        4864,
+        4866,
+        5045
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.M7bPoCdeU4Be2FDy"
+    },
+    {
+      "_id": "ofrxlphMtKkHJFxl",
+      "c": [
+        4866,
+        5045,
+        4819,
+        5220
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ofrxlphMtKkHJFxl"
+    },
+    {
+      "_id": "KY9DvYbAW1SCfIYj",
+      "c": [
+        4819,
+        5220,
+        4742,
+        5385
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.KY9DvYbAW1SCfIYj"
+    },
+    {
+      "_id": "rbqNdslweYI0U10R",
+      "c": [
+        4742,
+        5385,
+        4638,
+        5534
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.rbqNdslweYI0U10R"
+    },
+    {
+      "_id": "ZsJjJ13EPQ5Hzm4g",
+      "c": [
+        4638,
+        5534,
+        4510,
+        5662
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ZsJjJ13EPQ5Hzm4g"
+    },
+    {
+      "_id": "wSy2J2arBMHVTra7",
+      "c": [
+        4510,
+        5662,
+        4361,
+        5766
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.wSy2J2arBMHVTra7"
+    },
+    {
+      "_id": "VWnzdvHeXUwWTuMS",
+      "c": [
+        4361,
+        5766,
+        4196,
+        5843
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.VWnzdvHeXUwWTuMS"
+    },
+    {
+      "_id": "wEO2G6kZWUvmXHjq",
+      "c": [
+        4196,
+        5843,
+        4021,
+        5890
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.wEO2G6kZWUvmXHjq"
+    },
+    {
+      "_id": "ejAZ3N9K5GFb2vpW",
+      "c": [
+        4021,
+        5890,
+        3840,
+        5906
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ejAZ3N9K5GFb2vpW"
+    },
+    {
+      "_id": "08bt7N4ooy83IScK",
+      "c": [
+        3840,
+        5906,
+        3659,
+        5890
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.08bt7N4ooy83IScK"
+    },
+    {
+      "_id": "VhKOSm49AlND3qTz",
+      "c": [
+        3659,
+        5890,
+        3484,
+        5843
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.VhKOSm49AlND3qTz"
+    },
+    {
+      "_id": "0SRmNeSXCyJI9m9F",
+      "c": [
+        3484,
+        5843,
+        3319,
+        5766
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.0SRmNeSXCyJI9m9F"
+    },
+    {
+      "_id": "6iFwJqzHZPb8HhJt",
+      "c": [
+        3319,
+        5766,
+        3170,
+        5662
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.6iFwJqzHZPb8HhJt"
+    },
+    {
+      "_id": "B9ILfI0x25obfa8G",
+      "c": [
+        3170,
+        5662,
+        3042,
+        5534
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.B9ILfI0x25obfa8G"
+    },
+    {
+      "_id": "vQVVdeFTDTi6etze",
+      "c": [
+        3042,
+        5534,
+        2938,
+        5385
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.vQVVdeFTDTi6etze"
+    },
+    {
+      "_id": "lCbZGH5fDsnaZxGk",
+      "c": [
+        2938,
+        5385,
+        2861,
+        5220
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.lCbZGH5fDsnaZxGk"
+    },
+    {
+      "_id": "9OHiHR0VpeSdrgln",
+      "c": [
+        2861,
+        5220,
+        2814,
+        5045
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.9OHiHR0VpeSdrgln"
+    },
+    {
+      "_id": "yeXMZXZkXOy7rFiu",
+      "c": [
+        2814,
+        5045,
+        2798,
+        4864
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.yeXMZXZkXOy7rFiu"
+    },
+    {
+      "_id": "ojJGAdXUhImOGTte",
+      "c": [
+        2048,
+        2560,
+        2048,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.ojJGAdXUhImOGTte"
+    },
+    {
+      "_id": "i1vpTqRR9na4JCsx",
+      "c": [
+        5632,
+        2560,
+        5632,
+        3584
+      ],
+      "levels": [
+        "theaterGround000"
+      ],
+      "light": 0,
+      "move": 20,
+      "sight": 0,
+      "sound": 0,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!univTheater00001.i1vpTqRR9na4JCsx"
+    }
+  ],
+  "playlist": null,
+  "playlistSound": null,
+  "journal": null,
+  "journalEntryPage": null,
+  "weather": "",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "_key": "!scenes!univTheater00001"
+}

@@ -40,6 +40,26 @@ To ship new pin positions, move the pins in a world, then run `npm run capture-a
 
 Scripts can skip the prompt: `game.modules.get('kingmaker-cyclops-thresholders').api.replaceThresholders()` or `.replaceForas()`. `.restoreSpells()` runs the repair and `.setUpCandlemere()` runs the Candlemere Spiral macro, and `.markHelixRooms()` runs the Helix Theorem macro.
 
+## Interdimensional Mansion
+
+Import the *Interdimensional Mansion* scene from the *Cyclops Thresholders Scenes* compendium. It stacks three 40-foot floors as v14 scene levels: a basement laboratory, a main floor, and an upper floor of four bedrooms. Moving a token onto the spiral staircase opens a prompt to choose a floor.
+
+The surgical rig hangs above the operating table as its own tile and fades when a token stands beneath it. To slide it along its track, view the basement, switch to the Tiles layer, and drag it north or south. The track tile is locked.
+
+The plan scripts, guides, and full-quality renders live in `maps/interdimensional-mansion/`, which stays out of the release zip.
+
+## University Operating Theater
+
+Import the *University Operating Theater* scene from the *Cyclops Thresholders Scenes* compendium. It is one 100 by 115 foot level: a corridor, a preparation room between two stair halls, and a sunken theater inside three tiers of benches and a gallery. The parapets stop movement and leave the view open, so the gallery overlooks the table. The stands rise 4, 6 and 8 feet and the gallery 10; set token elevation by hand.
+
+The surgical rig is a locked tile above the operating table that fades when a token stands beneath it.
+
+The plan, guides and renders live in `maps/university-operating-theater/`. `build_scene.py` there writes the scene source from the plan's geometry, so rerun it after a change to the walls or doors:
+
+```
+PYTHONPATH=<mapping-tools>/plan-views uv run --with shapely --with pillow python maps/university-operating-theater/build_scene.py
+```
+
 ## Art
 
 `docs/assets.md` holds generator prompts for the eight portraits and tokens. Drop the results into `assets/portraits/` and `assets/tokens/`. The Candlemere journal art lives in `assets/images/`.

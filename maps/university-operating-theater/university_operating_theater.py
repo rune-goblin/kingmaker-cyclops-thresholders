@@ -8,7 +8,7 @@ import labkit
 from depthkit import DROP, INK, MASONRY, WALL_TOP, between, elevation
 from planlib import Doc, Grid, check
 from shapely import affinity
-from shapely.geometry import Point
+from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
 GRID = Grid(20, 23)
@@ -131,6 +131,18 @@ def pilasters():
     return out
 
 
+def display_cases():
+    """Glass-topped cases 1.5 ft deep, set flush against the gallery wall and filling six of the bays between pilasters."""
+    face, deep, gap = GALLERY_R - 0.15, 0.3, 0.45
+    out = [R(CX - face, 10 + gap, CX - face + deep, 12 - gap), R(CX + face - deep, 10 + gap, CX + face, 12 - gap)]
+    trim = math.degrees(gap / face)
+    for a, b in ((10, 30), (50, 70), (110, 130), (150, 170)):
+        arc = [math.radians(a + trim + (b - a - 2 * trim) * k / 24) for k in range(25)]
+        ring = [(r, t) for r, ts in ((face, arc), (face - deep, arc[::-1])) for t in ts]
+        out.append(Polygon([((CX + r * math.cos(t)) * PT, (CY + r * math.sin(t)) * PT) for r, t in ring]))
+    return out
+
+
 def rig():
     tx, ty = TABLE_C
     ends = [(tx + 12 * math.cos(math.radians(d)), ty + 12 * math.sin(math.radians(d))) for d in (-90, 50, 130)]
@@ -150,6 +162,19 @@ LABELS = [
     (15.5, 11.6, 'STANDS', 13, 'bold'), (15.5, 12.1, '+4  +6  +8 FT', 9, 'bold'),
     (2.1, 13.1, 'GALLERY', 11, 'bold'), (2.1, 13.5, '+10 FT', 9, 'bold'), (17.9, 13.1, 'GALLERY', 11, 'bold'),
     (17.9, 13.5, '+10 FT', 9, 'bold'), (10, 21.1, 'GALLERY +10 FT', 13, 'bold'),
+]
+
+# Each word names the object it sits on; the image model draws a second object under a word that stands clear of its own.
+GUIDE_LABELS = [
+    (10, 1.1, 'CORRIDOR', 18, 'bold'), (9.7, 3.6, 'PREPARATION ROOM', 14, 'bold'), (4.3, 3.2, 'STAIR HALL', 14, 'bold'),
+    (15.7, 3.2, 'STAIR HALL', 14, 'bold'), (10, 9.9, 'OPERATING THEATER', 16, 'bold'), (10, 21.2, 'GALLERY', 16, 'bold'),
+    (2.05, 12.6, 'GALLERY', 14, 'bold'), (17.95, 12.6, 'GALLERY', 14, 'bold'),
+    (10, 12.4, 'OPERATING', 9, 'bold'), (10, 12.7, 'TABLE', 9, 'bold'), (12.6, 12.08, 'CART', 8, 'bold'),
+    (7.4, 12.56, 'WATER', 6, 'bold'), (7.05, 8.52, 'CABINET', 10, 'bold'), (12.95, 8.52, 'CABINET', 10, 'bold'),
+    (7.05, 2.52, 'CABINET', 10, 'bold'), (12.95, 2.52, 'CABINET', 10, 'bold'), (11.5, 4.95, 'WORK', 9, 'bold'),
+    (11.5, 5.2, 'TABLE', 9, 'bold'), (7.5, 5.95, 'STRETCHER', 5, 'bold'), (13.57, 6.9, 'SHELF', 6, 'bold'),
+    (13.57, 7.1, 'OF JARS', 5, 'bold'), (5.67, 7, 'BENCH', 5, 'bold'), (14.33, 7, 'BENCH', 5, 'bold'),
+    (2.07, 6.1, 'STAIRS', 13, 'bold'), (17.93, 6.1, 'STAIRS', 13, 'bold'), (10, 18.95, 'STEPS', 12, 'bold'),
 ]
 
 
@@ -223,6 +248,9 @@ def depth(out, with_rig):
             ('West bench', (5.5, 6.1, 5.85, 7.85), 'wood', 1.5), ('East bench', (14.15, 6.1, 14.5, 7.85), 'wood', 1.5),
             ('Stretcher', (7.2, 5.1, 7.8, 6.7), 'iron', 2.5)):
         f(n, R(x0, y0, x1, y1), h, tint)
+    for case in display_cases():
+        f('Display case', case, 13, 'wood')
+        f('Display case glass', case.buffer(-0.06 * PT), 13, 'glass')
     f('Stretcher cloth', R(7.27, 5.2, 7.73, 6.6), 2.8, 'parchment')
 
     if with_rig:
@@ -230,7 +258,7 @@ def depth(out, with_rig):
 
     doc.outline = None
     lab = doc.layer('Labels')
-    for x, y, s, size, weight in LABELS:
+    for x, y, s, size, weight in LABELS if with_rig else GUIDE_LABELS:
         doc.text(lab, x, y, s, '#c0392b', size, weight)
     doc.grid_layer('#ffffff', 0.25)
     doc.structure_layer(ROOMS, DOORS, ITEMS, STAIRS)
@@ -245,6 +273,7 @@ if __name__ == '__main__':
     name = 'university-operating-theater'
     depth(out / f'{name}-depth.svg', with_rig=False)
     labkit.preview(GRID, out / f'{name}-depth.svg', out / f'{name}-depth-guide.png', 1120)
+    labkit.preview(GRID, out / f'{name}-depth.svg', out / f'{name}-depth-guide-labeled.png', 1760, keep=('Labels',))
     labkit.rig_guide(GRID, rig(), out / f'{name}-rig.svg')
     labkit.preview(GRID, out / f'{name}-rig.svg', out / f'{name}-rig-guide.png', 1024, view=(6, 8, 14, 17))
     depth(out / f'{name}-plan.svg', with_rig=True)
