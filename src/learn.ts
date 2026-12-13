@@ -1,4 +1,4 @@
-import { LEARNED_FLAG, MASTER_FLAG, MODULE_ID, OUTCOMES, type Outcome, TRIES_FLAG } from './constants';
+import { LEARNED_FLAG, MASTER_FLAG, MODULE_ID, OUTCOMES, type Outcome, TRIES_FLAG, WATCHER_DC } from './constants';
 import { MAX_REGARD, addRegard, getRegard, markStudied, setRegard } from './regard';
 import { type SecondReading, studyCost, takeSecond } from './second';
 import { effectSource, glimpse } from './glimpse';
@@ -340,6 +340,11 @@ export async function setLearned(actor: Actor, slug: string, learned: boolean): 
   if (remove.length) await actor.deleteEmbeddedDocuments('Item', remove);
 }
 
+/** The Will save a failed reader makes to set the Codex down; it carries no Watcher option, so the cover ignores it. */
+export function compulsionCheck(name: string): string {
+  return `@Check[will|dc:${WATCHER_DC}|name:${name}|traits:mental]`;
+}
+
 /** The Codex won't let a failed reader put it down: post one harder Learn check for the same spell. */
 async function compel(actor: Actor, slug: string): Promise<string | undefined> {
   const spell = SPELLS[slug];
@@ -350,7 +355,11 @@ async function compel(actor: Actor, slug: string): Promise<string | undefined> {
     speaker: ChatMessage.getSpeaker({ actor }),
     content: [
       `<h3>${game.i18n.format(`${MODULE_ID}.codex.learnLabel`, { spell: spell.name })}</h3>`,
-      `<p>${game.i18n.format(`${MODULE_ID}.learn.retry`, { step: String(RETRY_STEP) })}</p>`,
+      `<p>${game.i18n.localize(`${MODULE_ID}.learn.retry`)}</p>`,
+      `<p>${game.i18n.format(`${MODULE_ID}.learn.compulsion`, {
+        check: compulsionCheck(game.i18n.localize(`${MODULE_ID}.learn.compulsionName`)),
+        step: String(RETRY_STEP),
+      })}</p>`,
       `<p>${checks.join(' ')}</p>`,
       `<p><em>${game.i18n.format(`${MODULE_ID}.learn.retryCost`, { hours: String(spell.rank) })}</em></p>`,
     ].join(''),

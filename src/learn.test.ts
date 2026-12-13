@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { WATCHER_OPTIONS } from './cover';
 import { GLIMPSES } from './glimpse';
 import {
   LEARN_ACTION,
   LEARN_COST,
   SPELLS,
+  compulsionCheck,
   failsAt,
   learnDC,
   learnedAll,
@@ -62,6 +64,14 @@ describe('materialCost', () => {
     const outcomes = ['criticalSuccess', 'success', 'failure', 'criticalFailure'] as const;
     expect(outcomes.map((o) => materialCost(9, o))).toEqual([750, 1500, 0, 750]);
     expect(materialCost(10, 'success')).toBe(7000);
+  });
+});
+
+describe('compulsionCheck', () => {
+  it('is a mental Will save at the Watcher DC that the cover never reads as the Watcher', () => {
+    const check = compulsionCheck('Obsessive Reading');
+    expect(check).toBe('@Check[will|dc:37|name:Obsessive Reading|traits:mental]');
+    for (const option of WATCHER_OPTIONS) expect(check).not.toContain(option);
   });
 });
 

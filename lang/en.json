@@ -94,8 +94,10 @@
     "learn": {
       "result": "{actor} tried to learn {spell} ({rank}th rank): {outcome}. Materials {gp} gp. Regard +{cost}, now {regard}.",
       "action": "Learn a Spell",
-      "retry": "The words compel you. You feel you're close. Roll again, +{step} difficulty.",
-      "retryCost": "Rolling now is Obsessive Reading: another {hours} hours bent over the pages, and you end fatigued. Wait a week, and the ink lets you start fresh.",
+      "retry": "The words compel you. You feel you're close.",
+      "compulsion": "Resist the pull with {check}. On a failure you must read on and roll again now, +{step} difficulty. On a success you choose: roll again now, or wait a week and start fresh.",
+      "compulsionName": "Obsessive Reading",
+      "retryCost": "Rolling now is Obsessive Reading: another {hours} hours bent over the pages, and you end fatigued.",
       "obsessive": "Obsessive Reading: {actor} is fatigued.",
       "spent": "The words slip away. {actor} can try to learn {spell} again in a week.",
       "blocked": "{actor} must wait {wait} before trying to learn {spell} again.",
