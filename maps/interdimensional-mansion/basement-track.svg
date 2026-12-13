@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="640" height="640" viewBox="0 0 640 640">
+<g id="Empty" inkscape:groupmode="layer" inkscape:label="Empty">
+<path id="Empty" d="M640.0 0.0 L640.0 640.0 L0.0 640.0 L0.0 0.0 Z" fill="#161616" stroke="none" fill-rule="evenodd"/>
+</g>
+<g id="Overhead rig" inkscape:groupmode="layer" inkscape:label="Overhead rig">
+<path id="Ceiling rail" d="M233.6 9.6 L233.6 630.4 L222.4 630.4 L222.4 9.6 Z" fill="#d8ddea" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="miter" fill-rule="evenodd"/>
+<path id="Rail bracket" d="M238.4 10.4 L238.4 18.4 L217.6 18.4 L217.6 10.4 Z" fill="#fce1a2" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="miter" fill-rule="evenodd"/>
+<path id="Rail bracket" d="M238.4 621.6 L238.4 629.6 L217.6 629.6 L217.6 621.6 Z" fill="#fce1a2" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="miter" fill-rule="evenodd"/>
+<path id="Ceiling rail" d="M417.6 9.6 L417.6 630.4 L406.4 630.4 L406.4 9.6 Z" fill="#d8ddea" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="miter" fill-rule="evenodd"/>
+<path id="Rail bracket" d="M422.4 10.4 L422.4 18.4 L401.6 18.4 L401.6 10.4 Z" fill="#fce1a2" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="miter" fill-rule="evenodd"/>
+<path id="Rail bracket" d="M422.4 621.6 L422.4 629.6 L401.6 629.6 L401.6 621.6 Z" fill="#fce1a2" stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="miter" fill-rule="evenodd"/>
+</g>
+</svg>

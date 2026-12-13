@@ -1,0 +1,2191 @@
+{
+  "_id": "intrdmMansion001",
+  "name": "Interdimensional Mansion",
+  "active": false,
+  "navigation": true,
+  "navOrder": 0,
+  "navName": "",
+  "thumb": "modules/kingmaker-cyclops-thresholders/assets/maps/interdimensional-mansion/thumb.webp",
+  "width": 2048,
+  "height": 2048,
+  "padding": 0.25,
+  "shiftX": 0,
+  "shiftY": 0,
+  "initial": {
+    "x": 1536,
+    "y": 1536,
+    "scale": 0.4
+  },
+  "initialLevel": "mansionMainFloor",
+  "grid": {
+    "type": 1,
+    "size": 256,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#000000",
+    "alpha": 0.2,
+    "distance": 5,
+    "units": "ft"
+  },
+  "tokenVision": true,
+  "fog": {
+    "mode": 1,
+    "colors": {
+      "explored": null,
+      "unexplored": null
+    }
+  },
+  "environment": {
+    "darknessLevel": 0,
+    "darknessLock": false,
+    "globalLight": {
+      "enabled": true,
+      "alpha": 0.5,
+      "bright": false,
+      "color": null,
+      "coloration": 1,
+      "luminosity": 0,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "darkness": {
+        "min": 0,
+        "max": 0.74
+      }
+    },
+    "cycle": true,
+    "base": {
+      "hue": 0,
+      "intensity": 0,
+      "luminosity": 0,
+      "saturation": 0,
+      "shadows": 0
+    },
+    "dark": {
+      "hue": 0.7139,
+      "intensity": 0,
+      "luminosity": -0.25,
+      "saturation": 0,
+      "shadows": 0
+    }
+  },
+  "transition": {
+    "type": null,
+    "duration": 1500,
+    "activeOnly": false
+  },
+  "drawings": [],
+  "tokens": [],
+  "notes": [],
+  "sounds": [],
+  "levels": [
+    {
+      "_id": "mansionBasement0",
+      "name": "Basement",
+      "elevation": {
+        "bottom": -10,
+        "top": 0
+      },
+      "background": {
+        "color": "#0b0713",
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/interdimensional-mansion/basement.webp",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "foreground": {
+        "src": null,
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "fog": {
+        "src": null
+      },
+      "textures": {
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "visibility": {
+        "levels": []
+      },
+      "sort": 0,
+      "flags": {},
+      "_key": "!scenes.levels!intrdmMansion001.mansionBasement0"
+    },
+    {
+      "_id": "mansionMainFloor",
+      "name": "Main floor",
+      "elevation": {
+        "bottom": 0,
+        "top": 10
+      },
+      "background": {
+        "color": "#0b0713",
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/interdimensional-mansion/main-floor.webp",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "foreground": {
+        "src": null,
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "fog": {
+        "src": null
+      },
+      "textures": {
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "visibility": {
+        "levels": []
+      },
+      "sort": 1,
+      "flags": {},
+      "_key": "!scenes.levels!intrdmMansion001.mansionMainFloor"
+    },
+    {
+      "_id": "mansionUpperFlr0",
+      "name": "Upper floor",
+      "elevation": {
+        "bottom": 10,
+        "top": 20
+      },
+      "background": {
+        "color": "#0b0713",
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/interdimensional-mansion/upper-floor.webp",
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "foreground": {
+        "src": null,
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "fog": {
+        "src": null
+      },
+      "textures": {
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "visibility": {
+        "levels": []
+      },
+      "sort": 2,
+      "flags": {},
+      "_key": "!scenes.levels!intrdmMansion001.mansionUpperFlr0"
+    }
+  ],
+  "lights": [
+    {
+      "_id": "JqtVec6vdfct4VTH",
+      "name": "Surgical rig lamps",
+      "x": 1498,
+      "y": 1656,
+      "elevation": -3,
+      "levels": [
+        "mansionBasement0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 30,
+        "bright": 15,
+        "color": null,
+        "alpha": 0.1,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.JqtVec6vdfct4VTH"
+    },
+    {
+      "_id": "6Gy9dTEapnfSeZUu",
+      "name": "Aether engine",
+      "x": 2404,
+      "y": 2145,
+      "elevation": -6,
+      "levels": [
+        "mansionBasement0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 15,
+        "bright": 5,
+        "color": "#9a5cff",
+        "alpha": 0.12,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "energy",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.6Gy9dTEapnfSeZUu"
+    },
+    {
+      "_id": "nyI0BEeX6tI3N2rp",
+      "name": "Crystal cluster",
+      "x": 2122,
+      "y": 671,
+      "elevation": -7,
+      "levels": [
+        "mansionBasement0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 10,
+        "bright": 5,
+        "color": "#9a5cff",
+        "alpha": 0.12,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "pulse",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.nyI0BEeX6tI3N2rp"
+    },
+    {
+      "_id": "V5UvoPGci9lBqCWv",
+      "name": "Alchemy burner",
+      "x": 1475,
+      "y": 671,
+      "elevation": -7,
+      "levels": [
+        "mansionBasement0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 10,
+        "bright": 5,
+        "color": "#ffb35c",
+        "alpha": 0.12,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.V5UvoPGci9lBqCWv"
+    },
+    {
+      "_id": "SeGZRIgTLM2WbQw4",
+      "name": "Violet hearth",
+      "x": 655,
+      "y": 1254,
+      "elevation": 2,
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 25,
+        "bright": 10,
+        "color": "#9a5cff",
+        "alpha": 0.2,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "flame",
+          "speed": 2,
+          "intensity": 4,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.SeGZRIgTLM2WbQw4"
+    },
+    {
+      "_id": "YrA9yZtNRnyIN5yF",
+      "name": "Compass inlay",
+      "x": 1751,
+      "y": 2145,
+      "elevation": 0,
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 10,
+        "bright": 5,
+        "color": "#9a5cff",
+        "alpha": 0.12,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "pulse",
+          "speed": 1,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.YrA9yZtNRnyIN5yF"
+    },
+    {
+      "_id": "IZ1QmZ1fRbwF6tLr",
+      "name": "North candelabra",
+      "x": 1907,
+      "y": 968,
+      "elevation": 4,
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 20,
+        "bright": 10,
+        "color": "#ffb35c",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.IZ1QmZ1fRbwF6tLr"
+    },
+    {
+      "_id": "CCHFciTjTICYuJZm",
+      "name": "South candelabra",
+      "x": 1907,
+      "y": 1300,
+      "elevation": 4,
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 20,
+        "bright": 10,
+        "color": "#ffb35c",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "torch",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.CCHFciTjTICYuJZm"
+    },
+    {
+      "_id": "neKQri9LeIza81i1",
+      "name": "Lounge orb",
+      "x": 1306,
+      "y": 829,
+      "elevation": 4,
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 15,
+        "bright": 5,
+        "color": "#9a5cff",
+        "alpha": 0.2,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "pulse",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.neKQri9LeIza81i1"
+    },
+    {
+      "_id": "45NO0HFGA6O5BmGD",
+      "name": "West suite desk lamp",
+      "x": 1449,
+      "y": 1329,
+      "elevation": 14,
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 20,
+        "bright": 10,
+        "color": "#ffb35c",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.45NO0HFGA6O5BmGD"
+    },
+    {
+      "_id": "t2AELR8kwLGbz9rW",
+      "name": "East suite desk lamp",
+      "x": 1623,
+      "y": 1329,
+      "elevation": 14,
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 20,
+        "bright": 10,
+        "color": "#ffb35c",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.t2AELR8kwLGbz9rW"
+    },
+    {
+      "_id": "ogptsOhl7DZ1AQRg",
+      "name": "East suite crystal",
+      "x": 1999,
+      "y": 714,
+      "elevation": 13,
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 10,
+        "bright": 5,
+        "color": "#9a5cff",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": "pulse",
+          "speed": 2,
+          "intensity": 3,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.ogptsOhl7DZ1AQRg"
+    },
+    {
+      "_id": "gfp431vamiXQxkO1",
+      "name": "West chamber desk lamp",
+      "x": 1672,
+      "y": 1859,
+      "elevation": 14,
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 20,
+        "bright": 10,
+        "color": "#ffb35c",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.gfp431vamiXQxkO1"
+    },
+    {
+      "_id": "RcPJPH6ytVVinAZf",
+      "name": "East chamber desk lamp",
+      "x": 1848,
+      "y": 1859,
+      "elevation": 14,
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "config": {
+        "dim": 20,
+        "bright": 10,
+        "color": "#ffb35c",
+        "alpha": 0.3,
+        "angle": 360,
+        "luminosity": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        }
+      },
+      "hidden": false,
+      "locked": false,
+      "flags": {},
+      "_key": "!scenes.lights!intrdmMansion001.RcPJPH6ytVVinAZf"
+    }
+  ],
+  "regions": [
+    {
+      "_id": "mansionSpiralStr",
+      "name": "Spiral staircase",
+      "color": "#b08cff",
+      "shapes": [
+        {
+          "type": "rectangle",
+          "x": 512,
+          "y": 2048,
+          "width": 512,
+          "height": 512,
+          "anchorX": 0,
+          "anchorY": 0,
+          "rotation": 0,
+          "gridBased": true,
+          "hole": false
+        }
+      ],
+      "elevation": {
+        "bottom": null,
+        "top": null,
+        "topInclusive": false
+      },
+      "levels": [
+        "mansionBasement0",
+        "mansionMainFloor",
+        "mansionUpperFlr0"
+      ],
+      "restriction": {
+        "enabled": false,
+        "type": "move",
+        "priority": 0
+      },
+      "attachment": {
+        "token": null
+      },
+      "behaviors": [
+        {
+          "_id": "mansionStairsBhv",
+          "name": "Change level",
+          "type": "changeLevel",
+          "system": {
+            "movementActions": []
+          },
+          "disabled": false,
+          "flags": {},
+          "_key": "!scenes.regions.behaviors!intrdmMansion001.mansionSpiralStr.mansionStairsBhv"
+        }
+      ],
+      "visibility": 4,
+      "highlightMode": "shapes",
+      "displayMeasurements": false,
+      "hidden": false,
+      "locked": true,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_key": "!scenes.regions!intrdmMansion001.mansionSpiralStr"
+    }
+  ],
+  "tiles": [
+    {
+      "_id": "mansionCeilTrack",
+      "name": "Ceiling track",
+      "texture": {
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/interdimensional-mansion/ceiling-track.webp",
+        "tint": "#ffffff",
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "alphaThreshold": 0.75
+      },
+      "width": 2048,
+      "height": 2048,
+      "x": 1536,
+      "y": 1536,
+      "elevation": -1,
+      "levels": [
+        "mansionBasement0"
+      ],
+      "sort": 0,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": true,
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "occlusion": {
+        "modes": [
+          1
+        ],
+        "alpha": 0.5
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      },
+      "flags": {},
+      "_key": "!scenes.tiles!intrdmMansion001.mansionCeilTrack"
+    },
+    {
+      "_id": "mansionSurgicRig",
+      "name": "Surgical rig",
+      "texture": {
+        "src": "modules/kingmaker-cyclops-thresholders/assets/maps/interdimensional-mansion/surgical-rig.webp",
+        "tint": "#ffffff",
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "fit": "fill",
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "alphaThreshold": 0.75
+      },
+      "width": 731,
+      "height": 731,
+      "x": 1498,
+      "y": 1652,
+      "elevation": -2,
+      "levels": [
+        "mansionBasement0"
+      ],
+      "sort": 1,
+      "rotation": 0,
+      "alpha": 1,
+      "hidden": false,
+      "locked": false,
+      "restrictions": {
+        "light": false,
+        "weather": false
+      },
+      "occlusion": {
+        "modes": [
+          1
+        ],
+        "alpha": 0.35
+      },
+      "video": {
+        "loop": true,
+        "autoplay": true,
+        "volume": 0
+      },
+      "flags": {},
+      "_key": "!scenes.tiles!intrdmMansion001.mansionSurgicRig"
+    }
+  ],
+  "walls": [
+    {
+      "_id": "eDLjoNV1t5How0s9",
+      "c": [
+        786,
+        543,
+        2291,
+        543
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.eDLjoNV1t5How0s9"
+    },
+    {
+      "_id": "35367Xxiyul7xQKV",
+      "c": [
+        2291,
+        543,
+        2529,
+        791
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.35367Xxiyul7xQKV"
+    },
+    {
+      "_id": "iFAsMzrDEpQujvYB",
+      "c": [
+        2529,
+        791,
+        2529,
+        2258
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.iFAsMzrDEpQujvYB"
+    },
+    {
+      "_id": "41y8kyts4Mm2J8x9",
+      "c": [
+        2529,
+        2258,
+        2271,
+        2522
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.41y8kyts4Mm2J8x9"
+    },
+    {
+      "_id": "SD79xymREwo1FLPx",
+      "c": [
+        2271,
+        2522,
+        543,
+        2522
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.SD79xymREwo1FLPx"
+    },
+    {
+      "_id": "7fPeuNfuMePRHJbs",
+      "c": [
+        543,
+        2522,
+        543,
+        791
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.7fPeuNfuMePRHJbs"
+    },
+    {
+      "_id": "mJgOuIYtYuzvlIBk",
+      "c": [
+        543,
+        791,
+        786,
+        543
+      ],
+      "levels": [
+        "mansionBasement0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.mJgOuIYtYuzvlIBk"
+    },
+    {
+      "_id": "R2lm5o2B4RatS2wM",
+      "c": [
+        1536,
+        2545,
+        527,
+        2545
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.R2lm5o2B4RatS2wM"
+    },
+    {
+      "_id": "42oAKebIMGjgijsQ",
+      "c": [
+        527,
+        2545,
+        527,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.42oAKebIMGjgijsQ"
+    },
+    {
+      "_id": "2EXKkC5iRKuyp5lg",
+      "c": [
+        527,
+        1792,
+        527,
+        527
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.2EXKkC5iRKuyp5lg"
+    },
+    {
+      "_id": "ElYPwXXsTDiEXxFH",
+      "c": [
+        527,
+        527,
+        1536,
+        527
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.ElYPwXXsTDiEXxFH"
+    },
+    {
+      "_id": "hSH50MSMRShw1BuP",
+      "c": [
+        1536,
+        527,
+        2545,
+        527
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.hSH50MSMRShw1BuP"
+    },
+    {
+      "_id": "cnw2jFha7w8hhh6I",
+      "c": [
+        2545,
+        527,
+        2545,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.cnw2jFha7w8hhh6I"
+    },
+    {
+      "_id": "wtBi8DzaPioubkam",
+      "c": [
+        2545,
+        1792,
+        2545,
+        2545
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.wtBi8DzaPioubkam"
+    },
+    {
+      "_id": "4LwGH2SNfBmBIZbp",
+      "c": [
+        2545,
+        2545,
+        2048,
+        2545
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.4LwGH2SNfBmBIZbp"
+    },
+    {
+      "_id": "8UnK90srySwXSGQh",
+      "c": [
+        1536,
+        2545,
+        2048,
+        2545
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.8UnK90srySwXSGQh"
+    },
+    {
+      "_id": "9vhehG2JsmNrGotZ",
+      "c": [
+        1536,
+        527,
+        1536,
+        1024
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.9vhehG2JsmNrGotZ"
+    },
+    {
+      "_id": "oMeiagaCPSiOOnY7",
+      "c": [
+        1536,
+        1024,
+        1536,
+        1280
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.oMeiagaCPSiOOnY7"
+    },
+    {
+      "_id": "vPIOQqFjjfcB6ZLr",
+      "c": [
+        1536,
+        1280,
+        1536,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.vPIOQqFjjfcB6ZLr"
+    },
+    {
+      "_id": "yCiTdujlqvkyZujL",
+      "c": [
+        527,
+        1792,
+        1050,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.yCiTdujlqvkyZujL"
+    },
+    {
+      "_id": "99hvywYCfVFVDUoQ",
+      "c": [
+        1510,
+        1792,
+        1536,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.99hvywYCfVFVDUoQ"
+    },
+    {
+      "_id": "BgKOZrQTlhEuBrUL",
+      "c": [
+        1536,
+        1792,
+        1792,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.BgKOZrQTlhEuBrUL"
+    },
+    {
+      "_id": "kKSrn5pUX2ynYkTT",
+      "c": [
+        1792,
+        1792,
+        2304,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.kKSrn5pUX2ynYkTT"
+    },
+    {
+      "_id": "vs2oEuHeKL2x68S9",
+      "c": [
+        2304,
+        1792,
+        2545,
+        1792
+      ],
+      "levels": [
+        "mansionMainFloor"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.vs2oEuHeKL2x68S9"
+    },
+    {
+      "_id": "rShkI0D6yPFU1Ore",
+      "c": [
+        527,
+        1536,
+        527,
+        527
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.rShkI0D6yPFU1Ore"
+    },
+    {
+      "_id": "EcQ5cjOV4cpifom2",
+      "c": [
+        527,
+        527,
+        1536,
+        527
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.EcQ5cjOV4cpifom2"
+    },
+    {
+      "_id": "BL5NOiFl5OfuPiqJ",
+      "c": [
+        1536,
+        527,
+        2545,
+        527
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.BL5NOiFl5OfuPiqJ"
+    },
+    {
+      "_id": "StZEQ4CKxUyI5Dvo",
+      "c": [
+        2545,
+        527,
+        2545,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.StZEQ4CKxUyI5Dvo"
+    },
+    {
+      "_id": "yIKhRvvKdTyQ3vIY",
+      "c": [
+        2545,
+        1536,
+        2545,
+        1792
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.yIKhRvvKdTyQ3vIY"
+    },
+    {
+      "_id": "R5kK0UnQqzsKfKyv",
+      "c": [
+        2545,
+        1792,
+        2545,
+        2545
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.R5kK0UnQqzsKfKyv"
+    },
+    {
+      "_id": "c0NyNx6yiiBqou0U",
+      "c": [
+        2545,
+        2545,
+        1766,
+        2545
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.c0NyNx6yiiBqou0U"
+    },
+    {
+      "_id": "YJjXNOMbGRZqZK5x",
+      "c": [
+        1766,
+        2545,
+        1016,
+        2545
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.YJjXNOMbGRZqZK5x"
+    },
+    {
+      "_id": "p84iTu0jKBEDmJkV",
+      "c": [
+        1016,
+        2545,
+        527,
+        2545
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.p84iTu0jKBEDmJkV"
+    },
+    {
+      "_id": "SGtaIipaOal0HkTI",
+      "c": [
+        527,
+        2545,
+        527,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.SGtaIipaOal0HkTI"
+    },
+    {
+      "_id": "CMe1o1sZZHKYpLG3",
+      "c": [
+        1536,
+        527,
+        1536,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.CMe1o1sZZHKYpLG3"
+    },
+    {
+      "_id": "s21fPyadjtotzOwM",
+      "c": [
+        527,
+        1536,
+        1024,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.s21fPyadjtotzOwM"
+    },
+    {
+      "_id": "FBFLAWeiarCSHLrR",
+      "c": [
+        1024,
+        1536,
+        1280,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.FBFLAWeiarCSHLrR"
+    },
+    {
+      "_id": "04X6hV7Fzf2Oqodl",
+      "c": [
+        1280,
+        1536,
+        1536,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.04X6hV7Fzf2Oqodl"
+    },
+    {
+      "_id": "vLCkL1EHsGoIRqCt",
+      "c": [
+        1536,
+        1536,
+        1792,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.vLCkL1EHsGoIRqCt"
+    },
+    {
+      "_id": "E4KMBnwJKzzf1vDK",
+      "c": [
+        1792,
+        1536,
+        2048,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.E4KMBnwJKzzf1vDK"
+    },
+    {
+      "_id": "WqJsNh77aTqiVtzS",
+      "c": [
+        2048,
+        1536,
+        2545,
+        1536
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.WqJsNh77aTqiVtzS"
+    },
+    {
+      "_id": "bDDirK7Jre0BuUJ8",
+      "c": [
+        1016,
+        1779,
+        1016,
+        2545
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.bDDirK7Jre0BuUJ8"
+    },
+    {
+      "_id": "rrPhHAHpeDyTRMmA",
+      "c": [
+        1766,
+        1779,
+        1766,
+        2545
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.rrPhHAHpeDyTRMmA"
+    },
+    {
+      "_id": "hw00A3dtdJa5dgZj",
+      "c": [
+        1016,
+        1779,
+        1280,
+        1779
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.hw00A3dtdJa5dgZj"
+    },
+    {
+      "_id": "zvj3kvgUpiCDyL0Y",
+      "c": [
+        1280,
+        1779,
+        1536,
+        1779
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.zvj3kvgUpiCDyL0Y"
+    },
+    {
+      "_id": "CWuBIvnbRJa2cORN",
+      "c": [
+        1536,
+        1779,
+        1766,
+        1779
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.CWuBIvnbRJa2cORN"
+    },
+    {
+      "_id": "iozMOf8oKBhBNOf0",
+      "c": [
+        1766,
+        1779,
+        2048,
+        1779
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.iozMOf8oKBhBNOf0"
+    },
+    {
+      "_id": "xUYKekCFa5AKycph",
+      "c": [
+        2048,
+        1779,
+        2304,
+        1779
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "doorSound": "woodBasic",
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.xUYKekCFa5AKycph"
+    },
+    {
+      "_id": "DFK9rySQU6C44cfU",
+      "c": [
+        2304,
+        1779,
+        2545,
+        1779
+      ],
+      "levels": [
+        "mansionUpperFlr0"
+      ],
+      "light": 20,
+      "move": 20,
+      "sight": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "threshold": {
+        "light": null,
+        "sight": null,
+        "sound": null,
+        "attenuation": false
+      },
+      "animation": null,
+      "flags": {},
+      "_key": "!scenes.walls!intrdmMansion001.DFK9rySQU6C44cfU"
+    }
+  ],
+  "playlist": null,
+  "playlistSound": null,
+  "journal": null,
+  "journalEntryPage": null,
+  "weather": "",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "_key": "!scenes!intrdmMansion001"
+}

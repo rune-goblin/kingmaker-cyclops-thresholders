@@ -64,6 +64,13 @@
         "ASSISTANT": "OWNER"
       },
       "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
+    },
+    {
+      "name": "scenes",
+      "label": "Cyclops Thresholders Scenes",
+      "path": "packs/scenes",
+      "type": "Scene",
+      "banner": "modules/kingmaker-cyclops-thresholders/assets/banners/cyclops-thresholders.webp"
     }
   ],
   "relationships": {
